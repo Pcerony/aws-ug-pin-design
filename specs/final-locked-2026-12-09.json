@@ -1,0 +1,76 @@
+{
+  "schema": "aws-ug-pin-final-dimensions/v1",
+  "status": "locked",
+  "lockedDate": "2026-12-09",
+  "units": "mm",
+  "pieceCount": 9,
+  "itemCount": 8,
+  "sources": ["docs/FINAL_DIMENSIONS.md", "docs/assets/final_pin_dimensions.jpg"],
+  "surfaceFinish": {"raised": "亮银金属", "recessed": "磨砂金属"},
+  "groups": [
+    {
+      "items": [{"id": "1", "name": "前山墙"}, {"id": "6", "name": "后山墙"}],
+      "piecesPerItem": 1,
+      "width": 60.0, "height": 60.0, "thickness": 2.0,
+      "outline": {"shape": "pentagonal-house", "approximateBottomWidth": 48.2, "approximateWidestEaveHeightFromBottom": 32.0},
+      "back": {"fastener": "butterfly-clutch", "countPerPiece": 2, "layout": "vertical", "approximateDiameter": 11.2}
+    },
+    {
+      "items": [{"id": "3", "name": "右侧墙"}, {"id": "9", "name": "左侧墙"}],
+      "piecesPerItem": 1,
+      "width": 50.0, "height": 37.6, "thickness": 2.0,
+      "outline": {"shape": "inverted-trapezoid", "topWidth": 50.0, "approximateBottomWidth": 41.6},
+      "back": {"fastener": "butterfly-clutch", "countPerPiece": 2, "layout": "vertical", "approximateDiameter": 11.2}
+    },
+    {
+      "items": [{"id": "12", "name": "双片合页屋顶"}],
+      "piecesPerItem": 2,
+      "width": 47.3, "height": 70.0, "thickness": 2.0,
+      "outline": {"shape": "rounded-rectangle", "approximateCornerRadius": 3.0},
+      "connection": {"type": "hinge", "edge": "long", "edgeLength": 70.0},
+      "back": {"fastener": "butterfly-clutch", "countPerPiece": 2, "countPerItem": 4, "layout": "vertical"}
+    },
+    {
+      "items": [{"id": "leader", "name": "2027 UG LEADER"}],
+      "piecesPerItem": 1,
+      "width": 23.3, "height": 30.0, "thickness": 1.5,
+      "outline": {"shape": "mascot-house", "bottomNameplate": true, "frontLeftFeatures": ["raised-flag", "chimney"]},
+      "back": {"fastener": "butterfly-clutch", "countPerPiece": 1, "layout": "centered", "straightSlotAreaAboveBottom": true}
+    },
+    {
+      "items": [{"id": "speaker", "name": "2027 UG SPEAKER"}],
+      "piecesPerItem": 1,
+      "width": 23.0, "height": 30.0, "thickness": 1.5,
+      "outline": {"shape": "mascot-house", "bottomNameplate": true, "frontLeftFeatures": ["chimney"]},
+      "back": {"fastener": "butterfly-clutch", "countPerPiece": 1, "layout": "centered"}
+    },
+    {
+      "items": [{"id": "volunteer", "name": "2027 UG VOLUNTEER"}],
+      "piecesPerItem": 1,
+      "width": 23.0, "height": 30.0, "thickness": 1.5,
+      "outline": {"shape": "mascot-house", "bottomNameplate": true, "frontLeftFeatures": ["chimney"]},
+      "back": {"fastener": "butterfly-clutch", "countPerPiece": 1, "layout": "centered"}
+    }
+  ],
+  "base": {
+    "process": "3d-printing",
+    "replaces": ["cardboard", "cardstock"],
+    "printer": "Bambu Lab A1 mini",
+    "heatedBed": {"width": 180, "depth": 180},
+    "retention": "slot",
+    "removeButterflyClutches": false,
+    "scope": {"included": ["1", "6", "3", "9", "leader", "speaker", "volunteer"], "excluded": ["12"]},
+    "studio": "base-studio.html",
+    "testPins": {
+      "status": "ready",
+      "directory": "3d-base/test-pins/",
+      "preview": "3d-base/test-pins/preview_a1mini_plates.png",
+      "multiplate": "3d-base/test-pins/a1mini_test_pins_multiplate.3mf",
+      "plates": [
+        {"number": 1, "pieceCount": 7, "items": ["1", "6", "3", "9", "leader", "speaker", "volunteer"], "file": "3d-base/test-pins/a1mini_plate1_walls_and_roles.3mf"},
+        {"number": 2, "pieceCount": 2, "items": ["12"], "file": "3d-base/test-pins/a1mini_plate2_roof.3mf"}
+      ]
+    },
+    "referencePrototype": {"referenceOnly": true, "includesRoof": true, "width": 96, "depth": 93, "height": 69, "preview": "3d-base/preview_renders.png"}
+  }
+}

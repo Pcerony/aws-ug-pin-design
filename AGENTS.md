@@ -1,5 +1,11 @@
 # Project Handoff
 
+## 2026-12-09 最终尺寸锁死与 3D 打印底座
+
+9 片 / 8 件套以[最终尺寸规范](docs/FINAL_DIMENSIONS.md)和[工程图](docs/assets/final_pin_dimensions.jpg)为唯一准绳，[最终尺寸 JSON](specs/final-locked-2026-12-09.json)为结构化记录。V0.12 参数化文件与下方发布、设计记录均为历史参考，不覆盖最终尺寸，也不构成本阶段的发布授权。
+
+[底座工坊](base-studio.html)保留交互建模与 STL 导出；[3D 打印底座与测试件](3d-base/)面向 Bambu Lab A1 mini，采用凹槽固定、免拆蝴蝶扣。本阶段底座仅纳入 4 片墙体和 3 枚角色小 Pin，不含屋顶 12。
+
 ## Stage Complete: 2026-10-10
 
 The owner accepted metal 9 V02 and the repaired 12 V02 for this stage and requested website synchronization and GitHub publication. Current metal assets: `2026-10-10-metal-clean-rebuild/badge-9-v02-clean-balanced.png` and `badge-12-v02-even-silver.png`. Keep 1 V03, 3 V05, 6 V01 and all three puzzle role palettes unchanged. The homepage and 3D metal collection now use the reviewed images. Do not generate further revisions without a new request. V0.12 geometry is unchanged and productionReady remains false.

@@ -1,0 +1,1644 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>底座工坊 · AWS UG</title>
+<link rel="stylesheet" href="assets/css/project.css">
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0}button,input{font:inherit}button{cursor:pointer;color:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #177cbd;outline-offset:2px}
+[hidden]{display:none!important}
+body{display:flex;flex-direction:column;height:100dvh;font-size:14px}body>.project-nav{flex:none}main{display:flex;flex:1;min-height:0}.stage{flex:1;min-width:0;position:relative;isolation:isolate;background:radial-gradient(ellipse at 43% 24%,#f6fafd 0%,#edf4fb 39%,#dce9f8 100%);overflow:hidden}
+.stage.cloud-mode{background:radial-gradient(ellipse at 43% 24%,#dceafa 0%,#c4daf2 48%,#abc7e6 100%)}
+canvas{display:block;width:100%;height:100%;touch-action:none}.status,.actions{position:absolute;left:20px;display:flex;align-items:center;gap:8px;padding:6px;background:#ffffffef;border:1px solid #fff;box-shadow:0 3px 14px #21405d16;border-radius:8px;z-index:1}
+.status{top:18px;padding-left:10px;font-variant-numeric:tabular-nums;font-weight:700}.fit{border-radius:5px;background:#def3e5;color:#175b3b;padding:5px 7px;font-size:11px}.fit.warn{background:#fff0cf;color:#81470e}
+.actions{bottom:18px;flex-wrap:wrap;max-width:calc(100% - 40px)}button{border:1px solid transparent;background:#edf3f6;border-radius:5px;padding:6px 9px;min-height:32px}
+button:hover{background:#e0ebee}button[aria-pressed=true]{background:#e1f2eb;color:#125b46;border-color:#b5d9cc}button.primary{background:#176950;color:white}button.primary:hover{background:#11523e}
+aside{width:340px;flex:none;background:#fbfdfe;border-left:1px solid var(--line);overflow:auto;padding:21px 21px 26px}
+h1{font-size:23px;margin:0 0 18px}h2{font-size:13px;margin:0 0 12px}section{border-top:1px solid var(--line);padding:15px 0}
+.control{display:grid;grid-template-columns:42px 1fr 38px;align-items:center;gap:9px;margin:9px 0}.control output{text-align:right;font-weight:650;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;margin:0;accent-color:#187458}.label{display:block;margin:12px 0 6px;font-size:12px;color:#425a67}.segments,.presets{display:flex;gap:4px}.segments button{flex:1;min-width:0;padding-inline:4px}.presets{flex-wrap:wrap;margin-top:8px}.presets button{font-size:11px}
+.switch{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;cursor:pointer;font-weight:600}.switch input{appearance:none;width:34px;height:19px;margin:0;background:#c5d1d8;border-radius:12px;position:relative;cursor:pointer}.switch input:checked{background:#17765c}.switch input:before{content:"";position:absolute;width:13px;height:13px;top:3px;left:3px;background:white;border-radius:50%;transition:transform .16s}.switch input:checked:before{transform:translateX(15px)}
+.tilegrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.tilegrid button{border:1px solid #cadcd5;min-height:48px;background:var(--tile);font-weight:650}.tilegrid small{display:block;font-weight:500;color:#425863}.info{font-size:12px;color:#48626e;cursor:help}.error{position:absolute;inset:25% 16%;display:grid;place-items:center;text-align:center;color:#63382e}
+@media(max-width:740px),(max-height:520px){body{height:auto}main{display:block;flex:none}.stage{height:56svh;min-height:330px}aside{width:auto;border-left:0;border-top:1px solid var(--line);padding:17px}.status,.actions{left:10px}.actions{bottom:10px;max-width:calc(100% - 20px)}.status{top:10px}}
+</style>
+</head>
+<body>
+<header class="project-nav"><a class="project-brand" href="index.html">AWS UG · 徽章设计</a><nav aria-label="项目导航"><a href="index.html">方案展示</a><a href="badge-dimensions.html">尺寸与组装</a><a href="factory-export.html">工厂导出</a><a href="base-studio.html" aria-current="page">底座工坊</a><a href="design-archive.html">历史档案</a><a href="项目核心规范与Agent协作指南.md">项目规划</a></nav></header>
+<main>
+<div class="stage" id="stage">
+  <div class="status"><span id="footprint">100 × 100 × 12 mm</span><span class="fit" id="fit" title="单套底座外廓；不含相邻演示单元">✓ A1 mini 可打印</span></div>
+  <div class="actions" role="group" aria-label="视图与导出">
+    <button id="pins" aria-pressed="true">徽章</button><button id="roof" aria-pressed="true">屋顶</button><button id="xray" aria-pressed="false">透视扣件</button><button id="bed" aria-pressed="false">A1 mini 热床</button>
+    <button id="reset" type="button" title="重置视角" aria-label="重置视角">↻</button><button class="primary" id="export">导出 STL</button><button id="lower" hidden>仅下层底座 STL</button>
+  </div>
+  <div id="error" class="error" role="alert" hidden></div>
+</div>
+<aside aria-label="底座设置">
+  <h1>底座工坊</h1>
+  <section><h2>尺寸 (mm) <span class="info" tabindex="0" title="4 面墙体居中装配；槽深 3.5 mm（前后山墙外倾 6.4°），背面留克制蝴蝶扣避空。拼图公头向北、东各伸出 6 mm。">ⓘ</span></h2>
+    <label class="control">长 L<input id="L" type="range" min="80" max="176" value="100"><output for="L">100</output></label>
+    <label class="control">宽 W<input id="W" type="range" min="80" max="176" value="100"><output for="W">100</output></label>
+    <label class="control">高 H<input id="H" type="range" min="9" max="24" value="12"><output for="H">12</output></label>
+  </section>
+  <section><h2 id="scenes-label">场景风格</h2><div class="segments" id="theme" role="group" aria-labelledby="scenes-label"></div>
+    <span class="label" id="density-label">装饰密度</span><div class="segments" id="density" role="group" aria-labelledby="density-label"></div>
+  </section>
+  <section><h2>扩展功能</h2>
+    <label class="switch">四周拼图拼接<input id="puzzle" type="checkbox" role="switch"></label>
+    <div id="puzzle-options" hidden><span class="label" id="town-label">拼接演示</span><div id="town" class="segments" role="group" aria-labelledby="town-label"></div></div>
+    <label class="switch">上下双层 · 6 格地皮<input id="dual" type="checkbox" role="switch"></label>
+    <div id="dual-options" hidden>
+      <label class="control" style="grid-template-columns:72px 1fr 42px">分层拆解<input id="explode" type="range" min="0" max="100" value="0"><output for="explode">0%</output></label>
+      <div id="tiles" class="tilegrid" role="group" aria-label="地皮配置"></div>
+      <div class="presets" id="presets" role="group" aria-label="地皮预设"></div>
+    </div>
+  </section>
+</aside>
+</main>
+<script src="assets/vendor/badge-three-0.128.0.min.js"></script>
+<script src="assets/vendor/badge-orbit-0.128.0.js"></script>
+<script src="assets/js/badge-artwork.js"></script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const state = {L:100,W:100,H:12,theme:1,density:2,puzzle:false,dual:false,town:0,
+  tiles:null,explode:0,pins:true,roof:true,xray:false,bed:false};
+const names = ['草坪','云端','素面','空槽'];
+const slugs = ['meadow','cloud'];
+const tileColors = ['#d9efd7','#dceeff','#e2e8ed','#f5f7f8'];
+const palette = [
+  [0x62b432,0x458524],
+  [0xd6e8f9,0x4e8bc9,[0x6da8df,0x7cb3e5],[0xedf4fc,0xdcebfa,0xe6e8fa],0xf3a328,0xffe678],
+  [0x8594a2,0x617485], [0x475569,0x475569]
+];
+const EPS = 1e-7;
+const rect = (x0,x1,z0,z1) => [[x0,z0],[x1,z0],[x1,z1],[x0,z1]];
+function contains(poly,x,z) {
+  let inside = false;
+  for(let i=0,j=poly.length-1;i<poly.length;j=i++){
+    const [a,b]=poly[i], [c,d]=poly[j];
+    if((b>z)!==(d>z) && x<(c-a)*(z-b)/(d-b)+a) inside=!inside;
+  }
+  return inside;
+}
+function bounds(poly){
+  return [Math.min(...poly.map(p=>p[0])),Math.max(...poly.map(p=>p[0])),
+    Math.min(...poly.map(p=>p[1])),Math.max(...poly.map(p=>p[1]))];
+}
+function perimeter(l,w,puzzle){
+  const x=l/2,z=w/2;
+  if(!puzzle) return rect(-x,x,-z,z);
+  return [[-x,-z],[-5,-z],[-7.5,-z-5],[-6.5,-z-6],[6.5,-z-6],[7.5,-z-5],[5,-z],
+    [x,-z],[x,-5],[x+5,-7.5],[x+6,-6.5],[x+6,6.5],[x+5,7.5],[x,5],[x,z],
+    [5.25,z],[7.78,z-5],[6.65,z-6.25],[-6.65,z-6.25],[-7.78,z-5],[-5.25,z],[-x,z],
+    [-x,5.25],[-x+5,7.78],[-x+6.25,6.65],[-x+6.25,-6.65],[-x+5,-7.78],[-x,-5.25]];
+}
+const houseZ=0, sideH=37.6;
+const wallTilt=Math.asin(4.2/37.6), sideHVert=sideH*Math.cos(wallTilt);
+const walls = [
+  {text:'1',x:0,z:houseZ+20.8,angle:0,wide:60,height:60,slot:48.2,tilted:true,clips:[8.2,39.8]},
+  {text:'6',x:0,z:houseZ-20.8,angle:Math.PI,wide:60,height:60,slot:48.2,tilted:true,clips:[8.2,39.8]},
+  {text:'3',x:21,z:houseZ,angle:Math.PI/2,wide:50,height:sideH,slot:41.6,tilted:true,clips:[8.4,27.2]},
+  {text:'9',x:-21,z:houseZ,angle:-Math.PI/2,wide:50,height:sideH,slot:41.6,tilted:true,clips:[8.4,27.2]}
+];
+function mountShapes(h){
+  const cuts=[], braces=[], zones=[];
+  for(const p of walls){
+    const sin=Math.round(Math.sin(p.angle)),cos=Math.round(Math.cos(p.angle));
+    const local=poly=>poly.map(([u,v])=>[p.x+u*cos+v*sin,p.z-u*sin+v*cos]);
+    const cosTilt=p.tilted?Math.cos(wallTilt):1;
+    const far=(2/cosTilt)+.125;
+    const lip=(p.slot+(p.wide-p.slot)*3.5/(p.height===60?30.8*cosTilt:sideHVert))/2+.15;
+    cuts.push({poly:local(rect(-lip,lip,-.125,far)),y:h-3.5});
+    cuts.push({poly:local(rect(-6.2,6.2,-6.8,-.125)),y:h-1.4});
+    if(p.tilted){
+      const axis=sin?'x':'z',datum=p[axis],sign=sin||cos;
+      zones.push({axis,center:datum+sign,r:2.6,lo:datum+(sign>0?-.125:-far),
+        hi:datum+(sign>0?far:.125),angle:sign*wallTilt,datum});
+    }
+  }
+  for(const sx of [-1,1]) for(const sz of [-1,1]){
+    const poly=[[20.8,20.5],[12.5,20.5],[12.5,18.5],[18.8,18.5],[18.8,12.5],[20.8,12.5]]
+      .map(([x,z])=>[sx*x,houseZ+sz*z]);
+    braces.push({poly,y:h+10,color:0x788797});
+  }
+  return {cuts,braces,zones};
+}
+
+// Split the plan along every feature edge. Each convex cell contributes only
+// the surfaces exposed to air, so slots, props and buttresses share one skin.
+function solid(outline,features,sample,levels,transform=(p,y)=>[p[0],y,p[1]]){
+  const b=bounds(outline), lines=new Map();
+  for(const poly of [outline,...features]){
+    const q=bounds(poly);
+    if(q[1]<b[0] || q[0]>b[1] || q[3]<b[2] || q[2]>b[3]) continue;
+    for(let i=0;i<poly.length;i++){
+      const [x,z]=poly[i],[u,v]=poly[(i+1)%poly.length], length=Math.hypot(v-z,u-x);
+      if(length<EPS) continue;
+      let a=(v-z)/length,c=(x-u)/length;
+      if(a<-EPS || (Math.abs(a)<EPS && c<0)){a=-a;c=-c;}
+      const d=a*x+c*z;
+      lines.set([a,c,d].map(n=>Math.round(n*1e7)).join(','),[a,c,d]);
+    }
+  }
+  let cells=[rect(...b)];
+  for(const [a,c,d] of lines.values()){
+    const next=[];
+    for(const poly of cells){
+      const s=poly.map(([x,z])=>a*x+c*z-d);
+      if(!s.some(v=>v>EPS) || !s.some(v=>v<-EPS)){next.push(poly);continue;}
+      const left=[],right=[];
+      for(let i=0;i<poly.length;i++){
+        const j=(i+1)%poly.length, p=poly[i], q=poly[j];
+        if(s[i]<=EPS) left.push(p);
+        if(s[i]>=-EPS) right.push(p);
+        if((s[i]>EPS && s[j]<-EPS)||(s[i]<-EPS && s[j]>EPS)){
+          const f=s[i]/(s[i]-s[j]), hit=[p[0]+f*(q[0]-p[0]),p[1]+f*(q[1]-p[1])];
+          left.push(hit);right.push(hit);
+        }
+      }
+      next.push(left,right);
+    }
+    cells=next;
+  }
+  const vertices=[], colors=[], edges=new Map(), tint=new THREE.Color();
+  const triangle=(a,b,c,color)=>{
+    vertices.push(...a,...b,...c);
+    tint.setHex(color).convertSRGBToLinear();
+    for(let i=0;i<3;i++) colors.push(tint.r,tint.g,tint.b);
+  };
+  const key=p=>p.map(n=>Math.round(n*1e6)).join(',');
+  const planVertices=new Map();
+  const point=(p,y)=>{
+    const id=key(p);
+    if(!planVertices.has(id))planVertices.set(id,p);
+    return transform(planVertices.get(id),y).map(v=>Math.abs(v)<EPS?0:v);
+  };
+  for(const poly of cells){
+    const center=poly.reduce(([x,z],p)=>[x+p[0]/poly.length,z+p[1]/poly.length],[0,0]);
+    if(!contains(outline,...center)) continue;
+    const cell=sample(...center);
+    if(!cell || cell.top<=cell.base+EPS) continue;
+    for(let i=0;i<poly.length;i++){
+      const p=poly[i],q=poly[(i+1)%poly.length];
+      if(key(p)===key(q)) continue;
+      triangle(point(center,cell.top),point(q,cell.top),point(p,cell.top),cell.color);
+      triangle(point(center,cell.base),point(p,cell.base),point(q,cell.base),cell.side);
+      const edge=[key(p),key(q)].sort().join('|');
+      if(!edges.has(edge)) edges.set(edge,[]);
+      edges.get(edge).push({p,q,...cell});
+    }
+  }
+  const heights=[...new Set(levels)].sort((a,b)=>a-b);
+  for(const sides of edges.values()) for(const s of sides){
+    const other=sides.find(t=>t!==s);
+    for(let i=1;i<heights.length;i++){
+      const low=heights[i-1],high=heights[i],mid=(low+high)/2;
+      if(mid<s.base || mid>s.top || (other && mid>other.base && mid<other.top)) continue;
+      const a=point(s.p,low),b=point(s.p,high),c=point(s.q,high),d=point(s.q,low);
+      triangle(a,b,c,s.side);triangle(a,c,d,s.side);
+    }
+  }
+  const g=new THREE.BufferGeometry();
+  g.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));
+  g.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
+  g.computeVertexNormals();
+  const mesh=new THREE.Mesh(g,terrainMaterial);
+  mesh.castShadow=mesh.receiveShadow=true;
+  return mesh;
+}
+function octagon(x,z,a,b,cut=Math.min(a,b)*.35){
+  return [[x-a+cut,z-b],[x+a-cut,z-b],[x+a,z-b+cut],[x+a,z+b-cut],
+    [x+a-cut,z+b],[x-a+cut,z+b],[x-a,z+b-cut],[x-a,z-b+cut]];
+}
+function sculptedLoft(rings,rootColor,tipColor){
+  const vertices=[],colors=[];
+  const root=new THREE.Color(rootColor).convertSRGBToLinear();
+  const tip=new THREE.Color(tipColor).convertSRGBToLinear();
+  const tint=rings.map((_,i)=>root.clone().lerp(tip,i/(rings.length-1)));
+  const vertex=(r,j)=>{
+    vertices.push(...rings[r][j]);
+    colors.push(tint[r].r,tint[r].g,tint[r].b);
+  };
+  const triangle=(r,a,s,b,t,c)=>{vertex(r,a);vertex(s,b);vertex(t,c);};
+  const last=rings.length-1,n=rings[0].length;
+  for(const r of [0,last]){
+    const center=rings[r].reduce((a,p)=>a.map((v,i)=>v+p[i]/n),[0,0,0]);
+    rings[r].push(center);
+    for(let i=0;i<n;i++){
+      const j=(i+1)%n;
+      triangle(r,n,r,r===0?i:j,r,r===0?j:i);
+    }
+    rings[r].pop();
+  }
+  for(let r=0;r<last;r++) for(let i=0;i<n;i++){
+    const j=(i+1)%n;
+    triangle(r,i,r+1,i,r+1,j);
+    triangle(r,i,r+1,j,r,j);
+  }
+  const geometry=new THREE.BufferGeometry();
+  geometry.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));
+  geometry.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
+  geometry.computeVertexNormals();
+  const mesh=new THREE.Mesh(geometry,terrainMaterial);
+  mesh.castShadow=mesh.receiveShadow=true;
+  return mesh;
+}
+function clipMeshByPlane(mesh,nx,ny,nz,d,capColor){
+  const geometry=mesh.geometry,{position,color}=geometry.attributes;
+  const n=new THREE.Vector3(nx,ny,nz),length=n.length();
+  n.divideScalar(length);d/=length;
+  const key=p=>[p.x,p.y,p.z].map(v=>Math.round(v*1e6)).join(',');
+  const signed=p=>n.dot(p)-d;
+  const points=[],welded=new Map(),cuts=new Map(),boundary=new Map();
+  const weld=p=>{
+    const k=key(p);
+    if(!welded.has(k))welded.set(k,p);
+    return welded.get(k);
+  };
+  let outside=0;
+  for(let i=0;i<position.count;i++){
+    const p=weld(new THREE.Vector3().fromBufferAttribute(position,i));
+    const s=signed(p);
+    if(s< -EPS)outside++;
+    points.push({p,k:key(p),s:Math.abs(s)<=EPS?0:s,
+      c:new THREE.Vector3().fromBufferAttribute(color,i)});
+  }
+  const dispose=()=>{geometry.dispose();return null;};
+  if(outside===points.length)return dispose();
+  const cross=(a,b)=>{
+    if(!a.s)return a;
+    if(!b.s)return b;
+    if(a.k>b.k)[a,b]=[b,a];
+    const id=a.k+'|'+b.k;
+    if(!cuts.has(id)){
+      const t=a.s/(a.s-b.s),p=a.p.clone().lerp(b.p,t);
+      p.addScaledVector(n,-signed(p));
+      p.set(Math.fround(p.x),Math.fround(p.y),Math.fround(p.z));
+      cuts.set(id,{p:weld(p),k:key(p),s:0,c:a.c.clone().lerp(b.c,t)});
+    }
+    return cuts.get(id);
+  };
+  const positions=[],colors=[],u=new THREE.Vector3(),v=new THREE.Vector3();
+  let volume=0;
+  const emit=(a,b,c,cap=false)=>{
+    if(a.k===b.k||b.k===c.k||c.k===a.k)return;
+    if(u.subVectors(b.p,a.p).cross(v.subVectors(c.p,a.p)).lengthSq()<1e-18)return;
+    volume+=a.p.dot(u)/6;
+    if(!outside)return;
+    for(const point of [a,b,c]){
+      positions.push(...point.p.toArray());
+      colors.push(...(cap&&capColor?capColor:point.c).toArray());
+    }
+    if(!cap)for(const [p,q] of [[a,b],[b,c],[c,a]])if(!p.s&&!q.s){
+      if(!boundary.delete(q.k+'|'+p.k))boundary.set(p.k+'|'+q.k,[p,q]);
+    }
+  };
+  for(let i=0;i<points.length;i+=3){
+    const tri=points.slice(i,i+3),poly=[];
+    for(let j=0;j<3;j++){
+      const a=tri[j],b=tri[(j+1)%3];
+      if(a.s>=0)poly.push(a);
+      if(a.s*b.s<0)poly.push(cross(a,b));
+    }
+    for(let j=1;j+1<poly.length;j++)emit(poly[0],poly[j],poly[j+1]);
+  }
+  if(outside){
+    // Reverse the exposed half-edges for the cap. T x B points out of the retained solid.
+    const next=new Map();
+    for(const [a,b] of boundary.values()){
+      if(!next.has(b.k))next.set(b.k,[]);
+      next.get(b.k).push([b,a]);
+    }
+    const T=new THREE.Vector3(Math.abs(n.y)>.9?1:0,Math.abs(n.y)>.9?0:1,0).cross(n).normalize();
+    const B=T.clone().cross(n),loops=[];
+    while(next.size){
+      const first=next.values().next().value[0][0],loop=[];
+      let p=first;
+      do{
+        const edges=next.get(p.k);
+        if(!edges)return dispose();
+        const [a,b]=edges.pop();
+        if(!edges.length)next.delete(p.k);
+        loop.push(a);p=b;
+      }while(p.k!==first.k);
+      if(loop.length<3)return dispose();
+      const flat=loop.map(({p})=>new THREE.Vector2(p.dot(T),p.dot(B)));
+      loops.push({loop,flat,area:THREE.ShapeUtils.area(flat),holes:[]});
+    }
+    const shells=loops.filter(l=>l.area>0);
+    for(const hole of loops.filter(l=>l.area<0)){
+      const {x,y}=hole.flat[0];
+      const parent=shells.filter(l=>contains(l.flat.map(p=>[p.x,p.y]),x,y))
+        .sort((a,b)=>a.area-b.area)[0];
+      if(!parent)return dispose();
+      parent.holes.push(hole);
+    }
+    for(const shell of shells){
+      const rings=[shell,...shell.holes];
+      const vertices=rings.flatMap(l=>l.loop),flat=rings.flatMap(l=>l.flat),successor=[];
+      let offset=0;
+      for(const {loop} of rings){
+        for(let i=0;i<loop.length;i++)successor.push(offset+(i+1)%loop.length);
+        offset+=loop.length;
+      }
+      const area=(i,j,k)=>{
+        const a=flat[i],b=flat[j],c=flat[k];
+        return (b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x);
+      };
+      if(mesh.userData.cloudTier==='tall'){
+        // Remove Float32 noise from collinear rim runs before triangulation;
+        // stitch the original rim segments back against interior points.
+        let first=0;
+        const ids=rings.map(({loop})=>{
+          const ring=loop.map((_,i)=>first+i);
+          first+=loop.length;
+          for(let i=0;i<ring.length&&ring.length>3;){
+            const a=ring[(i+ring.length-1)%ring.length],b=ring[i],c=ring[(i+1)%ring.length];
+            const ab=flat[b].clone().sub(flat[a]),bc=flat[c].clone().sub(flat[b]);
+            if(ab.dot(bc)>0&&Math.abs(area(a,b,c))<=flat[a].distanceTo(flat[c])*1e-5){
+              ring.splice(i,1);i=Math.max(0,i-1);
+            }else i++;
+          }
+          return ring;
+        });
+        const idsFlat=ids.flat(),rimNext=new Map(ids.flatMap(r=>r.map((a,i)=>[a,r[(i+1)%r.length]])));
+        const contours=ids.map(r=>r.map(i=>flat[i]));
+        for(const triangle of THREE.ShapeUtils.triangulateShape(contours[0],contours.slice(1))){
+          const tri=triangle.map(i=>idsFlat[i]);
+          if(area(...tri)<0)[tri[1],tri[2]]=[tri[2],tri[1]];
+          const rim=[];
+          for(let i=0;i<3;i++){
+            const a=tri[i],b=tri[(i+1)%3];
+            rim.push(a);
+            if(rimNext.get(a)===b)for(let j=successor[a];j!==b;j=successor[j])rim.push(j);
+          }
+          if(rim.length===3){emit(...tri.map(i=>vertices[i]),true);continue;}
+          const [a,b,c]=tri.map(i=>vertices[i]);
+          const p=a.p.clone().add(b.p).add(c.p).divideScalar(3);
+          const center={p,k:key(p),c:a.c.clone().add(b.c).add(c.c).divideScalar(3)};
+          rim.forEach((i,j)=>emit(vertices[i],vertices[rim[(j+1)%rim.length]],center,true));
+        }
+        continue;
+      }
+      const tris=THREE.ShapeUtils.triangulateShape(shell.flat,shell.holes.map(l=>l.flat))
+        .filter(([i,j,k])=>Math.abs(area(i,j,k))>1e-9)
+        .map(([i,j,k])=>area(i,j,k)>0?[i,j,k]:[i,k,j]);
+      const edges=new Set(tris.flatMap(([a,b,c])=>[a+':'+b,b+':'+c,c+':'+a]));
+      while(tris.length){
+        const tri=tris.pop();
+        let split=false;
+        // Earcut can skip collinear vertices; restore those edges to avoid T-junctions.
+        for(let t=0;t<3&&!split;t++){
+          const a=tri[t],b=tri[(t+1)%3],c=tri[(t+2)%3];
+          if(successor[a]===b||edges.has(b+':'+a))continue;
+          const chain=[a],len=flat[a].distanceTo(flat[b]);
+          for(let j=successor[a];j!==a&&j!==b;j=successor[j]){
+            if(Math.abs(area(a,b,j))>len*2e-6||flat[a].distanceTo(flat[j])>=len)break;
+            chain.push(j);
+          }
+          if(chain.length>1&&successor[chain[chain.length-1]]===b){
+            chain.push(b);
+            for(let i=1;i<chain.length;i++)tris.push([chain[i-1],chain[i],c]);
+            split=true;
+          }
+        }
+        if(!split)emit(...tri.map(i=>vertices[i]),true);
+      }
+    }
+  }
+  if(volume<2)return dispose();
+  if(outside){
+    geometry.dispose();
+    mesh.geometry=new THREE.BufferGeometry();
+    mesh.geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
+    mesh.geometry.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
+    mesh.geometry.computeVertexNormals();
+  }
+  mesh.geometry.computeBoundingBox();
+  return mesh;
+}
+function meshVolume(mesh){
+  const p=mesh.geometry.attributes.position;
+  const a=new THREE.Vector3(),b=new THREE.Vector3(),c=new THREE.Vector3();
+  let volume=0;
+  for(let i=0;i<p.count;i+=3){
+    a.fromBufferAttribute(p,i);b.fromBufferAttribute(p,i+1);c.fromBufferAttribute(p,i+2);
+    volume+=a.dot(b.cross(c))/6;
+  }
+  return volume;
+}
+function sliceMeshToTile(mesh,tx0,tx1,tz0,tz1){
+  if(!mesh.geometry.boundingBox)mesh.geometry.computeBoundingBox();
+  const box=mesh.geometry.boundingBox;
+  if(box.max.x<=tx0||box.min.x>=tx1||box.max.z<=tz0||box.min.z>=tz1)return null;
+  const cut=mesh.clone();
+  cut.geometry=mesh.geometry.clone();
+  const planes=[];
+  if(box.min.x<tx0)planes.push([1,0,0,tx0]);
+  if(box.max.x>tx1)planes.push([-1,0,0,-tx1]);
+  if(box.min.z<tz0)planes.push([0,0,1,tz0]);
+  if(box.max.z>tz1)planes.push([0,0,-1,-tz1]);
+  if(!planes.length)return cut;
+  const capColor=mesh.name.startsWith('Cloud ')
+    ?new THREE.Color(0xe5f0fc).convertSRGBToLinear():null;
+  for(const [nx,ny,nz,d] of planes){
+    if(!clipMeshByPlane(cut,nx,ny,nz,d,capColor))return null;
+  }
+  const {min,max}=cut.geometry.boundingBox;
+  if(max.x-min.x<1.2||max.z-min.z<1.2||min.y>=state.H-.5||meshVolume(cut)<8){
+    cut.geometry.dispose();return null;
+  }
+  cut.userData.tileSliced=true;
+  return cut;
+}
+function intersectsHalfspaces(position,planes){
+  if(planes.some(([nx,ny,nz,d])=>{
+    for(let i=0;i<position.count;i++){
+      if(nx*position.getX(i)+ny*position.getY(i)+nz*position.getZ(i)<d-EPS)return false;
+    }
+    return true;
+  }))return false;
+  for(let i=0;i<position.count;i+=3){
+    let polygon=[0,1,2].map(j=>new THREE.Vector3().fromBufferAttribute(position,i+j));
+    for(const [nx,ny,nz,d] of planes){
+      const distance=p=>nx*p.x+ny*p.y+nz*p.z-d;
+      const inside=[];
+      for(let j=0;j<polygon.length;j++){
+        const a=polygon[j],b=polygon[(j+1)%polygon.length],u=distance(a),v=distance(b);
+        if(u<-EPS)inside.push(a);
+        if((u<-EPS)!==(v<-EPS))inside.push(a.clone().lerp(b,(u+EPS)/(u-v)));
+      }
+      polygon=inside;
+      if(!polygon.length)break;
+    }
+    if(polygon.length)return true;
+  }
+  return false;
+}
+function clipAgainstHouse(mesh,cloud,fits,minRatio=cloud?.25:.35){
+  const seat=state.H-3.5,sin=Math.sin(wallTilt),cos=Math.cos(wallTilt);
+  const planes=walls.map(({x,z})=>{
+    const nx=Math.sign(x)*cos,nz=Math.sign(z)*cos;
+    return [nx,-sin,nz,nx*x+nz*z-seat*sin+2.5];
+  });
+  const range=([nx,ny,nz,d],p)=>{
+    let min=Infinity,max=-Infinity;
+    for(let i=0;i<p.count;i++){
+      const v=nx*p.getX(i)+ny*p.getY(i)+nz*p.getZ(i)-d;
+      min=Math.min(min,v);max=Math.max(max,v);
+    }
+    return [min,max];
+  };
+  const position=mesh.geometry.attributes.position;
+  const spans=planes.map(plane=>range(plane,position));
+  if(spans.some(([min])=>min>=-EPS)){
+    if(fits(mesh))return mesh;
+  }else if(spans.filter(([,max])=>max>EPS).length>1&&
+    !intersectsHalfspaces(position,planes)&&fits(mesh))return mesh;
+  const thicknessLimit=cloud?2.2:1.8;
+  const original=meshVolume(mesh);
+  let best=null,bestVolume=0;
+  for(let i=0;i<planes.length;i++){
+    if(spans[i][0]>=-EPS||spans[i][1]<thicknessLimit)continue;
+    const trial=mesh.clone();
+    trial.geometry=mesh.geometry.clone();
+    const cut=clipMeshByPlane(trial,...planes[i]);
+    if(!cut)continue;
+    const keptVolume=meshVolume(cut);
+    const thickness=range(planes[i],cut.geometry.attributes.position)[1];
+    if(cut.geometry.boundingBox.min.y<state.H-.59&&
+      keptVolume>=original*minRatio&&keptVolume>=(cloud?20:0)&&
+      thickness>=thicknessLimit&&keptVolume>bestVolume&&fits(cut)){
+      best?.geometry.dispose();
+      best=cut;bestVolume=keptVolume;
+      cut.userData.houseCut={original,keptVolume,thickness};
+    }else cut.geometry.dispose();
+  }
+  mesh.geometry.dispose();
+  return best;
+}
+function insideWall(x,y,z,margin=.3){
+  const rise=y-(state.H-3.5),sin=Math.sin(wallTilt),cos=Math.cos(wallTilt);
+  return walls.some(w=>{
+    const s=Math.round(Math.sin(w.angle)),c=Math.round(Math.cos(w.angle));
+    const u=(x-w.x)*c-(z-w.z)*s,depth=(x-w.x)*s+(z-w.z)*c;
+    const localY=rise*cos+depth*sin,localZ=depth*cos-rise*sin;
+    const width=w.height===60?24.1+5.9*localY/30.8:20.8+4.2*localY/sideH;
+    const half=w.height===60&&localY>30.8?30*(60-localY)/29.2:width;
+    return localZ>=-margin&&localZ<=2+margin&&localY>=-margin&&localY<=w.height+margin&&
+      Math.abs(u)<=half+margin;
+  });
+}
+function wallEnvelopes(margin=.3){
+  const sin=Math.sin(wallTilt),cos=Math.cos(wallTilt),seat=state.H-3.5;
+  return walls.map(w=>{
+    const s=Math.round(Math.sin(w.angle)),c=Math.round(Math.cos(w.angle));
+    const front=w.height===60;
+    const local=[
+      [0,0,1,2+margin],[0,0,-1,margin],
+      [0,1,0,w.height+margin],[0,-1,0,margin]
+    ];
+    for(const u of [-1,1]){
+      local.push([u,front?-5.9/30.8:-4.2/sideH,0,(front?24.1:20.8)+margin]);
+      if(front)local.push([u,30/29.2,0,30*60/29.2+margin]);
+    }
+    return local.map(([u,y,z,d])=>{
+      const depth=y*sin+z*cos,nx=u*c+depth*s,ny=y*cos-z*sin,nz=-u*s+depth*c;
+      return [nx,ny,nz,d+nx*w.x+ny*seat+nz*w.z];
+    });
+  });
+}
+function terrainRings(x,z,baseY,yaw,profile,shape){
+  const c=Math.cos(yaw),s=Math.sin(yaw);
+  return profile.map(([y,w,d,lean=0])=>shape(w/2,d/2).map(([u,v])=>
+    [x+u*c-(v+lean)*s,baseY+y,z+u*s+(v+lean)*c]));
+}
+function buildPratoneBlade(x,z,baseY,h,yaw,lean,size,shade){
+  const w=5.5+2.7*size,d=3.2+1.4*size,drift=h*Math.tan(lean);
+  const rings=terrainRings(x,z,baseY,yaw,[
+    [-.6,w,d],[0,w,d],[.55*h,w*.85,d*.86,drift*.46],
+    [.90*h,3.4+1.6*size,2+.8*size,drift*.87],
+    [h,2.2+1.2*size,1.6+.4*size,drift]
+  ],(a,b)=>[[-a*.65,-b],[a*.65,-b],[a,0],[a*.65,b],[-a*.65,b],[-a,0]]);
+  const colors=[0x82cf35,0x68b92e,0x50a32a,0x3d8925];
+  return {rings,root:colors[shade+1]??0x347420,tip:colors[shade]};
+}
+function buildCrescentMoon(cx,cy,cz,scale,yaw){
+  const steps=12,tilt=25*Math.PI/180;
+  const rotate=(u,v)=>[u*Math.cos(tilt)-v*Math.sin(tilt),u*Math.sin(tilt)+v*Math.cos(tilt)];
+  const profile=Array.from({length:steps+1},(_,i)=>{
+    const t=(2*i/steps-1)*118*Math.PI/180,c=Math.cos(t),s=Math.sin(t);
+    const inner=Math.min(13.5-1.8,-4.4*c+Math.sqrt(10.2**2-(4.4*s)**2));
+    return [rotate(-13.5*c,13.5*s),rotate(-inner*c,inner*s)];
+  });
+  const foot=profile.flat().reduce((a,b)=>a[1]<b[1]?a:b);
+  const levels=[-2.8,-2.2,2.2,2.8];
+  const rings=levels.map((depth,j)=>profile.map((pair,i)=>pair.map(([x,y],k)=>{
+    if(j===0 || j===3){
+      const other=pair[1-k], inset=.6/Math.hypot(other[0]-x,other[1]-y);
+      x+=(other[0]-x)*inset;y+=(other[1]-y)*inset;
+      if(i===0 || i===steps){
+        const [a,b]=profile[i===0?1:steps-1][k], [u,v]=pair[k];
+        const inset=.6/Math.hypot(a-u,b-v);
+        x+=(a-u)*inset;y+=(b-v)*inset;
+      }
+    }
+    const u=(x-foot[0])*scale,v=depth*scale;
+    return [cx+u*Math.cos(yaw)+v*Math.sin(yaw),cy+(y-foot[1])*scale,
+      cz-u*Math.sin(yaw)+v*Math.cos(yaw)];
+  })));
+  const vertices=[],colors=[],[, , , , gold, cream]=palette[1];
+  const root=new THREE.Color(gold).convertSRGBToLinear(),tip=new THREE.Color(cream).convertSRGBToLinear();
+  const ymax=Math.max(...rings.flat(2).map(p=>p[1]));
+  const tri=(a,b,c)=>{
+    for(const p of [a,c,b]){
+      vertices.push(...p);
+      const color=root.clone().lerp(tip,(p[1]-cy)/(ymax-cy));
+      colors.push(color.r,color.g,color.b);
+    }
+  };
+  const quad=(a,b,c,d)=>{tri(a,b,c);tri(a,c,d);};
+  // Caps follow the strip; each horn is the short closing edge of the loop.
+  for(let i=0;i<steps;i++){
+    const back=rings[0],front=rings[3];
+    quad(back[i][0],back[i][1],back[i+1][1],back[i+1][0]);
+    quad(front[i][0],front[i+1][0],front[i+1][1],front[i][1]);
+  }
+  const loop=r=>[...r.map(p=>p[0]),...r.map(p=>p[1]).reverse()];
+  for(let j=0;j<3;j++){
+    const a=loop(rings[j]),b=loop(rings[j+1]);
+    for(let i=0;i<a.length;i++){
+      const n=(i+1)%a.length;
+      quad(a[i],a[n],b[n],b[i]);
+    }
+  }
+  const geometry=new THREE.BufferGeometry();
+  geometry.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));
+  geometry.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
+  geometry.computeVertexNormals();
+  const mesh=new THREE.Mesh(geometry,terrainMaterial);
+  mesh.name='Cloud Crescent';
+  mesh.castShadow=mesh.receiveShadow=true;
+  return mesh;
+}
+const geodesics=new Map();
+function buildIcosphere(detail){
+  if(geodesics.has(detail))return geodesics.get(detail);
+  const t=(1+Math.sqrt(5))/2;
+  const vertices=[[-1,t,0],[1,t,0],[-1,-t,0],[1,-t,0],[0,-1,t],[0,1,t],
+    [0,-1,-t],[0,1,-t],[t,0,-1],[t,0,1],[-t,0,-1],[-t,0,1]]
+    .map(p=>new THREE.Vector3(...p).normalize());
+  let faces=[[0,11,5],[0,5,1],[0,1,7],[0,7,10],[0,10,11],[1,5,9],[5,11,4],[11,10,2],
+    [10,7,6],[7,1,8],[3,9,4],[3,4,2],[3,2,6],[3,6,8],[3,8,9],[4,9,5],[2,4,11],
+    [6,2,10],[8,6,7],[9,8,1]];
+  const u=new THREE.Vector3(),v=new THREE.Vector3();
+  for(const face of faces){
+    const [a,b,c]=face.map(i=>vertices[i]);
+    if(u.subVectors(b,a).cross(v.subVectors(c,a)).dot(a)<0)[face[1],face[2]]=[face[2],face[1]];
+  }
+  for(let step=0;step<detail;step++){
+    const cache=new Map();
+    const midpoint=(a,b)=>{
+      const key=Math.min(a,b)+':'+Math.max(a,b);
+      if(!cache.has(key)){
+        cache.set(key,vertices.length);
+        vertices.push(vertices[a].clone().add(vertices[b]).normalize());
+      }
+      return cache.get(key);
+    };
+    faces=faces.flatMap(([a,b,c])=>{
+      const ab=midpoint(a,b),bc=midpoint(b,c),ca=midpoint(c,a);
+      return [[a,ab,ca],[b,bc,ab],[c,ca,bc],[ab,bc,ca]];
+    });
+  }
+  const sphere={vertices,faces};geodesics.set(detail,sphere);
+  return sphere;
+}
+const cloudForms={
+  heroTwin:{rx:13.8,rz:5.4,h:11.4,arch:-1.6,peakCount:2},
+  smallPillow:{rx:9.3,rz:7.2,h:4.0}
+};
+function cloudNoise(n){
+  const v=Math.sin(n*127.1+311.7)*43758.5453;
+  return v-Math.floor(v);
+}
+function wallAxisYaw(x,z,seed=0,jitter=3){
+  const baseYaw=Math.abs(z)>=Math.abs(x)?(z>=0?0:Math.PI):(x>=0?Math.PI/2:-Math.PI/2);
+  return baseYaw+(cloudNoise(seed)-.5)*2*jitter*Math.PI/180;
+}
+let cloudDome;
+function cleanCloudSurface(mesh,baseY=state.H){
+  const p=mesh.geometry.attributes.position,limit=baseY+.05;
+  const a=new THREE.Vector3(),b=new THREE.Vector3(),c=new THREE.Vector3();
+  for(let i=0;i<p.count;i+=3){
+    a.fromBufferAttribute(p,i);b.fromBufferAttribute(p,i+1);c.fromBufferAttribute(p,i+2);
+    if(Math.max(a.y,b.y,c.y)<=limit)continue;
+    const normal=b.sub(a).cross(c.sub(a)),area=normal.length();
+    if(area<1e-5||normal.y<-.02*area)return false;
+  }
+  return true;
+}
+function upperCloudDome(){
+  if(cloudDome)return cloudDome;
+  const sphere=buildIcosphere(2),points=sphere.vertices.slice(),faces=[],cuts=new Map();
+  const crossing=(a,b)=>{
+    if(Math.abs(points[a].y)<EPS)return a;
+    if(Math.abs(points[b].y)<EPS)return b;
+    const key=Math.min(a,b)+':'+Math.max(a,b);
+    if(!cuts.has(key)){
+      const p=points[a],q=points[b];
+      cuts.set(key,points.length);
+      points.push(p.clone().lerp(q,p.y/(p.y-q.y)).setY(0));
+    }
+    return cuts.get(key);
+  };
+  // Split at the deck and stitch the equator to a vertical, buried skirt.
+  const rim=new Map();
+  for(const face of sphere.faces){
+    const polygon=[];
+    for(let i=0;i<3;i++){
+      const a=face[i],b=face[(i+1)%3],p=points[a],q=points[b];
+      if(p.y>=0)polygon.push(a);
+      if(p.y*q.y<0)polygon.push(crossing(a,b));
+    }
+    if(polygon.length<3||!polygon.some(i=>points[i].y>EPS))continue;
+    for(let i=1;i+1<polygon.length;i++)faces.push([polygon[0],polygon[i],polygon[i+1]]);
+    polygon.forEach((a,i)=>{
+      const b=polygon[(i+1)%polygon.length];
+      if(Math.abs(points[a].y)>EPS||Math.abs(points[b].y)>EPS)return;
+      if(rim.get(b)===a)rim.delete(b);else rim.set(a,b);
+    });
+  }
+  const foot=new Map(),base=points.length;
+  points.push(new THREE.Vector3(0,-.6,0));
+  for(const i of new Set([...rim.keys(),...rim.values()])){
+    foot.set(i,points.length);points.push(points[i].clone().setY(-.6));
+  }
+  for(const [a,b] of rim){
+    const u=foot.get(a),v=foot.get(b);
+    faces.push([b,a,u],[b,u,v],[v,u,base]);
+  }
+  return cloudDome={points,faces};
+}
+function buildTallCloud(spec){
+  const {rx,rz,h,x=0,z=0,baseY=0,seed=0,emerge=.75,arch=0,peakCount=3}=spec;
+  const {points,faces}=upperCloudDome();
+  const risePow=.82-.28*emerge;
+  const cutFrac=.78+.10*cloudNoise(seed+131),rawH=h/cutFrac;
+  const tiltDeg=5+8*cloudNoise(seed+137),tilt=tiltDeg*Math.PI/180;
+  const az=2*Math.PI*cloudNoise(seed+141);
+  const nx=-Math.sin(tilt)*Math.cos(az),ny=-Math.cos(tilt),nz=-Math.sin(tilt)*Math.sin(az);
+  const planeY=baseY+h*(.94+.06*cloudNoise(seed+149));
+  const white=new THREE.Color(seed%3?0xf3f8fe:0xe9f2fc).convertSRGBToLinear();
+  const peaks=Array.from({length:peakCount},(_,i)=>{
+    const n=seed+83*i;
+    return [-.68+1.36*i/(peakCount-1)+.18*(cloudNoise(n)-.5),
+      .30+.16*cloudNoise(n+3),.65+.45*cloudNoise(n+7)];
+  });
+  const phase=2*Math.PI*cloudNoise(seed+72);
+  const normal=new THREE.Vector3(),edge=new THREE.Vector3();
+  for(const sculpt of [1,.75,.5,.25,0]){
+    const trial=points.map(({x,y,z})=>{
+      const foot=y<0,up=Math.max(0,y),theta=Math.atan2(z,x);
+      const hash=Math.round(x*4096)*131+Math.round(up*4096)*313+Math.round(z*4096)*617+seed*71;
+      const grain=.14*(cloudNoise(hash)-.5);
+      const ridge=peaks.reduce((sum,[c,w,a])=>sum+a*Math.exp(-(((x-c)/w)**2)),0);
+      const rise=Math.pow(up,risePow);
+      const radius=1-.12*up+sculpt*(.065*Math.sin(3*theta+phase)+.035*Math.cos(5*theta-phase)+grain*up);
+      return new THREE.Vector3(rx*x*radius,foot?-.6:rise*(.38+.62*ridge)*(1+grain*(1-.55*up)),
+        rz*z*radius+sculpt*arch*up*(x*x-.3));
+    });
+    const scale=rawH/Math.max(...trial.map(p=>p.y));
+    for(const p of trial)if(p.y>0)p.y*=scale;
+    if(faces.every(([i,j,k])=>{
+      const a=trial[i],b=trial[j],c=trial[k];
+      normal.subVectors(b,a).cross(edge.subVectors(c,a));
+      return normal.lengthSq()>EPS**2&&(Math.max(a.y,b.y,c.y)<=-.6||
+        normal.normalize().y>=-1e-7);
+    })){
+      const mesh=cloudMesh(spec,'tall',trial,faces);
+      const p=mesh.geometry.attributes.position;
+      let crest=-Infinity;
+      for(let i=0;i<p.count;i++)crest=Math.max(crest,
+        p.getY(i)+(nx*(p.getX(i)-x)+nz*(p.getZ(i)-z))/ny);
+      // Keep the shave deep enough even when the tilt runs downhill across the crest.
+      let d=nx*x+ny*Math.min(planeY,crest-.10*h)+nz*z;
+      const levels=Array.from({length:p.count},(_,i)=>nx*p.getX(i)+ny*p.getY(i)+nz*p.getZ(i));
+      while(levels.some(level=>Math.abs(level-d)<.002))d+=.005;
+      const shaved=clipMeshByPlane(mesh,nx,ny,nz,d,white);
+      if(shaved&&cleanCloudSurface(shaved,baseY)){
+        shaved.userData.topTiltDeg=tiltDeg;
+        return shaved;
+      }
+      shaved?.geometry.dispose();
+    }
+  }
+  return null;
+}
+function buildLowCloudMound(spec){
+  const {rx,rz,h,seed=0,spokes:n=seed%2?7:8}=spec;
+  const split=Math.floor(n/4),join=Math.ceil(3*n/4);
+  const phase=2*Math.PI*cloudNoise(seed+81);
+  const points=[],faces=[];
+  const spokes=Array.from({length:n},(_,i)=>{
+    const a=(i+(cloudNoise(seed+17*i)-.5)*.18)*2*Math.PI/n;
+    const r=1+.06*Math.cos(2*a+phase);
+    return [rx*r*Math.cos(a),rz*r*Math.sin(a)];
+  });
+  for(let ring=0;ring<2;ring++)for(let i=0;i<n;i++){
+    const [x,z]=spokes[i],wave=Math.cos(4*Math.PI*i/n+phase);
+    const r=ring?.67+.05*wave:1;
+    points.push(new THREE.Vector3(x*r,ring?h*(.58+.10*wave):-.6,z*r));
+  }
+  const base=2*n,a=base+1,b=base+2;
+  points.push(new THREE.Vector3(0,-.6,0),new THREE.Vector3(-rx*.22,h*(.86+.08*cloudNoise(seed+4)),rz*.04),
+    new THREE.Vector3(rx*.20,h,-rz*.05));
+  for(let i=0;i<n;i++){
+    const j=(i+1)%n;
+    faces.push([base,i,j],[i>=split&&i<join?a:b,n+j,n+i],
+      [i,n+i,j],[j,n+i,n+j]);
+  }
+  faces.push([a,n+split,b],[b,n+join,a]);
+  return cloudMesh(spec,'low',points,faces);
+}
+function cloudMesh(spec,tier,points,faces){
+  const {kind,x=0,z=0,baseY=0,yaw=0,seed=0,rx,rz,h,emerge,peakCount}=spec;
+  const sin=Math.sin(yaw),cos=Math.cos(yaw);
+  for(const p of points){
+    const {x:u,z:v}=p;
+    p.set(x+u*cos+v*sin,baseY+p.y,z-u*sin+v*cos);
+  }
+  const positions=[],colors=[];
+  const mist=new THREE.Color(seed%2?0xcde2f7:0xd7e8fa).convertSRGBToLinear();
+  const white=new THREE.Color(seed%3?0xf3f8fe:0xe9f2fc).convertSRGBToLinear();
+  const color=mist.clone();
+  for(const [i,j,k] of faces){
+    const a=points[i],b=points[j],c=points[k];
+    const t=THREE.MathUtils.clamp(((a.y+b.y+c.y)/3-baseY)/h,0,1);
+    color.copy(mist).lerp(white,t);
+    for(const p of [a,b,c]){
+      positions.push(p.x,p.y,p.z);colors.push(color.r,color.g,color.b);
+    }
+  }
+  const geometry=new THREE.BufferGeometry();
+  geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
+  geometry.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
+  geometry.computeVertexNormals();geometry.computeBoundingBox();
+  const mesh=new THREE.Mesh(geometry,terrainMaterial);
+  mesh.name='Cloud '+kind;
+  Object.assign(mesh.userData,{cloudKind:kind,cloudTier:tier,yaw,x,z,rx,rz,h,emerge,peakCount});
+  mesh.castShadow=mesh.receiveShadow=true;
+  return mesh;
+}
+function uniformHexPoints(L,W,spacing,seed){
+  const dz=spacing*Math.sqrt(3)/2,points=[];
+  const rows=Math.floor(W/dz),cols=Math.floor(L/spacing);
+  for(let j=0;j<rows;j++)for(let i=-1;i<=cols;i++){
+    const k=seed+(j*(cols+2)+i+1)*11;
+    const jitter=n=>(cloudNoise(k+n)-.5)*spacing*.22;
+    const x=(i+.25+(j%2)*.5-cols/2)*spacing+jitter(1);
+    const z=(j+.5-rows/2)*dz+jitter(2);
+    if(Math.abs(x)<L/2&&Math.abs(z)<W/2)points.push([x,z,k]);
+  }
+  return points;
+}
+function cloudTopAt(mesh,x,z){
+  const ray=new THREE.Raycaster(new THREE.Vector3(x,state.H+100,z),new THREE.Vector3(0,-1,0));
+  return ray.intersectObject(mesh)[0]?.point.y ?? -Infinity;
+}
+function cloudBoxDistance(a,b){
+  return Math.hypot(Math.max(0,a.min.x-b.max.x,b.min.x-a.max.x),
+    Math.max(0,a.min.y-b.max.y,b.min.y-a.max.y),Math.max(0,a.min.z-b.max.z,b.min.z-a.max.z));
+}
+function cloudStar(x,z,h,seat,seed){
+  const a=h*.39,b=h*.19,v=h*.14;
+  const yaw=(cloudNoise(seed+7)<.5?-1:1)*(12+18*cloudNoise(seed+13))*Math.PI/180;
+  const cos=Math.cos(yaw),sin=Math.sin(yaw);
+  const points=[[-.55,-h*.5],[.55,-h*.5],[b,-v],[a,0],[b,v],[0,h*.5],
+    [-b,v],[-a,0],[-b,-v]];
+  const rings=[[-1.4,.82],[-.9,1],[.9,1],[1.4,.82]].map(([d,s])=>
+    points.map(([u,y])=>[x+u*s*cos-d*sin,seat+h*.5+y*s,z-u*s*sin-d*cos]));
+  const star=sculptedLoft(rings,0xf5a828,0xfff099);
+  const {position,color}=star.geometry.attributes;
+  const gold=new THREE.Color(0xf5a828).convertSRGBToLinear();
+  const cream=new THREE.Color(0xfff099).convertSRGBToLinear(),tint=new THREE.Color();
+  for(let i=0;i<position.count;i++){
+    tint.copy(gold).lerp(cream,THREE.MathUtils.clamp((position.getY(i)-seat)/h,0,1));
+    color.setXYZ(i,tint.r,tint.g,tint.b);
+  }
+  star.name='Cloud Star';
+  Object.assign(star.userData,{x,z,h,seat,yaw});
+  star.geometry.computeBoundingBox();
+  return star;
+}
+function cloudStarFits(star,meshFits,roof,ornaments){
+  const {x,z}=star.userData,box=star.geometry.boundingBox;
+  const split=state.L/6;
+  return Math.abs(Math.abs(x)-split)>=3&&Math.abs(z)>=3&&
+    [-split,split].every(s=>box.max.x<=s-.15||box.min.x>=s+.15)&&
+    (box.max.z<=-.15||box.min.z>=.15)&&
+    meshFits(star)&&cloudBoxDistance(box,roof)>=2&&ornaments.every(o=>
+    o.star?Math.hypot(x-o.star.x,z-o.star.z)>=10:cloudBoxDistance(box,o)>=2.5);
+}
+function cloudDecorations(outline,tile,meshFits,rich,candidates,cloudPhases){
+  const {L,W,H,dual}=state,result=[];
+  const ornaments=cloudPhases?.ornaments??[],sharedHeroes=cloudPhases?.heroes??[];
+  const roof=new THREE.Box3().setFromObject(pinTemplate.getObjectByName('Roof 12'))
+    .translate(new THREE.Vector3(0,H-3.5,0));
+  const addStar=star=>{
+    const box=star.geometry.boundingBox.clone();
+    box.star=star.userData;
+    ornaments.push(box);result.push(star);
+  };
+  const [x0,x1,z0,z1]=bounds(outline);
+  const place=(kind,x,z,yaw,seed,scale=1,height=1,accept=()=>true)=>{
+    const form=cloudForms[kind];
+    for(const size of [1,.86,.72,.60,.48,.37,.29]){
+      const s=scale*size;
+      const small=kind.startsWith('small');
+      const build=small?buildLowCloudMound:buildTallCloud;
+      const mesh=build({...form,kind,x,z,yaw,seed,baseY:H,rx:Math.max(small?8:10.5,form.rx*s),
+        rz:Math.max(small?6.8:4.8,form.rz*s),h:Math.max(small?2:7.5,form.h*height*(small?s:Math.sqrt(s))),
+        emerge:.77,arch:small?0:form.arch*s});
+      if(!mesh)continue;
+      if(meshFits(mesh)&&accept(mesh)){
+        result.push(mesh);return mesh;
+      }
+      mesh.geometry.dispose();
+    }
+    return null;
+  };
+  if(!dual||tile===2){
+    const compact=W<90;
+    const mx=dual?Math.min(x1-11,Math.max(x0+11,L*.32)):Math.min(x1-9,L*.32);
+    const mz=Math.max(z0+(dual?7.4:0),-W/2+Math.min(9,(W/2-30)*.5)+(compact?1.2:0));
+    const clearance=(box,y)=>Math.hypot(
+      Math.max(0,roof.min.x-box.max.x,box.min.x-roof.max.x),
+      Math.max(0,roof.min.y-box.max.y-y,box.min.y+y-roof.max.y),
+      Math.max(0,roof.min.z-box.max.z,box.min.z-roof.max.z));
+    moon: for(const scale of [.92,.78,.64,.52,.42,.32]) for(const dx of [0,1.5,-1.5,3,-3,6,-6]){
+      const x=mx+dx,z=mz,moon=buildCrescentMoon(x,0,z,scale,.22);
+      moon.geometry.computeBoundingBox();
+      const box=moon.geometry.boundingBox;
+      if(box.min.x>=L/6+.15&&box.max.z<=-.15&&meshFits(moon)){
+        let y;
+        const cradleX=compact&&dual?(x0+x1)/2:x-1.5;
+        const cradle=place('heroTwin',cradleX,z,Math.PI,12,compact?.72:dual?.82:1,.76,mesh=>{
+          const top=cloudTopAt(mesh,x,z);
+          y=top-2.1*scale;
+          return top>H+(compact?2.8:4)&&clearance(box,y)>=2.001;
+        });
+        if(cradle){
+          moon.geometry.translate(0,y,0);
+          if(meshFits(moon)){
+            const moonBox=new THREE.Box3().setFromObject(moon);
+            if(ornaments.every(o=>cloudBoxDistance(o,moonBox)>=2.5)){
+              ornaments.push(moonBox);
+              Object.assign(moon.userData,{x,z});
+              result.push(moon);cradle.name='Cloud Cradle';break moon;
+            }
+          }
+          result.pop();cradle.geometry.dispose();
+        }
+      }
+      moon.geometry.dispose();
+    }
+  }
+  const stars=[
+    [-.355,-.395,9.5,0],[.415,.35,8,5],[-.416,.34,7,3],[.415,-.34,6.5,2]
+  ];
+  for(const [px,pz,h,owner] of stars.slice(0,rich&&!(dual&&W<90)?4:2)){
+    if(dual&&tile!==owner)continue;
+    let x=px*L,z=Math.sign(pz)*Math.min(W/2-5.4,Math.max(32.4,Math.abs(pz)*W));
+    if(dual){
+      x=THREE.MathUtils.clamp(x,x0+9.5,x1-9.5);
+      z=THREE.MathUtils.clamp(z,z0+8.1,z1-8.1);
+    }else if(W<90){
+      x=THREE.MathUtils.clamp(x,-L/2+9.2,L/2-9.2);
+      z=THREE.MathUtils.clamp(z,-W/2+8.2,W/2-8.2);
+    }
+    const pad=place('smallPillow',x,z,dual?0:wallAxisYaw(x,z,owner+21,8),owner+21,W<90?.53:.77,.96);
+    if(!pad)continue;
+    pad.name='Cloud Star Pad';
+    const top=cloudTopAt(pad,x,z);
+    if(top<H+1.8)continue;
+    for(const height of W<90?[h,6.2,5]:[h]){
+      const star=cloudStar(x,z,height,top-1.5,owner+21);
+      if(cloudStarFits(star,meshFits,roof,ornaments)){addStar(star);break;}
+      star.geometry.dispose();
+    }
+  }
+
+  const populate=()=>{
+    const accent=populateCloudField(outline,tile,meshFits,rich,candidates,result,ornaments,sharedHeroes,roof,addStar);
+    if(cloudPhases)cloudPhases.accents.push(accent);else accent();
+  };
+  if(cloudPhases)cloudPhases.populate.push(populate);else populate();
+  return result;
+}
+function populateCloudField(outline,tile,meshFits,rich,candidates,result,ornaments,sharedHeroes,roof,addStar){
+  const {L,W,H,dual}=state;
+  const [x0,x1,z0,z1]=bounds(outline);
+  const heroes=[],pads=[];
+  const axes=Array.from({length:16},(_,i)=>[Math.cos(i*Math.PI/16),Math.sin(i*Math.PI/16)]);
+  const footprints=new WeakMap();
+  const footprint=mesh=>{
+    if(!footprints.has(mesh)){
+      const p=mesh.geometry.attributes.position;
+      footprints.set(mesh,axes.map(([u,v])=>{
+        let lo=Infinity,hi=-Infinity;
+        for(let i=0;i<p.count;i++){
+          const d=u*p.getX(i)+v*p.getZ(i);
+          lo=Math.min(lo,d);hi=Math.max(hi,d);
+        }
+        return [lo,hi];
+      }));
+    }
+    return footprints.get(mesh);
+  };
+  const spread=(mesh,other,gap)=>{
+    const span=footprint(other);
+    return footprint(mesh).some(([lo,hi],i)=>{
+      const [a,b]=span[i];
+      return hi+gap<=a||b+gap<=lo;
+    });
+  };
+  const clamp=THREE.MathUtils.clamp;
+  const lowLimit=Math.round((rich?48:26)*(x1-x0)*(z1-z0)/10000);
+  const ordered=candidates.slice().sort((a,b)=>cloudNoise(a[2]+8)-cloudNoise(b[2]+8));
+  const field=[];
+  const gridWidth=Math.ceil((x1-x0)/2);
+  const covered=new Set();
+  const cellsFor=mesh=>{
+    const b=mesh.geometry.boundingBox,cells=[];
+    const ray=new THREE.Raycaster(new THREE.Vector3(),new THREE.Vector3(0,-1,0));
+    mesh.geometry.computeBoundingSphere();
+    for(let i=Math.max(0,Math.ceil((b.min.x-x0-1)/2));x0+1+2*i<=b.max.x;i++){
+      for(let j=Math.max(0,Math.ceil((b.min.z-z0-1)/2));z0+1+2*j<=b.max.z;j++){
+        ray.ray.origin.set(x0+1+2*i,H+6,z0+1+2*j);
+        if(ray.intersectObject(mesh).some(hit=>hit.point.y>=H))cells.push(j*gridWidth+i);
+      }
+    }
+    return cells;
+  };
+  for(const [cx,cz,seed] of ordered){
+    const inset=Math.min(cx-x0,x1-cx,cz-z0,z1-cz),rim=inset<13;
+    const yaw=wallAxisYaw(cx,cz,seed,6);
+    const rx=(rim?9.5:13)+(rim?2:3.5)*cloudNoise(seed+1);
+    const rz=10.5+(rim?2.5:3.5)*cloudNoise(seed+2);
+    const h=2+3.8*cloudNoise(seed+3);
+    const clearLow=m=>m.geometry.attributes.position.count<=120&&meshFits(m)&&meshVolume(m)>=20&&
+      m.geometry.boundingBox.max.y-m.geometry.boundingBox.min.y>=2.2;
+    searchLow: for(const size of [1,.91,.82,.73])for(const spokes of [seed%2?7:8,6,5]){
+      const a=Math.max(8,rx*size),b=Math.max(6.8,rz*size);
+      const mound=buildLowCloudMound({kind:'Mound',yaw,seed,baseY:H,rx:a,rz:b,h,spokes});
+      const box=mound.geometry.boundingBox;
+      if(box.max.x-box.min.x+1.62>x1-x0||box.max.z-box.min.z+1.62>z1-z0){
+        mound.geometry.dispose();continue;
+      }
+      const x=clamp(cx,x0+.81-box.min.x,x1-.81-box.max.x);
+      const z=clamp(cz,z0+.81-box.min.z,z1-.81-box.max.z);
+      mound.geometry.translate(x,0,z);
+      Object.assign(mound.userData,{x,z});
+      const kept=clipAgainstHouse(mound,true,clearLow,.25);
+      if(kept){
+        const p=kept.geometry.attributes.position;
+        let peak=0;
+        for(let i=1;i<p.count;i++)if(p.getY(i)>p.getY(peak))peak=i;
+        field.push({mesh:kept,cells:cellsFor(kept),x,z,px:p.getX(peak),pz:p.getZ(peak)});
+        break searchLow;
+      }
+    }
+  }
+  // Prefer uncovered deck cells instead of dropping mounds to fit a tier ratio.
+  while(pads.length<lowLimit&&field.length){
+    let best=-1,score=-1;
+    for(let i=0;i<field.length;i++){
+      const {x,z,px,pz,cells}=field[i];
+      if(pads.some(p=>Math.hypot(x-p.x,z-p.z)<(rich?6.5:8)||Math.hypot(px-p.px,pz-p.pz)<(rich?6:7)))continue;
+      const gain=cells.reduce((sum,id)=>sum+!covered.has(id),0);
+      if(gain>score){score=gain;best=i;}
+    }
+    if(best<0)break;
+    const [pad]=field.splice(best,1);
+    pad.cells.forEach(id=>covered.add(id));
+    pads.push(pad);result.push(pad.mesh);
+  }
+  for(const {mesh} of field)mesh.geometry.dispose();
+
+  const tallLimit=dual?(rich?3:2):rich?Math.round(11*L*W/10000):5;
+  const tryHero=(x,z,seed,side,size=1)=>{
+    if(x<x0+5||x>x1-5||z<z0+5||z>z1-5||!contains(outline,x,z))return false;
+    const f=n=>cloudNoise(seed+n);
+    const stratum=(n,k)=>(k%11+f(n))/11;
+    const i=sharedHeroes.length;
+    const yaw=side*Math.PI/2+(f(13)-.5)*Math.PI/15;
+    const mesh=buildTallCloud({kind:'Ridge',x,z,yaw,seed,baseY:H,
+      rx:10.5+size*8.5*stratum(2,i*7),rz:4.8+size*3.4*stratum(3,i*5),
+      h:7.5+size*8.7*stratum(5,i*8),emerge:.55+.45*stratum(7,i*3),
+      peakCount:2+i%3,arch:-2.6+5.4*f(9)});
+    if(!mesh)return false;
+    const kept=clipAgainstHouse(mesh,true,m=>meshFits(m)&&cleanCloudSurface(m)&&
+      ornaments.every(o=>cloudBoxDistance(o,m.geometry.boundingBox)>=2)&&
+      sharedHeroes.every(o=>spread(m,o,2)),.45);
+    if(!kept)return false;
+    heroes.push(kept);sharedHeroes.push(kept);result.push(kept);return true;
+  };
+  const slots=Array.from({length:Math.max(3,Math.round(Math.max(L,W)/33))},(_,i)=>i);
+  for(const slot of slots)for(const band of [0,1])for(let side=0;side<4;side++){
+    if(heroes.length>=tallLimit)break;
+    const horizontal=side%2===0,sign=side<2?1:-1;
+    const length=horizontal?L:W,depth=horizontal?W:L;
+    const seed=103+71*(side+4*slot)+419*band+(tile??0)*37;
+    const lane=((slot+side+band)%slots.length-(slots.length-1)/2)*length/(slots.length+1);
+    const depths=(band?[39,42,36,34,43]:[28,31,32.8,26])
+      .map(d=>sign*Math.min(depth/2-6,d*Math.max(1,depth/125)));
+    search: for(const offset of [0,-4,4,-8,8,-12,12,-16,16,-21,21])for(const d of depths){
+      const u=lane+offset;
+      if(Math.abs(u)>=Math.abs(d))continue;
+      if(tryHero(horizontal?u:d,horizontal?d:u,seed,side))break search;
+    }
+  }
+  if(dual&&!heroes.length){
+    tileSearch: for(const v of [.72,.58,.42,.28,.82,.18]){
+      for(const u of [.5,.36,.64,.24,.76]){
+        const x=x0+u*(x1-x0),z=z0+v*(z1-z0);
+        if(Math.max(Math.abs(x),Math.abs(z))<25)continue;
+        const side=Math.abs(z)>=Math.abs(x)?(z>=0?0:2):(x>=0?1:3);
+        if(tryHero(x,z,701+137*tile,side,.55))break tileSearch;
+      }
+    }
+  }
+  if(!dual&&rich&&Math.min(L,W)>=100&&heroes.length<Math.min(7,tallLimit)){
+    const step=4.8,cols=Math.floor(L/2/step),rows=Math.floor(W/2/step);
+    fallback: for(let j=-rows;j<=rows;j++)for(let i=-cols;i<=cols;i++){
+      if(heroes.length>=Math.min(7,tallLimit))break fallback;
+      const x=i*step,z=j*step;
+      if(Math.max(Math.abs(x),Math.abs(z))<25)continue;
+      const side=Math.abs(z)>=Math.abs(x)?(z>=0?0:2):(x>=0?1:3);
+      tryHero(x,z,953+(j+rows)*(2*cols+1)+i+cols,side,.15);
+    }
+  }
+  return ()=>{
+    const cradle=result.find(m=>m.name==='Cloud Cradle');
+    const rate=rich?(dual&&W<90?12:9):5;
+    const target=Math.max(1,Math.ceil(rate*(dual?(x1-x0)*(z1-z0):L*W)/10000-.25));
+    let count=result.filter(m=>m.name==='Cloud Star').length;
+    const sites=[];
+    for(const {mesh,x,z,px,pz} of pads){
+      for(const [u,v] of [[px,pz],[x,z],[x-3,z],[x+3,z],[x,z-3],[x,z+3],
+        [x-5,z-5],[x+5,z-5],[x-5,z+5],[x+5,z+5]]){
+        const top=cloudTopAt(mesh,u,v);
+        if(top>=H+1.8)sites.push({x:u,z:v,top});
+      }
+    }
+    // Sample the least populated positions first, then re-rank after each accepted star.
+    const separation=({x,z})=>ornaments.reduce((gap,o)=>o.star?
+      Math.min(gap,Math.hypot(x-o.star.x,z-o.star.z)):gap,Math.max(L,W));
+    while(count<target&&sites.length){
+      sites.sort((a,b)=>separation(b)-separation(a)||b.top-a.top);
+      const {x,z,top}=sites.shift();
+      if(separation({x,z})<10)break;
+      const seed=719+Math.round(x*41)+Math.round(z*137);
+      const star=cloudStar(x,z,5+3.2*cloudNoise(seed),top-1.5,seed);
+      if(cloudStarFits(star,meshFits,roof,ornaments)&&
+        sharedHeroes.every(m=>cloudBoxDistance(star.geometry.boundingBox,m.geometry.boundingBox)>=1.6)&&
+        (!cradle||cloudBoxDistance(star.geometry.boundingBox,cradle.geometry.boundingBox)>=1.6)){
+        addStar(star);count++;
+      }else star.geometry.dispose();
+    }
+  };
+}
+function decorations(outline,style,notches,tile=null,cloudPhases=null){
+  const {L,W,H,puzzle,density,dual}=state;
+  if(!density || style>1) return [];
+  const result=[],rich=density===2;
+  const [x0,x1,z0,z1]=bounds(outline);
+  const edges=outline.map(([a,b],i)=>{
+    const [x,z]=outline[(i+1)%outline.length],u=x-a,v=z-b;
+    return [a,b,u,v,u*u+v*v];
+  });
+  const fits=(x,y,z)=>{
+    if(x<x0+.8||x>x1-.8||z<z0+.8||z>z1-.8||!contains(outline,x,z))return false;
+    const jointWidth=style===1?8.6:12,jointDepth=style===1?7.2:10;
+    if(puzzle&&((Math.abs(x)<jointWidth&&Math.abs(z)>W/2-jointDepth)||
+      (Math.abs(z)<jointWidth&&Math.abs(x)>L/2-jointDepth)))return false;
+    if(edges.some(([a,b,u,v,len])=>{
+      const t=Math.max(0,Math.min(1,((x-a)*u+(z-b)*v)/len));
+      return (x-a-t*u)**2+(z-b-t*v)**2<.8**2;
+    }))return false;
+    return !notches.some(p=>contains(p,x,z))&&!insideWall(x,y,z);
+  };
+  const spacing=style===1?(rich?7.8:10.5):(rich?7.5:11);
+  const ox=dual?(x0+x1)/2:0,oz=dual?(z0+z1)/2:0;
+  const candidates=uniformHexPoints(dual?x1-x0:L,dual?z1-z0:W,spacing,
+    (style===1?71:251)+(tile??0)*137)
+    .map(([x,z,k])=>[x+ox,z+oz,k]).filter(([x,z])=>contains(outline,x,z));
+  const walls=wallEnvelopes();
+  const meshFits=mesh=>{
+    const pos=mesh.geometry.attributes.position;
+    for(let i=0;i<pos.count;i++)if(!fits(pos.getX(i),pos.getY(i),pos.getZ(i)))return false;
+    return !walls.some(planes=>intersectsHalfspaces(pos,planes));
+  };
+  if(style===1)return cloudDecorations(outline,tile,meshFits,rich,candidates,cloudPhases);
+  for(const [x,z,k] of candidates){
+    const f=cloudNoise(k+3),yaw=cloudNoise(k+4)*2*Math.PI;
+    const {rings,root,tip}=buildPratoneBlade(x,z,H,9+10*f,yaw,
+      (4+11*cloudNoise(k+5))*Math.PI/180,f,k%4);
+    for(const scale of [1,.76]){
+      const mesh=sculptedLoft(rings.map(r=>r.map(([u,y,v])=>
+        [x+(u-x)*scale,y,z+(v-z)*scale])),root,tip);
+      const kept=clipAgainstHouse(mesh,false,meshFits);
+      if(kept){kept.name='Pratone Blade';result.push(kept);break;}
+    }
+  }
+  return result;
+}
+function deck(outline,bottom,style,mount,under=[],notches=[]){
+  const {L,W,H,puzzle}=state, colors=palette[style];
+  const features=[...mount.cuts,...mount.braces,...under];
+  const b=bounds(outline);
+  const border=rect(-L/2+1,L/2-1,-W/2+1,W/2-1);
+  const shearBounds=mount.zones.flatMap(({axis,center,r,datum})=>{
+    const strip=(lo,hi)=>axis==='x'?rect(lo,hi,b[2],b[3]):rect(b[0],b[1],lo,hi);
+    return [strip(center-r,center+r),strip(center-r,datum)];
+  });
+  // Shear the slot walls outward while keeping their seat datums fixed.
+  const shear=([x,z],y)=>{
+    let dx=0,dz=0,dy=0;
+    for(const zone of mount.zones){
+      const v=zone.axis==='x'?x:z,a=zone.center-zone.r,b=zone.center+zone.r;
+      if(v<=a || v>=b) continue;
+      const weight=Math.min(1,(v-a)/(zone.lo-a),(b-v)/(b-zone.hi));
+      const seat=H-3.5,slope=Math.tan(zone.angle);
+      const rise=Math.min(3.5,Math.max(0,y-seat));
+      // The tilted pin's low edge needs relief below the seat datum.
+      const floorSlope=v<zone.lo?(zone.lo-zone.datum)*(v-a)/(zone.lo-a):
+        v>zone.hi?(zone.hi-zone.datum)*(b-v)/(b-zone.hi):v-zone.datum;
+      if(y===seat)dy=Math.min(dy,-floorSlope*slope);
+      if(zone.axis==='x')dx=weight*rise*slope;
+      else dz=weight*rise*slope;
+    }
+    if(bottom){
+      // Keep the sheared slot walls inside the tile, including at narrow sizes.
+      dx*=Math.min(1,(x-b[0])/.5,(b[1]-x)/.5);
+      dz*=Math.min(1,(z-b[2])/.5,(b[3]-z)/.5);
+    }
+    return [x+dx,y+dy,z+dz];
+  };
+  return solid(outline,[border,...shearBounds,...notches,...features.map(f=>f.poly)],(x,z)=>{
+    if(notches.some(poly=>contains(poly,x,z))) return null;
+    let top=H,base=bottom,color=colors[0],side=colors[1];
+    for(const f of under) if(contains(f.poly,x,z)) base=Math.max(base,f.y);
+    for(const f of mount.cuts) if(contains(f.poly,x,z)){top=Math.min(top,f.y);color=colors[1];}
+    if(top===H){
+      for(const f of mount.braces) if(f.y>top && contains(f.poly,x,z)){
+        top=f.y;color=side=f.color;
+      }
+      if(top===H && !contains(border,x,z)){
+        color=colors[1];
+        if(!puzzle) top=H-.55;
+      }
+    }
+    return {top,base,color,side};
+  },[bottom,H-.55,H,...features.map(f=>f.y)],shear);
+}
+function tray(outline,lower,rails,pegs){
+  return solid(outline,[...rails,...pegs],(x,z)=>{
+    let top=lower;
+    if(rails.some(p=>contains(p,x,z))) top=lower+1;
+    else if(pegs.some(p=>contains(p,x,z))) top=lower+1.2;
+    return {base:0,top,color:0x536376,side:0x475569};
+  },[0,lower,lower+1,lower+1.2]);
+}
+
+function material(color,extra={}){return new THREE.MeshStandardMaterial({color,flatShading:true,...extra});}
+let terrainMaterial,metal,clipMetal,pinGhostMaterial,scene,camera,renderer,controls,world,unit,guide;
+let pinTemplate, tileParts=[], printParts=[], pending=0;
+function pinProfile(p){
+  return p.height===60?[[-24.1,0],[24.1,0],[30,30.8],[0,60],[-30,30.8]]:
+    [[-20.8,0],[20.8,0],[25,sideH],[-25,sideH]];
+}
+const artworkSpec={badges:[
+  ...['1','6'].map(id=>({id,width:60,height:60,polygons:[[[30,0],[60,29.2],[54.1,60],[5.9,60],[0,29.2]]]})),
+  ...['3','9'].map(id=>({id,width:50,height:37.6,polygons:[[[0,0],[50,0],[45.8,37.6],[4.2,37.6]]]})),
+  {id:'12',panel:47.3,height:70,polygons:[[[0,0],[47.3,0],[47.3,70],[0,70]]]}
+]};
+const faceIds=['1','3','6','9','12L','12R'];
+const faceMaterials={};
+function roundedRectShape(w,h,r){
+  const shape=new THREE.Shape();
+  shape.moveTo(r,0);shape.lineTo(w-r,0);shape.quadraticCurveTo(w,0,w,r);
+  shape.lineTo(w,h-r);shape.quadraticCurveTo(w,h,w-r,h);
+  shape.lineTo(r,h);shape.quadraticCurveTo(0,h,0,h-r);
+  shape.lineTo(0,r);shape.quadraticCurveTo(0,0,r,0);
+  return shape;
+}
+function clutch(parent,y){
+  const root=new THREE.Group();root.position.y=y;root.userData.clutch=true;parent.add(root);
+  const piece=(r1,r2,depth,z,mat)=>{
+    const mesh=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,depth,16),mat);
+    mesh.rotation.x=-Math.PI/2;mesh.position.z=z;mesh.castShadow=true;root.add(mesh);
+  };
+  piece(5.3,5.3,.9,-.45,metal);
+  piece(4.5,3.5,3.5,-2.65,clipMetal);
+  const bridge=new THREE.Mesh(new THREE.BoxGeometry(4.5,1.2,.65),clipMetal);
+  bridge.position.z=-4.65;root.add(bridge);
+  for(const x of [-2.15,2.15]){
+    const wing=new THREE.Mesh(new THREE.BoxGeometry(1.1,3.2,.45),clipMetal);
+    wing.position.set(x,0,-5.1);wing.rotation.z=x*.12;root.add(wing);
+  }
+  return root;
+}
+function makeRoof(){
+  const roofGroup=new THREE.Group();
+  roofGroup.name='Roof 12';roofGroup.userData.roof=true;
+  const ridgeY=60*Math.cos(wallTilt)+.6,roofSlope=Math.atan2(29.2*Math.cos(wallTilt),30);
+  const w=47.3,h=70,depth=2,shape=roundedRectShape(w,h,3);
+  for(const [id,sign] of [['12L',-1],['12R',1]]){
+    const panel=new THREE.Group();
+    panel.name=id;panel.position.set(sign*.8,ridgeY,0);panel.rotation.z=-sign*roofSlope;roofGroup.add(panel);
+    const x=sign<0?-w:0;
+    const bodyGeometry=new THREE.ExtrudeGeometry(shape,{depth,bevelEnabled:false});
+    bodyGeometry.rotateX(-Math.PI/2).translate(x,0,h/2);
+    const body=new THREE.Mesh(bodyGeometry,metal);
+    body.castShadow=body.receiveShadow=true;body.userData.pinBody=true;panel.add(body);
+    const face=new THREE.ShapeGeometry(shape);
+    face.rotateX(-Math.PI/2).translate(x,depth,h/2);
+    const pos=face.getAttribute('position'),uv=face.getAttribute('uv');
+    for(let i=0;i<pos.count;i++)uv.setXY(i,(pos.getX(i)-x)/w,1-(pos.getZ(i)+h/2)/h);
+    const art=new THREE.Mesh(face,faceMaterials[id]);
+    art.userData.pinFace=true;panel.add(art);
+    for(const z of [-18.5,18.5]){
+      const clip=clutch(panel,0);
+      clip.position.set(sign*23.6,0,z);clip.rotation.x=-Math.PI/2;clip.scale.setScalar(.8);
+    }
+  }
+  const hinge=new THREE.Group();hinge.name='Roof Hinge';roofGroup.add(hinge);
+  for(const z of [-20,0,20]){
+    const knuckle=new THREE.Mesh(new THREE.CylinderGeometry(1.35,1.35,5,16),metal);
+    knuckle.rotation.x=Math.PI/2;knuckle.position.set(0,ridgeY,z);hinge.add(knuckle);
+  }
+  return roofGroup;
+}
+function makePins(){
+  const group=new THREE.Group();
+  for(const p of walls){
+    const pin=new THREE.Group();group.add(pin);pin.position.set(p.x,0,p.z);pin.rotation.y=p.angle;
+    const tiltGroup=new THREE.Group();pin.add(tiltGroup);
+    tiltGroup.rotation.x=p.tilted?wallTilt:0;
+    const profile=pinProfile(p),shape=new THREE.Shape(profile.map(v=>new THREE.Vector2(...v)));
+    const depth=2;
+    const body=new THREE.Mesh(new THREE.ExtrudeGeometry(shape,{depth,bevelEnabled:false}),metal);
+    body.castShadow=body.receiveShadow=true;body.userData.pinBody=true;tiltGroup.add(body);
+    const face=new THREE.ShapeGeometry(shape),pos=face.getAttribute('position'),uv=face.getAttribute('uv');
+    for(let i=0;i<pos.count;i++) uv.setXY(i,pos.getX(i)/p.wide+.5,pos.getY(i)/p.height);
+    const art=new THREE.Mesh(face,faceMaterials[p.text]);
+    art.position.z=depth;art.userData.pinFace=true;tiltGroup.add(art);
+    for(const y of p.clips) clutch(tiltGroup,y);
+  }
+  group.add(makeRoof());
+  return group;
+}
+
+function activeTiles(){return state.tiles || Array(6).fill(state.theme);}
+function towns(){return !state.puzzle || state.town===0?[[0,0]]:state.town===1?[[0,0],[1,0]]:[[0,0],[1,0],[0,-1],[1,-1]];}
+function assemble(){
+  $('stage').classList.toggle('cloud-mode',state.theme===1);
+  if(!scene) return;
+  if(world){
+    scene.remove(world);
+    for(const mesh of printParts) mesh.geometry.dispose();
+  }
+  world=new THREE.Group();unit=new THREE.Group();world.add(unit);scene.add(world);
+  tileParts=[];printParts=[];
+  const {L,W,H,dual,puzzle}=state,mount=mountShapes(H),outline=perimeter(L,W,puzzle);
+  const x=L/2,z=W/2,fullOutline=rect(-x,x,-z,z);
+  const notch=[[5.25,0],[7.78,5],[6.65,6.25],[-6.65,6.25],[-7.78,5],[-5.25,0]];
+  const notches=puzzle?[notch.map(([a,b])=>[a,z-b]),notch.map(([a,b])=>[b-x,a])]:[];
+  const add=(parent,mesh)=>{parent.add(mesh);printParts.push(mesh);return mesh;};
+  if(dual){
+    // Leave stock below even the tilted low edge of a wall slot.
+    const lower=Math.min(Math.round(H*.42),H-5.5),bay=L/3,seam=.15;
+    const rails=[-L/6,L/6].map(t=>rect(t-.6,t+.6,-z+1,z-1));
+    rails.push(rect(-x+(puzzle?7:1),x-1,-.6,.6));
+    const pegs=[];
+    for(const a of [-1,1]) for(const b of [-1,1]){
+      pegs.push(octagon(a*(x-5.6),b*(z-5.6),1.6,1.6,.47));
+    }
+    add(unit,tray(outline,lower,rails,pegs)).userData.lower=true;
+    const pocket=(p,h)=>{
+      const [a,b,c,d]=bounds(p);
+      return {poly:rect(a-.25,b+.25,c-.25,d+.25),y:lower+h};
+    };
+    const under=[...rails.map(p=>pocket(p,1.25)),...pegs.map(p=>pocket(p,1.45))];
+    const tiles=activeTiles(),masterScenes=new Map();
+    state.dual=false;
+    try{
+      for(const style of new Set(tiles))if(style<2){
+        masterScenes.set(style,decorations(fullOutline,style,notches,null));
+      }
+    }finally{state.dual=dual;}
+    tiles.forEach((style,i)=>{
+      if(style===3) return;
+      const c=i%3,back=i<3;
+      const tx0=c===0?-x:-x+c*bay+seam,tx1=c===2?x:-x+(c+1)*bay-seam;
+      const tz0=back?-z:seam,tz1=back?-seam:z;
+      const poly=rect(tx0,tx1,tz0,tz1);
+      const holder=new THREE.Group();holder.userData.tile=i;unit.add(holder);
+      add(holder,deck(poly,lower+.025,style,mount,under,notches));
+      for(const mesh of masterScenes.get(style)??[]){
+        if(mesh.name==='Cloud Crescent'||mesh.name==='Cloud Star'){
+          const {x,z}=mesh.userData;
+          if(x>=tx0-seam&&x<=tx1+seam&&z>=tz0-seam&&z<=tz1+seam){
+            const ornament=mesh.clone();ornament.geometry=mesh.geometry.clone();add(holder,ornament);
+          }
+        }else{
+          const cut=sliceMeshToTile(mesh,tx0,tx1,tz0,tz1);
+          if(cut)add(holder,cut);
+        }
+      }
+    });
+    for(const meshes of masterScenes.values())for(const mesh of meshes)mesh.geometry.dispose();
+  }else{
+    add(unit,deck(outline,0,state.theme,mount));
+    for(const mesh of decorations(fullOutline,state.theme,notches)) add(unit,mesh);
+  }
+  const pins=pinTemplate.clone(true);pins.position.y=H-3.5;pins.userData.pins=true;unit.add(pins);
+  towns().slice(1).forEach(([x,z])=>{
+    const duplicate=unit.clone(true);duplicate.position.set(x*L,0,z*W);world.add(duplicate);
+  });
+  world.traverse(o=>{if(o.userData.tile!==undefined) tileParts.push(o);});
+  updateExplosion();updateVisibility();syncStatus();
+}
+function updateExplosion(){
+  if(!world)return;
+  const e=state.dual?state.explode/100:0;
+  for(const t of tileParts){
+    const i=t.userData.tile;t.position.set((i%3-1)*6*e,24*e,(i<3?-1:1)*6*e);
+  }
+  world.traverse(o=>{
+    if(o.userData.pins)o.position.y=state.H-3.5+56*e;
+    if(o.userData.roof)o.position.y=18*e;
+  });
+}
+function updateVisibility(){
+  if(!world)return;
+  const {xray,pins}=state;
+  if(terrainMaterial.transparent!==xray){
+    terrainMaterial.transparent=xray;
+    terrainMaterial.opacity=xray?.28:1;
+    terrainMaterial.depthWrite=!xray;
+    terrainMaterial.needsUpdate=true;
+  }
+  world.traverse(o=>{
+    if(o.userData.pins)o.visible=pins||xray;
+    if(o.userData.roof)o.visible=state.roof&&(pins||xray);
+    if(o.userData.pinFace)o.visible=pins&&!xray;
+    if(o.userData.pinBody){o.material=xray?pinGhostMaterial:metal;o.castShadow=!xray;}
+    if(o.material===terrainMaterial)o.castShadow=!xray;
+  });
+  guide.visible=state.bed;
+}
+function syncStatus(){
+  const {L,W,H,puzzle}=state, l=L+(puzzle?6:0),w=W+(puzzle?6:0);
+  $('footprint').textContent=l+' × '+w+' × '+H+' mm';
+  const fits=l<=180 && w<=180;
+  $('fit').textContent=fits?'✓ A1 mini 可打印':'⚠ 超出热床';
+  $('fit').classList.toggle('warn',!fits);
+}
+function resize(){
+  const {clientWidth:w,clientHeight:h}=$('stage');
+  if(!w||!h)return;
+  renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
+}
+function frame(){
+  if(!camera)return;
+  const layout=towns(), nx=layout.some(p=>p[0])?2:1, nz=layout.some(p=>p[1])?2:1;
+  controls.target.set((nx-1)*state.L/2,22,-(nz-1)*state.W/2);
+  const radius=Math.hypot((nx*state.L+10)/2,(nz*state.W+10)/2,42);
+  const vfov=THREE.MathUtils.degToRad(camera.fov/2);
+  const hfov=Math.atan(Math.tan(vfov)*camera.aspect);
+  const distance=radius/Math.sin(Math.min(vfov,hfov))*1.04;
+  const direction=new THREE.Vector3(.89,.72,1.17).normalize();
+  camera.position.copy(controls.target).addScaledVector(direction,distance);
+  controls.maxDistance=Math.max(1100,distance*2);controls.update();
+}
+function makeBed(){
+  const group=new THREE.Group();
+  const line=(points,color)=>{
+    const g=new THREE.BufferGeometry().setFromPoints(points.map(([x,z])=>new THREE.Vector3(x,.05,z)));
+    group.add(new THREE.Line(g,new THREE.LineBasicMaterial({color,transparent:true,opacity:.8})));
+  };
+  line([...rect(-90,90,-90,90),[-90,-90]],0x3a84ad);
+  // Printer bed origin is front-left after the STL's (X,-Z,Y) transform.
+  const corner=rect(-90,-70,60,90);
+  line([...corner,corner[0]],0xe28543);
+  const mark=new THREE.Mesh(new THREE.PlaneGeometry(20,30),new THREE.MeshBasicMaterial({
+    color:0xf2a25c,transparent:true,opacity:.22,depthWrite:false
+  }));
+  mark.rotation.x=-Math.PI/2;mark.position.set(-80,.05,75);group.add(mark);
+  group.visible=false;return group;
+}
+function start(){
+  scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(35,1,.5,3000);
+  renderer=new THREE.WebGLRenderer({alpha:true,antialias:true});
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.90;
+  renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
+  renderer.outputEncoding=THREE.sRGBEncoding;renderer.shadowMap.enabled=true;
+  renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  $('stage').prepend(renderer.domElement);
+  renderer.domElement.setAttribute('aria-label','交互式底座模型');
+  controls=new THREE.OrbitControls(camera,renderer.domElement);
+  controls.enableDamping=true;controls.dampingFactor=.085;controls.minDistance=35;
+  controls.maxPolarAngle=Math.PI*.49;
+  terrainMaterial=material(0xffffff,{vertexColors:true,roughness:.84,metalness:.02});
+  metal=material(0xadbed0,{roughness:.27,metalness:.56});
+  pinGhostMaterial=metal.clone();
+  Object.assign(pinGhostMaterial,{transparent:true,opacity:.25,depthWrite:false});
+  clipMetal=material(0xd9e5ed,{roughness:.3,metalness:.49});
+  for(const id of faceIds){
+    faceMaterials[id]=material(0xe6ebef,{roughness:.48,metalness:.14,flatShading:false,
+      polygonOffset:true,polygonOffsetFactor:-1});
+    if(window.BadgeArtwork) BadgeArtwork.canvasFor(id,artworkSpec,'puzzle').then(canvas=>{
+      const tex=new THREE.CanvasTexture(canvas);
+      tex.encoding=THREE.sRGBEncoding;
+      tex.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+      const face=faceMaterials[id];
+      face.map=tex;face.color.setHex(0xffffff);face.needsUpdate=true;
+    }).catch(error=>console.warn('Pin artwork unavailable:',id,error));
+  }
+  const sky=new THREE.HemisphereLight(0xdbeafe,0x768ca4,.56);scene.add(sky);
+  const key=new THREE.DirectionalLight(0xfff4e2,1.10);
+  key.position.set(-145,210,130);key.castShadow=true;
+  key.shadow.mapSize.set(2048,2048);
+  Object.assign(key.shadow.camera,{left:-320,right:320,top:320,bottom:-320,near:5,far:850});
+  key.shadow.camera.updateProjectionMatrix();key.shadow.normalBias=.23;key.shadow.bias=-.00015;
+  scene.add(key);
+  const rim=new THREE.DirectionalLight(0x96c2ee,.42);rim.position.set(135,95,-135);scene.add(rim);
+  const floor=new THREE.Mesh(new THREE.PlaneGeometry(1800,1800),new THREE.ShadowMaterial({opacity:.16}));
+  floor.rotation.x=-Math.PI/2;floor.position.y=-.05;floor.receiveShadow=true;scene.add(floor);
+  guide=makeBed();scene.add(guide);pinTemplate=makePins();
+  resize();assemble();frame();
+  window.addEventListener('resize',resize);
+  if(window.ResizeObserver)new ResizeObserver(resize).observe($('stage'));
+  renderer.setAnimationLoop(()=>{controls.update();renderer.render(scene,camera);});
+}
+
+function binarySTL(root,meshes){
+  root.updateWorldMatrix(true,true);
+  const inverse=new THREE.Matrix4().copy(root.matrixWorld).invert();
+  const count=meshes.reduce((n,m)=>n+(m.geometry.index||m.geometry.attributes.position).count/3,0);
+  const data=new ArrayBuffer(84+50*count), view=new DataView(data);
+  new Uint8Array(data,0,80).set(new TextEncoder().encode('AWS UG Base Studio | mm'));
+  view.setUint32(80,count,true);let offset=84;
+  const a=new THREE.Vector3(),b=new THREE.Vector3(),c=new THREE.Vector3();
+  const n=new THREE.Vector3(),u=new THREE.Vector3(),v=new THREE.Vector3();
+  for(const mesh of meshes){
+    const matrix=new THREE.Matrix4().multiplyMatrices(inverse,mesh.matrixWorld);
+    const p=mesh.geometry.attributes.position,index=mesh.geometry.index;
+    const read=(out,i)=>{
+      out.fromBufferAttribute(p,index?index.getX(i):i).applyMatrix4(matrix);
+      return out.set(out.x,-out.z,out.y);
+    };
+    for(let i=0;i<(index||p).count;i+=3){
+      read(a,i);read(b,i+1);read(c,i+2);
+      n.crossVectors(u.subVectors(b,a),v.subVectors(c,a)).normalize();
+      for(const point of [n,a,b,c]) for(const value of [point.x,point.y,point.z]){
+        view.setFloat32(offset,value,true);offset+=4;
+      }
+      view.setUint16(offset,0,true);offset+=2;
+    }
+  }
+  return data;
+}
+function download(lowerOnly){
+  if(!unit)return;
+  if(pending){cancelAnimationFrame(pending);pending=0;assemble();}
+  const saved=state.explode;let data;
+  try{
+    state.explode=0;updateExplosion();
+    data=binarySTL(unit,printParts.filter(m=>!lowerOnly||m.userData.lower));
+  }finally{state.explode=saved;updateExplosion();}
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([data],{type:'model/stl'}));
+  link.download='aws-ug-base-'+slugs[state.theme]+(lowerOnly?'-lower':'')+'.stl';
+  document.body.append(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+}
+function rebuild(){
+  if(!scene || pending)return;
+  pending=requestAnimationFrame(()=>{pending=0;assemble();});
+}
+function segments(id,values,apply){
+  const elements=values.map((label,i)=>{
+    const button=document.createElement('button');button.type='button';button.textContent=label;
+    button.setAttribute('aria-pressed',String(state[id]===i));
+    button.onclick=()=>{
+      state[id]=i;elements.forEach((b,n)=>b.setAttribute('aria-pressed',String(i===n)));apply();
+    };
+    $(id).append(button);return button;
+  });
+}
+function updateTiles(){
+  const layout=activeTiles();
+  const labels=['后左','后中','后右','前左','前中','前右'];
+  [...$('tiles').children].forEach((button,i)=>{
+    const s=layout[i];
+    button.firstChild.data=names[s];button.style.setProperty('--tile',tileColors[s]);
+    button.setAttribute('aria-label',labels[i]+'：'+names[s]);
+  });
+}
+for(const [i,label] of ['后左','后中','后右','前左','前中','前右'].entries()){
+  const button=document.createElement('button'), caption=document.createElement('small');
+  caption.textContent=label;button.append(document.createTextNode(''),caption);
+  button.onclick=()=>{state.tiles=activeTiles().slice();state.tiles[i]=(state.tiles[i]+1)%4;updateTiles();rebuild();};
+  $('tiles').append(button);
+}
+for(const [label,preset] of [
+  ['全草坪',[0,0,0,0,0,0]],['草坪+云端',[1,0,1,0,1,0]],['分批 3/6',[0,3,0,3,0,3]],['重置满格',null]
+]){
+  const button=document.createElement('button');button.textContent=label;
+  button.onclick=()=>{state.tiles=preset?.slice()||null;updateTiles();rebuild();};
+  $('presets').append(button);
+}
+updateTiles();
+segments('theme',names.slice(0,2),()=>{updateTiles();rebuild();});
+segments('density',['无','简约','丰富'],rebuild);
+segments('town',['1 栋','2 栋并排','2×2 小镇'],()=>{rebuild();frame();});
+for(const id of ['L','W','H','explode']){
+  $(id).addEventListener('input',e=>{
+    state[id]=+e.target.value;
+    document.querySelector('output[for="'+id+'"]').value=e.target.value+(id==='explode'?'%':'');
+    if(id==='explode') updateExplosion();else{syncStatus();rebuild();}
+  });
+  if(id!=='explode') $(id).addEventListener('change',()=>{if(towns().length>1)frame();});
+}
+for(const id of ['puzzle','dual']){
+  $(id).onchange=()=>{
+    state[id]=$(id).checked;$(id+'-options').hidden=!state[id];
+    $('lower').hidden=!state.dual;$('export').textContent=state.dual?'导出整套 STL':'导出 STL';
+    syncStatus();rebuild();if(id==='puzzle'&&state.town)frame();
+  };
+}
+for(const id of ['pins','roof','xray','bed']){
+  $(id).onclick=()=>{state[id]=!state[id];$(id).setAttribute('aria-pressed',String(state[id]));updateVisibility();};
+}
+$('reset').onclick=frame;
+$('export').onclick=()=>download(false);$('lower').onclick=()=>download(true);
+try{
+  if(!window.THREE || !THREE.OrbitControls)throw new Error('Missing 3D dependencies');
+  start();
+}catch(error){
+  if(renderer)renderer.dispose();
+  scene=null;camera=null;
+  $('error').textContent='无法启动 3D 视图。请检查 WebGL 与 CDN 连接。';$('error').hidden=false;
+  $('stage').querySelectorAll('button').forEach(b=>b.disabled=true);
+}
+</script>
+</body>
+</html>
