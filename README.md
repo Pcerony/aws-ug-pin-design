@@ -1,5 +1,11 @@
 # AWS UG 可拼装徽章项目
 
+## 2026-12-15 圣诞雪地 v3 同步与全本地协作规则
+
+- **同步基线**：[2026-12-15 跨对话同步快照](docs/SYNC_STATUS_2026_12_15.md) · [底座双子对话接口契约](docs/BASE_SPLIT_CONTRACT.md)。
+- **线上交互与成品打印**：[底座工坊](base-studio.html)（默认圣诞雪地场景，支持草坪 / 云端 / 圣诞三主题实时切换与 STL 导出）；**A1 mini 7 盘圣诞 v3 成品包**位于 [3d-base/christmas-v3/](3d-base/christmas-v3/)（含 `a1mini_christmas_complete_v3.3mf`、独立雪人第 3 盘与贴墙内圈雪堆重建版）。
+- **工程协作方式**：已停用外部 `codex` / `Claude X` CLI，统一由 Antigravity 本机模型原生完成（辅助小任务可调用 `flash` 子代理）。
+
 ## 2026-12-09 最终尺寸锁死与 3D 打印底座
 
 9 片 / 8 件套以[最终尺寸规范](docs/FINAL_DIMENSIONS.md)和[工程图](docs/assets/final_pin_dimensions.jpg)为准；[最终尺寸 JSON](specs/final-locked-2026-12-09.json)为结构化记录。V0.12 及下方旧底座方案仅作历史参考。

@@ -1,5 +1,11 @@
 # Project Handoff
 
+## 2026-12-15 圣诞雪地 v3 与全本地协作规则
+
+- **跨对话同步准绳**：[2026-12-15 进度同步](docs/SYNC_STATUS_2026_12_15.md)、[分工接口契约](docs/BASE_SPLIT_CONTRACT.md) 与 [最终尺寸规范](docs/FINAL_DIMENSIONS.md)。
+- **工程执行铁律**：全面停用外部 `codex` / `Claude X` CLI；所有代码、CAD、测试与发布均由 Antigravity 本机模型原生完成（小任务可调用 `flash` 子代理）。
+- **圣诞 v3 最新基线**：`80 × 90 mm` 洁净矩形底盘（`3/9` 侧墙内收至 `X = ±16.20 mm`）、重建贴墙内圈雪堆、独立第 3 盘雪人、`R = 2.0 mm` 转角铭牌；A1 mini 7 盘工程位于 [3d-base/christmas-v3/](3d-base/christmas-v3/)，线上工坊 [base-studio.html](base-studio.html) 默认打开圣诞场景。
+
 ## 2026-12-09 最终尺寸锁死与 3D 打印底座
 
 9 片 / 8 件套以[最终尺寸规范](docs/FINAL_DIMENSIONS.md)和[工程图](docs/assets/final_pin_dimensions.jpg)为唯一准绳，[最终尺寸 JSON](specs/final-locked-2026-12-09.json)为结构化记录。V0.12 参数化文件与下方发布、设计记录均为历史参考，不覆盖最终尺寸，也不构成本阶段的发布授权。

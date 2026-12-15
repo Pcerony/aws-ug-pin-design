@@ -11,10 +11,12 @@
 button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #177cbd;outline-offset:2px}
 [hidden]{display:none!important}
 body{display:flex;flex-direction:column;height:100dvh;font-size:14px}body>.project-nav{flex:none}main{display:flex;flex:1;min-height:0}.stage{flex:1;min-width:0;position:relative;isolation:isolate;background:radial-gradient(ellipse at 43% 24%,#f6fafd 0%,#edf4fb 39%,#dce9f8 100%);overflow:hidden}
+.stage.xmas-mode{background:radial-gradient(ellipse at 42% 22%,#f5f2e9,#cbdedc 58%,#a4bec3)}
 .stage.cloud-mode{background:radial-gradient(ellipse at 43% 24%,#dceafa 0%,#c4daf2 48%,#abc7e6 100%)}
 canvas{display:block;width:100%;height:100%;touch-action:none}.status,.actions{position:absolute;left:20px;display:flex;align-items:center;gap:8px;padding:6px;background:#ffffffef;border:1px solid #fff;box-shadow:0 3px 14px #21405d16;border-radius:8px;z-index:1}
 .status{top:18px;padding-left:10px;font-variant-numeric:tabular-nums;font-weight:700}.fit{border-radius:5px;background:#def3e5;color:#175b3b;padding:5px 7px;font-size:11px}.fit.warn{background:#fff0cf;color:#81470e}
 .actions{bottom:18px;flex-wrap:wrap;max-width:calc(100% - 40px)}button{border:1px solid transparent;background:#edf3f6;border-radius:5px;padding:6px 9px;min-height:32px}
+#batch{font:inherit;padding:6px;border:1px solid var(--line);border-radius:5px;background:white;color:inherit}
 button:hover{background:#e0ebee}button[aria-pressed=true]{background:#e1f2eb;color:#125b46;border-color:#b5d9cc}button.primary{background:#176950;color:white}button.primary:hover{background:#11523e}
 aside{width:340px;flex:none;background:#fbfdfe;border-left:1px solid var(--line);overflow:auto;padding:21px 21px 26px}
 h1{font-size:23px;margin:0 0 18px}h2{font-size:13px;margin:0 0 12px}section{border-top:1px solid var(--line);padding:15px 0}
@@ -29,27 +31,23 @@ input[type=range]{width:100%;margin:0;accent-color:#187458}.label{display:block;
 <header class="project-nav"><a class="project-brand" href="index.html">AWS UG · 徽章设计</a><nav aria-label="项目导航"><a href="index.html">方案展示</a><a href="badge-dimensions.html">尺寸与组装</a><a href="factory-export.html">工厂导出</a><a href="base-studio.html" aria-current="page">底座工坊</a><a href="design-archive.html">历史档案</a><a href="项目核心规范与Agent协作指南.md">项目规划</a></nav></header>
 <main>
 <div class="stage" id="stage">
-  <div class="status"><span id="footprint">100 × 100 × 12 mm</span><span class="fit" id="fit" title="单套底座外廓；不含相邻演示单元">✓ A1 mini 可打印</span></div>
+  <div class="status"><span id="footprint">80 × 90 × 7 mm</span><span class="fit" id="fit" title="单套底座外廓；不含相邻演示单元">✓ A1 mini 可打印</span></div>
   <div class="actions" role="group" aria-label="视图与导出">
     <button id="pins" aria-pressed="true">徽章</button><button id="roof" aria-pressed="true">屋顶</button><button id="xray" aria-pressed="false">透视扣件</button><button id="bed" aria-pressed="false">A1 mini 热床</button>
-    <button id="reset" type="button" title="重置视角" aria-label="重置视角">↻</button><button class="primary" id="export">导出 STL</button><button id="lower" hidden>仅下层底座 STL</button>
+    <button id="reset" type="button" title="重置视角" aria-label="重置视角">↻</button><select id="batch" aria-label="圣诞打印分件" hidden><option value="snow">白色 · 雪地底座</option><option value="tree">绿色 · 圣诞树</option><option value="gift">红色 · 礼盒</option><option value="gold">橙色 · 树顶星与蝴蝶结</option><option value="snowman">雪人 · 单色打印</option><option value="stand">白色 · 身份牌雪堆支架</option></select><button class="primary" id="export">导出 STL</button><button id="lower" hidden>仅下层底座 STL</button>
   </div>
   <div id="error" class="error" role="alert" hidden></div>
 </div>
 <aside aria-label="底座设置">
   <h1>底座工坊</h1>
-  <section><h2>尺寸 (mm) <span class="info" tabindex="0" title="4 面墙体居中装配；槽深 3.5 mm（前后山墙外倾 6.4°），背面留克制蝴蝶扣避空。拼图公头向北、东各伸出 6 mm。">ⓘ</span></h2>
-    <label class="control">长 L<input id="L" type="range" min="80" max="176" value="100"><output for="L">100</output></label>
-    <label class="control">宽 W<input id="W" type="range" min="80" max="176" value="100"><output for="W">100</output></label>
-    <label class="control">高 H<input id="H" type="range" min="9" max="24" value="12"><output for="H">12</output></label>
-  </section>
+  <section><h2>尺寸 (mm)</h2>宽 80 × 长 90 × 高 7 <span class="info" tabindex="0" title="房屋居中于 80 × 80 mm 地面，正前方另留 10 mm 牌位。墙槽深 3.5 mm。">ⓘ</span></section>
   <section><h2 id="scenes-label">场景风格</h2><div class="segments" id="theme" role="group" aria-labelledby="scenes-label"></div>
-    <span class="label" id="density-label">装饰密度</span><div class="segments" id="density" role="group" aria-labelledby="density-label"></div>
+    <div id="grass-density" hidden><span class="label" id="density-label">装饰密度</span><div class="segments" id="density" role="group" aria-labelledby="density-label"></div></div>
   </section>
   <section><h2>扩展功能</h2>
     <label class="switch">四周拼图拼接<input id="puzzle" type="checkbox" role="switch"></label>
     <div id="puzzle-options" hidden><span class="label" id="town-label">拼接演示</span><div id="town" class="segments" role="group" aria-labelledby="town-label"></div></div>
-    <label class="switch">上下双层 · 6 格地皮<input id="dual" type="checkbox" role="switch"></label>
+    <label class="switch" id="dual-control">上下双层 · 6 格地皮<input id="dual" type="checkbox" role="switch"></label>
     <div id="dual-options" hidden>
       <label class="control" style="grid-template-columns:72px 1fr 42px">分层拆解<input id="explode" type="range" min="0" max="100" value="0"><output for="explode">0%</output></label>
       <div id="tiles" class="tilegrid" role="group" aria-label="地皮配置"></div>
@@ -64,14 +62,22 @@ input[type=range]{width:100%;margin:0;accent-color:#187458}.label{display:block;
 <script>
 'use strict';
 const $ = id => document.getElementById(id);
-const state = {L:100,W:100,H:12,theme:1,density:2,puzzle:false,dual:false,town:0,
+// L and W describe only the square scenery. +Z faces the door.
+const apron=10;
+const state = {L:80,W:80,H:7,theme:2,density:2,puzzle:false,dual:false,town:0,
   tiles:null,explode:0,pins:true,roof:true,xray:false,bed:false};
-const names = ['草坪','云端','素面','空槽'];
-const slugs = ['meadow','cloud'];
-const tileColors = ['#d9efd7','#dceeff','#e2e8ed','#f5f7f8'];
+if(typeof location!=='undefined'){
+  const t=new URLSearchParams(location.search).get('theme');
+  const idx={meadow:0,cloud:1,christmas:2,'0':0,'1':1,'2':2}[t];
+  if(idx!==undefined)state.theme=idx;
+}
+const names = ['草坪','云端','圣诞','素面','空槽'];
+const slugs = ['meadow','cloud','christmas'];
+const tileColors = ['#d9efd7','#dceeff','#fae3df','#e2e8ed','#f5f7f8'];
 const palette = [
   [0x62b432,0x458524],
   [0xd6e8f9,0x4e8bc9,[0x6da8df,0x7cb3e5],[0xedf4fc,0xdcebfa,0xe6e8fa],0xf3a328,0xffe678],
+  [0xf3f6fa,0xb5c9ce],
   [0x8594a2,0x617485], [0x475569,0x475569]
 ];
 const EPS = 1e-7;
@@ -89,11 +95,11 @@ function bounds(poly){
     Math.min(...poly.map(p=>p[1])),Math.max(...poly.map(p=>p[1]))];
 }
 function perimeter(l,w,puzzle){
-  const x=l/2,z=w/2;
-  if(!puzzle) return rect(-x,x,-z,z);
+  const x=l/2,z=w/2,front=z+apron;
+  if(!puzzle) return rect(-x,x,-z,front);
   return [[-x,-z],[-5,-z],[-7.5,-z-5],[-6.5,-z-6],[6.5,-z-6],[7.5,-z-5],[5,-z],
-    [x,-z],[x,-5],[x+5,-7.5],[x+6,-6.5],[x+6,6.5],[x+5,7.5],[x,5],[x,z],
-    [5.25,z],[7.78,z-5],[6.65,z-6.25],[-6.65,z-6.25],[-7.78,z-5],[-5.25,z],[-x,z],
+    [x,-z],[x,-5],[x+5,-7.5],[x+6,-6.5],[x+6,6.5],[x+5,7.5],[x,5],[x,front],
+    [5.25,front],[7.78,front-5],[6.65,front-6.25],[-6.65,front-6.25],[-7.78,front-5],[-5.25,front],[-x,front],
     [-x,5.25],[-x+5,7.78],[-x+6.25,6.65],[-x+6.25,-6.65],[-x+5,-7.78],[-x,-5.25]];
 }
 const houseZ=0, sideH=37.6;
@@ -349,7 +355,7 @@ function clipMeshByPlane(mesh,nx,ny,nz,d,capColor){
         const a=flat[i],b=flat[j],c=flat[k];
         return (b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x);
       };
-      if(mesh.userData.cloudTier==='tall'){
+      if(mesh.userData.cloudTier==='tall'||mesh.userData.cloudKind==='Snow'){
         // Remove Float32 noise from collinear rim runs before triangulation;
         // stitch the original rim segments back against interior points.
         let first=0;
@@ -388,7 +394,10 @@ function clipMeshByPlane(mesh,nx,ny,nz,d,capColor){
         .filter(([i,j,k])=>Math.abs(area(i,j,k))>1e-9)
         .map(([i,j,k])=>area(i,j,k)>0?[i,j,k]:[i,k,j]);
       const edges=new Set(tris.flatMap(([a,b,c])=>[a+':'+b,b+':'+c,c+':'+a]));
+      // Reject a cyclic subdivision of a near-collinear sliver.
+      let budget=4*(vertices.length+tris.length);
       while(tris.length){
+        if(--budget<0)return dispose();
         const tri=tris.pop();
         let split=false;
         // Earcut can skip collinear vertices; restore those edges to avoid T-junctions.
@@ -1153,9 +1162,186 @@ function populateCloudField(outline,tile,meshFits,rich,candidates,result,ornamen
     }
   };
 }
+// The ornament's local Y=0 plane is its print bed. Rigid poses are preview-only.
+const snowSeat=3.9;
+function christmasProp(kind,x,z,r,h,seed){
+  const parts=[],rand=i=>cloudNoise(seed+i),H=state.H+snowSeat;
+  const yaw=kind==='Tree'?rand(2)*Math.PI:kind==='Snowman'?.5:(rand(2)-.5)*1.3;
+  const gold=0xffa01c,red=0xe12233,white=0xf9fcff;
+  function loft(name,rings,base,tip=base,angle=yaw,batch=kind.toLowerCase(),lift=0,tilt=0){
+    const m=sculptedLoft(rings,base,tip);
+    const pose=new THREE.Matrix4().makeRotationY(angle).multiply(new THREE.Matrix4().makeRotationX(tilt));
+    pose.setPosition(x,H+lift,z);
+    if(kind==='Snowman')m.geometry.scale(.85,.84,.85);
+    if(name==='Star'||name==='Star Foot')m.geometry.translate(0,-.625,0);
+    m.geometry.applyMatrix4(pose);
+    m.name='Christmas '+name;
+    // Invert only the assembly pose. Preserve the spacing of parts on each plate.
+    const bed=new THREE.Matrix4().makeTranslation(x,tilt?.625:0,z).multiply(pose.invert());
+    Object.assign(m.userData,{x,z,kind,batch,bed:bed.toArray()});
+    parts.push(m);
+  }
+  const round=(y,d,u=0,v=0,n=12)=>Array.from({length:n},(_,i)=>{
+    const a=(i+.5)*2*Math.PI/n;return [u+d*Math.cos(a),y,v+d*Math.sin(a)];
+  });
+  const profile=rows=>rows.map(p=>round(...p));
+  if(kind==='Tree'){
+    const n=seed%2?8:7,topper=seed===901;
+    const ring=(y,radius,turn=0,wave=0)=>Array.from({length:n},(_,i)=>{
+      const a=i*2*Math.PI/n+turn,d=radius*(.92+.08*rand(10+i));
+      return [d*Math.cos(a),y+wave*(rand(21+i)-.5),d*Math.sin(a)];
+    });
+    const rings=[ring(0,r*.78),ring(1.8,r,0,.65)];
+    const tiers=topper?4:3;
+    for(let j=1;j<tiers;j++){
+      const t=j/tiers,y=1.8+(h-1.8)*t*.91,outer=r*(1-.62*t),lip=outer*.28;
+      rings.push(ring(y-lip*1.2,outer-lip,j*.14),ring(y,outer,j*.14,.7));
+    }
+    rings.push(ring(h,topper?1.65:.72));
+    loft('Tree',rings,seed%2?0x075b38:0x096344,seed%3?0x28a556:0x54ac49);
+    if(topper){
+      const size=3.9;
+      const star=[[0,1],[1.25,1],[1.95,.36]].map(([y,k])=>Array.from({length:10},(_,i)=>{
+        const a=-Math.PI/2+i*Math.PI/5,d=k*size*(i%2?.5:1);
+        return [d*Math.cos(a),y,d*Math.sin(a)];
+      }));
+      const lift=h+size*.84;
+      loft('Star',star,0xf47b06,0xffbc31,.54,'gold',lift,Math.PI/2);
+      loft('Star Foot',[0,1.25].map(y=>rect(-1.1,1.1,.25,size*.84).map(([u,v])=>[u,y,v])),gold,gold,.54,'gold',lift,Math.PI/2);
+    }
+  }else if(kind==='Gift'){
+    const w=r*.69,d=r*.61;
+    const box=(y,u,v)=>octagon(0,0,u,v,.38).map(([a,b])=>[a,y,b]);
+    loft('Gift',[box(0,w-.3,d-.3),box(.35,w,d),box(h-1.65,w,d),box(h-1.26,w+.37,d+.37),
+      box(h-.28,w+.37,d+.37),box(h,w+.1,d+.1)],0xbf1326,0xfa3541);
+    // The cross and both bow loops are one flat-backed applique.
+    const trim=(name,rings)=>loft(name,rings,gold,0xffbf39,yaw,'gold',h);
+    for(const [u,v] of [[w+.12,.83],[.83,d+.12]])trim('Ribbon',[box(0,u,v),box(.85,u,v)]);
+    for(const s of [-1,1]){
+      const loop=(y,c,u,v)=>octagon(s*c,0,u,v,.25).map(([a,b])=>[a,y,b]);
+      trim('Bow',[loop(.68,w*.34,w*.29,.75),loop(1.45,w*.46,w*.39,1.32),
+        loop(2.23,w*.58,w*.33,1.1),loop(2.65,w*.62,w*.2,.77)]);
+    }
+    trim('Knot',profile([[.63,.91],[1.6,1.08],[2.05,.68]]));
+  }else if(kind==='Snowman'){
+    // A white relief figure. Raised features can be hand painted after printing.
+    loft('Body',profile([[0,3.8],[1.6,5.05],[4.1,5.45],[6,4.97],[8.3,3.25],[8.9,2.5]]),0xddebf4,white);
+    loft('Head',profile([[8.4,2.65],[10.1,4],[12,4.25],[13.8,3.72],[15,2.48]]),white);
+    loft('Scarf',profile([[7.25,4.15],[7.8,4.63],[9.05,4.38],[9.42,3.97]]),0xbc1425,red);
+    loft('Scarf Tail',profile([[4.3,.94,-1.85,4.67],[6.6,1.05,-1.48,4.42],[8.6,1.04,-1.2,3.69]]),red);
+    loft('Hat',profile([[13.8,3.72],[14.35,4.3],[15.34,4.18],[15.64,3.65],[17.5,2.56,.48],[18.9,1.12,1.48]]),0xd31730,red);
+    loft('Pom',profile([[18.43,1.05,1.53],[19.53,1.49,1.8],[20.8,.68,1.93]]),white);
+    for(const side of [-1,1])loft('Eye',profile([[11.71,.42,side*1.58,3.65],[12.35,.75,side*1.58,3.72],[12.96,.44,side*1.58,3.56]]),0x154331);
+    loft('Nose',profile([[10.35,.66,.06,3.6],[11.18,.96,.05,4.12],[11.65,.59,.15,5.3],[11.95,.34,.25,5.97]]),0xf67807,gold);
+    for(const y of [3,5.6])loft('Button',profile([[y-.62,.42,0,5],[y,.8,0,5.12],[y+.62,.46,0,4.96]]),0x126343);
+  }
+  return parts;
+}
+function christmasField(meshFits){
+  const {L,W,H}=state,result=[],rand=cloudNoise;
+  // Test in each panel's own axes so a tall fir can use the space under the ridge.
+  const roof=pinTemplate.getObjectByName('Roof 12');
+  roof.updateWorldMatrix(true,true);
+  const limits=[];
+  roof.traverse(o=>{
+    if(!o.isMesh||o.userData.pinFace)return;
+    if(!o.geometry.boundingBox)o.geometry.computeBoundingBox();
+    const local=o.matrixWorld.clone().invert().multiply(new THREE.Matrix4().makeTranslation(0,3.5-H,0));
+    const scale=o.getWorldScale(new THREE.Vector3());
+    limits.push({local,box:o.geometry.boundingBox,margin:2.01/Math.min(scale.x,scale.y,scale.z)});
+  });
+  const clearRoof=mesh=>{
+    const p=mesh.geometry.attributes.position,v=new THREE.Vector3(),bounds=new THREE.Box3();
+    return limits.every(({local,box,margin})=>{
+      bounds.makeEmpty();
+      for(let j=0;j<p.count;j++)bounds.expandByPoint(v.fromBufferAttribute(p,j).applyMatrix4(local));
+      return cloudBoxDistance(bounds,box)>=margin;
+    });
+  };
+  const snowBase=new THREE.Color(0xdce7ee).convertSRGBToLinear();
+  const snowTip=new THREE.Color(0xfffefa).convertSRGBToLinear();
+  function bank(x,z,rx,rz,h,yaw,seed){
+    const drift=buildLowCloudMound({kind:'Snow',x,z,baseY:H,seed,yaw,rx,rz,h,spokes:9});
+    const snow=clipAgainstHouse(drift,true,meshFits,.3);
+    if(!snow)return false;
+    const {position,color}=snow.geometry.attributes;
+    for(let i=0;i<position.count;i++){
+      const c=snowBase.clone().lerp(snowTip,Math.max(0,(position.getY(i)-H)/h));
+      color.setXYZ(i,c.r,c.g,c.b);
+    }
+    snow.name='Snow Drift';result.push(snow);return true;
+  }
+  // A shallow blanket runs through the open foreground. Offset overlapping banks
+  // build three uneven crests, leaving a low saddle between each pair.
+  for(const [x,z,k] of uniformHexPoints(L,W,7.8,380)){
+    if(Math.abs(x)<14&&Math.abs(z)<14)continue;
+    for(const scale of [1,.72,.48]){
+      if(bank(x,z,(11+rand(k+3)*4)*scale,(8+rand(k+4)*3)*scale,
+        (1.65+rand(k+1)*2.45)*Math.sqrt(scale),rand(k)*Math.PI,k))break;
+    }
+  }
+  const banks=[[-26,-30,12,8,11.6,.08],[-30,-21,12,7.7,9.3,1.5],[-15,-31,14,6.7,6.8,-.1],
+    [30,-5,14,8.1,9.9,1.48],[31,7,13,6.8,7.1,1.61],[29,16,10,7.8,5.1,1.34],
+    [6,31,11,6.8,6.8,-.14],[13,32,9,5.7,4.9,.16],[-31,8,12,6.8,5.8,1.53]];
+  if(state.puzzle){
+    // Shorter drifts straddle the connector without covering its opening.
+    banks.splice(3,3,[30,-13,7.1,6.4,7.6,1.44],[30,15,8.2,7.1,9.3,1.53],[29,20,7,6,5.7,1.3]);
+  }
+  banks.forEach(([x,z,rx,rz,h,yaw],i)=>{
+    for(const scale of [1,.88,.74])if(bank(x,z,rx*scale,rz*scale,h*scale,yaw,2700+i))break;
+  });
+  const occupied=[];
+  const sites=uniformHexPoints(L,W,2.6,760).filter(([x,z])=>Math.abs(x)>26||Math.abs(z)>26);
+
+  function place(kind,r,h,seed,tx,tz){
+    const distance=([x,z])=>Math.hypot(x-tx,z-tz);
+    for(const [x,z] of [[tx,tz],...sites].sort((a,b)=>distance(a)-distance(b))){
+      if(Math.abs(x)+r>L/2-1||Math.abs(z)+r>W/2-1||Math.max(Math.abs(x),Math.abs(z))<24.1+r||
+        occupied.some(o=>Math.hypot(o.x-x,o.z-z)<o.r+r+1.2))continue;
+      const pieces=christmasProp(kind,x,z,r,h,seed);
+      if(!pieces.every(m=>{
+        m.geometry.computeBoundingBox();return clearRoof(m)&&meshFits(m);
+      })) {for(const m of pieces)m.geometry.dispose();continue;}
+      const radius=r*(kind==='Tree'?.7:kind==='Gift'?.55:.5);
+      const seat=sculptedLoft([[-.5,r+.65],[snowSeat*.6,r+.15],[snowSeat,radius]].map(([y,d])=>
+        Array.from({length:10},(_,i)=>[x+d*Math.cos(i*Math.PI/5),H+y,z+d*Math.sin(i*Math.PI/5)])),0xdce7ee,0xfffefa);
+      seat.name='Snow Seat';
+      if(!meshFits(seat)){for(const m of [...pieces,seat])m.geometry.dispose();continue;}
+      result.push(seat,...pieces);occupied.push({x,z,r});return;
+    }
+  }
+  place('Tree',7.15,22,901,20.1,-31.4);
+  place('Gift',5.35,6.2,411,-31.7,29);
+  place('Gift',4.1,4.5,412,15.8,33);
+  place('Gift',3.65,4.1,413,-32.6,18.4);
+  place('Snowman',6.2,21,501,28.1,31.7);
+  place('Tree',3.9,9.4,902,-20,31);
+  place('Tree',3.1,7.4,903,-32,-17);
+  place('Gift',4.3,4.8,414,33,-31.3);
+  // Clamp whole triangles under the removable feet, including faces spanning a seat
+  // without any vertices inside it. Weld duplicate vertices by their coordinates.
+  const feet=result.filter(m=>m.userData.batch&&m.geometry.boundingBox.min.y<=H+snowSeat+.01)
+    .map(m=>m.geometry.boundingBox.clone().expandByScalar(.12));
+  for(const m of result){
+    if(m.name!=='Snow Drift')continue;
+    const g=m.geometry,p=g.attributes.position,near=feet.filter(box=>box.intersectsBox(g.boundingBox));
+    if(!near.length)continue;
+    const lowered=new Set(),tri=new THREE.Triangle();
+    const key=i=>p.getX(i)+','+p.getZ(i);
+    for(let i=0;i<p.count;i+=3){
+      tri.a.fromBufferAttribute(p,i);tri.b.fromBufferAttribute(p,i+1);tri.c.fromBufferAttribute(p,i+2);
+      if(near.some(box=>box.intersectsTriangle(tri)))for(let j=i;j<i+3;j++)lowered.add(key(j));
+    }
+    for(let i=0;i<p.count;i++)if(lowered.has(key(i))&&p.getY(i)>H+snowSeat-.55){
+      p.setY(i,H+snowSeat-.55+.4*rand(p.getX(i)+p.getZ(i)));
+    }
+    g.computeBoundingBox();g.computeVertexNormals();
+  }
+  return result;
+}
 function decorations(outline,style,notches,tile=null,cloudPhases=null){
-  const {L,W,H,puzzle,density,dual}=state;
-  if(!density || style>1) return [];
+  const {L,W,H,puzzle,dual}=state,density=style===0?state.density:2;
+  if(!density || style>2) return [];
   const result=[],rich=density===2;
   const [x0,x1,z0,z1]=bounds(outline);
   const edges=outline.map(([a,b],i)=>{
@@ -1164,8 +1350,8 @@ function decorations(outline,style,notches,tile=null,cloudPhases=null){
   });
   const fits=(x,y,z)=>{
     if(x<x0+.8||x>x1-.8||z<z0+.8||z>z1-.8||!contains(outline,x,z))return false;
-    const jointWidth=style===1?8.6:12,jointDepth=style===1?7.2:10;
-    if(puzzle&&((Math.abs(x)<jointWidth&&Math.abs(z)>W/2-jointDepth)||
+    const jointWidth=style?8.6:12,jointDepth=style?7.2:10;
+    if(puzzle&&((Math.abs(x)<jointWidth&&(z<jointDepth-W/2||z>W/2+apron-jointDepth))||
       (Math.abs(z)<jointWidth&&Math.abs(x)>L/2-jointDepth)))return false;
     if(edges.some(([a,b,u,v,len])=>{
       const t=Math.max(0,Math.min(1,((x-a)*u+(z-b)*v)/len));
@@ -1184,6 +1370,7 @@ function decorations(outline,style,notches,tile=null,cloudPhases=null){
     for(let i=0;i<pos.count;i++)if(!fits(pos.getX(i),pos.getY(i),pos.getZ(i)))return false;
     return !walls.some(planes=>intersectsHalfspaces(pos,planes));
   };
+  if(style===2)return christmasField(meshFits);
   if(style===1)return cloudDecorations(outline,tile,meshFits,rich,candidates,cloudPhases);
   for(const [x,z,k] of candidates){
     const f=cloudNoise(k+3),yaw=cloudNoise(k+4)*2*Math.PI;
@@ -1202,7 +1389,7 @@ function deck(outline,bottom,style,mount,under=[],notches=[]){
   const {L,W,H,puzzle}=state, colors=palette[style];
   const features=[...mount.cuts,...mount.braces,...under];
   const b=bounds(outline);
-  const border=rect(-L/2+1,L/2-1,-W/2+1,W/2-1);
+  const border=rect(-L/2+1,L/2-1,-W/2+1,W/2+apron+1);
   const shearBounds=mount.zones.flatMap(({axis,center,r,datum})=>{
     const strip=(lo,hi)=>axis==='x'?rect(lo,hi,b[2],b[3]):rect(b[0],b[1],lo,hi);
     return [strip(center-r,center+r),strip(center-r,datum)];
@@ -1230,7 +1417,7 @@ function deck(outline,bottom,style,mount,under=[],notches=[]){
     }
     return [x+dx,y+dy,z+dz];
   };
-  return solid(outline,[border,...shearBounds,...notches,...features.map(f=>f.poly)],(x,z)=>{
+  return solid(outline,[border,rect(-L/2,L/2,W/2,W/2+apron),...shearBounds,...notches,...features.map(f=>f.poly)],(x,z)=>{
     if(notches.some(poly=>contains(poly,x,z))) return null;
     let top=H,base=bottom,color=colors[0],side=colors[1];
     for(const f of under) if(contains(f.poly,x,z)) base=Math.max(base,f.y);
@@ -1239,7 +1426,7 @@ function deck(outline,bottom,style,mount,under=[],notches=[]){
       for(const f of mount.braces) if(f.y>top && contains(f.poly,x,z)){
         top=f.y;color=side=f.color;
       }
-      if(top===H && !contains(border,x,z)){
+      if(top===H && z<W/2 && !contains(border,x,z)){
         color=colors[1];
         if(!puzzle) top=H-.55;
       }
@@ -1250,10 +1437,10 @@ function deck(outline,bottom,style,mount,under=[],notches=[]){
 function tray(outline,lower,rails,pegs){
   return solid(outline,[...rails,...pegs],(x,z)=>{
     let top=lower;
-    if(rails.some(p=>contains(p,x,z))) top=lower+1;
+    if(rails.some(p=>contains(p,x,z))) top=lower+.7;
     else if(pegs.some(p=>contains(p,x,z))) top=lower+1.2;
     return {base:0,top,color:0x536376,side:0x475569};
-  },[0,lower,lower+1,lower+1.2]);
+  },[0,lower,lower+.7,lower+1.2]);
 }
 
 function material(color,extra={}){return new THREE.MeshStandardMaterial({color,flatShading:true,...extra});}
@@ -1345,9 +1532,30 @@ function makePins(){
   return group;
 }
 
+// Detachable snowbank on the 10 mm apron. The same slot accepts all three role pins.
+const roleStand={x:-23,z:45,slotWidth:23.9,slotGap:1.9,floor:1.6};
+function snowStand(){
+  const {x,z,slotWidth,slotGap,floor}=roleStand;
+  const rim=octagon(0,0,14.75,4.7,2.35),slot=rect(-slotWidth/2,slotWidth/2,-slotGap/2,slotGap/2);
+  const stand=solid(rim,[slot,rect(-8,5,-2.4,2.7)],(u,v)=>({base:0,
+    top:contains(slot,u,v)?floor:5,color:0xfffefa,side:0xe1edf6}),[0,floor,5],([u,v],y)=>{
+      // Keep both cheeks straight at the slot and taper the outer snowbanks.
+      const edge=Math.max(Math.abs(v)/4.7,Math.abs(u)/14.75);
+      const drop=1.6*Math.max(0,(edge-.82)/.18)+.43*Math.sin(u*.41+v*.34);
+      return [x+u,state.H+(y===5?y-drop:y),z+v];
+    });
+  stand.name='Role Stand';stand.userData.batch='stand';
+  const parts=[stand];
+  for(const [u,v,w,d,h,k] of [[-7,2.88,5,1.52,5.65,30],[3,2.78,6.4,1.48,5.42,33],[9,-2.78,4,1.45,5.7,39]]){
+    const m=buildLowCloudMound({kind:'Snow',x:x+u,z:z+v,baseY:state.H+.62,seed:k,rx:w,rz:d,h});
+    m.name='Stand Drift';m.userData.batch='stand';parts.push(m);
+  }
+  return parts;
+}
 function activeTiles(){return state.tiles || Array(6).fill(state.theme);}
 function towns(){return !state.puzzle || state.town===0?[[0,0]]:state.town===1?[[0,0],[1,0]]:[[0,0],[1,0],[0,-1],[1,-1]];}
 function assemble(){
+  $('stage').classList.toggle('xmas-mode',state.theme===2);
   $('stage').classList.toggle('cloud-mode',state.theme===1);
   if(!scene) return;
   if(world){
@@ -1359,23 +1567,23 @@ function assemble(){
   const {L,W,H,dual,puzzle}=state,mount=mountShapes(H),outline=perimeter(L,W,puzzle);
   const x=L/2,z=W/2,fullOutline=rect(-x,x,-z,z);
   const notch=[[5.25,0],[7.78,5],[6.65,6.25],[-6.65,6.25],[-7.78,5],[-5.25,0]];
-  const notches=puzzle?[notch.map(([a,b])=>[a,z-b]),notch.map(([a,b])=>[b-x,a])]:[];
+  const notches=puzzle?[notch.map(([a,b])=>[a,z+apron-b]),notch.map(([a,b])=>[b-x,a])]:[];
   const add=(parent,mesh)=>{parent.add(mesh);printParts.push(mesh);return mesh;};
   if(dual){
     // Leave stock below even the tilted low edge of a wall slot.
     const lower=Math.min(Math.round(H*.42),H-5.5),bay=L/3,seam=.15;
-    const rails=[-L/6,L/6].map(t=>rect(t-.6,t+.6,-z+1,z-1));
+    const rails=[-L/6,L/6].map(t=>rect(t-.6,t+.6,-z+1,z+apron-1));
     rails.push(rect(-x+(puzzle?7:1),x-1,-.6,.6));
     const pegs=[];
     for(const a of [-1,1]) for(const b of [-1,1]){
-      pegs.push(octagon(a*(x-5.6),b*(z-5.6),1.6,1.6,.47));
+      pegs.push(octagon(a*(x-5.6),b*(z-5.6)+(b>0?apron:0),1.6,1.6,.47));
     }
     add(unit,tray(outline,lower,rails,pegs)).userData.lower=true;
     const pocket=(p,h)=>{
       const [a,b,c,d]=bounds(p);
       return {poly:rect(a-.25,b+.25,c-.25,d+.25),y:lower+h};
     };
-    const under=[...rails.map(p=>pocket(p,1.25)),...pegs.map(p=>pocket(p,1.45))];
+    const under=[...rails.map(p=>pocket(p,.9)),...pegs.map(p=>pocket(p,1.45))];
     const tiles=activeTiles(),masterScenes=new Map();
     state.dual=false;
     try{
@@ -1384,10 +1592,10 @@ function assemble(){
       }
     }finally{state.dual=dual;}
     tiles.forEach((style,i)=>{
-      if(style===3) return;
+      if(style===4) return;
       const c=i%3,back=i<3;
       const tx0=c===0?-x:-x+c*bay+seam,tx1=c===2?x:-x+(c+1)*bay-seam;
-      const tz0=back?-z:seam,tz1=back?-seam:z;
+      const tz0=back?-z:seam,tz1=back?-seam:z+apron;
       const poly=rect(tx0,tx1,tz0,tz1);
       const holder=new THREE.Group();holder.userData.tile=i;unit.add(holder);
       add(holder,deck(poly,lower+.025,style,mount,under,notches));
@@ -1410,7 +1618,7 @@ function assemble(){
   }
   const pins=pinTemplate.clone(true);pins.position.y=H-3.5;pins.userData.pins=true;unit.add(pins);
   towns().slice(1).forEach(([x,z])=>{
-    const duplicate=unit.clone(true);duplicate.position.set(x*L,0,z*W);world.add(duplicate);
+    const duplicate=unit.clone(true);duplicate.position.set(x*L,0,z*(W+apron));world.add(duplicate);
   });
   world.traverse(o=>{if(o.userData.tile!==undefined) tileParts.push(o);});
   updateExplosion();updateVisibility();syncStatus();
@@ -1445,7 +1653,7 @@ function updateVisibility(){
   guide.visible=state.bed;
 }
 function syncStatus(){
-  const {L,W,H,puzzle}=state, l=L+(puzzle?6:0),w=W+(puzzle?6:0);
+  const {L,W,H,puzzle}=state, l=L+(puzzle?6:0),w=W+apron+(puzzle?6:0);
   $('footprint').textContent=l+' × '+w+' × '+H+' mm';
   const fits=l<=180 && w<=180;
   $('fit').textContent=fits?'✓ A1 mini 可打印':'⚠ 超出热床';
@@ -1459,8 +1667,8 @@ function resize(){
 function frame(){
   if(!camera)return;
   const layout=towns(), nx=layout.some(p=>p[0])?2:1, nz=layout.some(p=>p[1])?2:1;
-  controls.target.set((nx-1)*state.L/2,22,-(nz-1)*state.W/2);
-  const radius=Math.hypot((nx*state.L+10)/2,(nz*state.W+10)/2,42);
+  controls.target.set((nx-1)*state.L/2,20,apron/2-(nz-1)*(state.W+apron)/2);
+  const radius=Math.hypot((nx*state.L+10)/2,(nz*(state.W+apron)+10)/2,42);
   const vfov=THREE.MathUtils.degToRad(camera.fov/2);
   const hfov=Math.atan(Math.tan(vfov)*camera.aspect);
   const distance=radius/Math.sin(Math.min(vfov,hfov))*1.04;
@@ -1556,17 +1764,30 @@ function binarySTL(root,meshes){
   }
   return data;
 }
+function printBatch(batch){
+  const root=new THREE.Group();
+  // Keep the optional standalone bracket available without placing it on the scene.
+  const pieces=batch==='stand'?snowStand():printParts;
+  for(const m of pieces){
+    if((m.userData.batch||'snow')!==batch)continue;
+    const part=m.clone();
+    if(m.userData.bed){part.matrixAutoUpdate=false;part.matrix.fromArray(m.userData.bed);}
+    if(batch==='stand')part.position.y=-state.H;
+    root.add(part);
+  }
+  return binarySTL(root,root.children);
+}
 function download(lowerOnly){
   if(!unit)return;
   if(pending){cancelAnimationFrame(pending);pending=0;assemble();}
-  const saved=state.explode;let data;
+  const saved=state.explode,batch=state.theme===2?$('batch').value:null;let data;
   try{
     state.explode=0;updateExplosion();
-    data=binarySTL(unit,printParts.filter(m=>!lowerOnly||m.userData.lower));
+    data=batch?printBatch(batch):binarySTL(unit,printParts.filter(m=>!lowerOnly||m.userData.lower));
   }finally{state.explode=saved;updateExplosion();}
   const link=document.createElement('a');
   link.href=URL.createObjectURL(new Blob([data],{type:'model/stl'}));
-  link.download='aws-ug-base-'+slugs[state.theme]+(lowerOnly?'-lower':'')+'.stl';
+  link.download='aws-ug-base-'+slugs[state.theme]+(batch?'-'+batch:lowerOnly?'-lower':'')+'.stl';
   document.body.append(link);link.click();link.remove();
   setTimeout(()=>URL.revokeObjectURL(link.href),1000);
 }
@@ -1596,32 +1817,42 @@ function updateTiles(){
 for(const [i,label] of ['后左','后中','后右','前左','前中','前右'].entries()){
   const button=document.createElement('button'), caption=document.createElement('small');
   caption.textContent=label;button.append(document.createTextNode(''),caption);
-  button.onclick=()=>{state.tiles=activeTiles().slice();state.tiles[i]=(state.tiles[i]+1)%4;updateTiles();rebuild();};
+  button.onclick=()=>{state.tiles=activeTiles().slice();state.tiles[i]=[1,3,3,4,0][state.tiles[i]];updateTiles();rebuild();};
   $('tiles').append(button);
 }
 for(const [label,preset] of [
-  ['全草坪',[0,0,0,0,0,0]],['草坪+云端',[1,0,1,0,1,0]],['分批 3/6',[0,3,0,3,0,3]],['重置满格',null]
+  ['全草坪',[0,0,0,0,0,0]],['草坪+云端',[1,0,1,0,1,0]],['分批 3/6',[0,4,0,4,0,4]],['重置满格',null]
 ]){
   const button=document.createElement('button');button.textContent=label;
   button.onclick=()=>{state.tiles=preset?.slice()||null;updateTiles();rebuild();};
   $('presets').append(button);
 }
 updateTiles();
-segments('theme',names.slice(0,2),()=>{updateTiles();rebuild();});
+function syncOptions(){
+  const winter=state.theme===2;
+  if(winter)state.dual=$('dual').checked=false;
+  $('grass-density').hidden=state.theme!==0;
+  $('dual-control').hidden=winter;
+  $('batch').hidden=!winter;
+  $('dual-options').hidden=$('lower').hidden=!state.dual;
+  $('export').textContent=state.dual?'导出整套 STL':'导出 STL';
+}
+segments('theme',names.slice(0,3),()=>{state.tiles=null;syncOptions();updateTiles();rebuild();});
 segments('density',['无','简约','丰富'],rebuild);
 segments('town',['1 栋','2 栋并排','2×2 小镇'],()=>{rebuild();frame();});
-for(const id of ['L','W','H','explode']){
+syncOptions();
+for(const id of ['explode']){
   $(id).addEventListener('input',e=>{
     state[id]=+e.target.value;
     document.querySelector('output[for="'+id+'"]').value=e.target.value+(id==='explode'?'%':'');
-    if(id==='explode') updateExplosion();else{syncStatus();rebuild();}
+    updateExplosion();
   });
-  if(id!=='explode') $(id).addEventListener('change',()=>{if(towns().length>1)frame();});
+
 }
 for(const id of ['puzzle','dual']){
   $(id).onchange=()=>{
     state[id]=$(id).checked;$(id+'-options').hidden=!state[id];
-    $('lower').hidden=!state.dual;$('export').textContent=state.dual?'导出整套 STL':'导出 STL';
+    syncOptions();
     syncStatus();rebuild();if(id==='puzzle'&&state.town)frame();
   };
 }
