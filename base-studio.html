@@ -17,16 +17,18 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2.5px solid #2e
 .checkin-head h1{font-size:clamp(24px,2.8vw,32px);font-weight:690;letter-spacing:-.028em;margin:0;line-height:1.12}
 .checkin-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .checkin-rail{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
-.checkin-step{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:9px;box-shadow:var(--shadow-sm);transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease,background-color .16s ease}
+.checkin-step{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:9px;box-shadow:var(--shadow-sm);cursor:pointer;user-select:none;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease,background-color .16s ease}
 .checkin-step:hover{transform:translateY(-2px);border-color:var(--line-strong);box-shadow:var(--shadow-md)}
 .checkin-step.is-unlocked{border-color:rgba(22,125,129,.35);background:#f9fcfc}
 .checkin-step[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 1.5px rgba(242,112,0,.35),var(--shadow-md);background:#fffcf8}
-.checkin-num{align-self:flex-start;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--surface-soft);color:var(--ink-soft);font-variant-numeric:tabular-nums;white-space:nowrap}
+.checkin-num{align-self:flex-start;min-width:48px;max-width:100%;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--surface-soft);color:var(--ink-soft);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:text;user-select:text}
 .checkin-step.is-unlocked .checkin-num{background:#e1f1f1;color:#12595c}
 .checkin-step[aria-pressed="true"] .checkin-num{background:var(--accent);color:#fff}
 .checkin-thumb-row{display:flex;align-items:center;gap:9px}
 .checkin-thumb{width:40px;height:40px;object-fit:contain;border-radius:8px;background:#fafaf8;padding:3px;flex:none}
-.checkin-reward{font-size:12.5px;font-weight:640;color:var(--ink);line-height:1.35}
+.checkin-reward{flex:1;min-width:0;font-size:12.5px;font-weight:640;color:var(--ink);line-height:1.35;padding:2px 4px;margin:-2px -4px;border-radius:6px;cursor:text;user-select:text;word-break:break-word}
+.checkin-num:hover,.checkin-reward:hover{outline:1px dashed rgba(20,88,91,.35);outline-offset:2px}
+.checkin-num:focus,.checkin-reward:focus{outline:2px solid var(--accent);outline-offset:2px;background:#fff;color:var(--ink);white-space:normal;overflow:visible}
 
 /* Section 2: 3D Base Studio Shell */
 .studio-shell{display:flex;height:clamp(520px,66vh,680px);margin-top:20px;border-radius:20px;border:1px solid var(--line);overflow:hidden;background:#fff;box-shadow:var(--shadow-md)}
@@ -96,6 +98,7 @@ input[type=range]{width:100%;margin:0;accent-color:#187458}
     <div class="checkin-head">
       <h1 id="checkinTitle">六步集齐徽章与底座</h1>
       <div class="checkin-actions">
+        <button type="button" class="project-btn" id="checkinResetTextBtn" title="恢复默认文案" aria-label="恢复默认文案" hidden>↺</button>
         <button type="button" class="project-btn" id="checkinNextBtn">逐步演示 (1→6)</button>
         <button type="button" class="project-btn primary" id="checkinFullBtn">完整 6/6</button>
       </div>
@@ -2265,21 +2268,107 @@ function applyCheckinStep(stepCount){
   state.tiles=Array.from({length:6},(_,i)=>i<k?state.theme:4);
   syncOptions();updateTiles();rebuild();
 }
+const CHECKIN_TEXT_KEY='aws-ug-checkin-custom-v1';
+let customCheckinTexts={};
+try{
+  const raw=JSON.parse(localStorage.getItem(CHECKIN_TEXT_KEY)||'{}');
+  if(raw&&typeof raw==='object'&&!Array.isArray(raw))customCheckinTexts=raw;
+}catch{}
+function saveCheckinTexts(){
+  try{localStorage.setItem(CHECKIN_TEXT_KEY,JSON.stringify(customCheckinTexts));}catch{}
+  const resetBtn=$('checkinResetTextBtn');
+  if(resetBtn)resetBtn.hidden=Object.keys(customCheckinTexts).length===0;
+}
 function renderAcquisitionSection(){
   const rail=$('checkinRail');
+  const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   if(rail&&Array.isArray(rulesConfig.checkinSteps)){
-    rail.innerHTML=rulesConfig.checkinSteps.map(item=>`
-      <button type="button" class="checkin-step is-unlocked" data-step="${item.step}" aria-pressed="false">
-        <span class="checkin-num">${item.milestone}</span>
+    const byStep=new Map(rulesConfig.checkinSteps.map(it=>[String(it.step),it]));
+    rail.innerHTML=rulesConfig.checkinSteps.map(item=>{
+      const ov=customCheckinTexts[String(item.step)]||{};
+      const milestone=typeof ov.milestone==='string'&&ov.milestone.trim()?ov.milestone:item.milestone;
+      const reward=typeof ov.reward==='string'&&ov.reward.trim()?ov.reward:item.reward;
+      return `
+      <div class="checkin-step is-unlocked" role="button" tabindex="0" data-step="${item.step}" aria-pressed="false">
+        <span class="checkin-num" contenteditable="true" spellcheck="false" data-field="milestone" aria-label="第 ${item.step} 步标题">${esc(milestone)}</span>
         <div class="checkin-thumb-row">
-          <img class="checkin-thumb" src="${item.image}" alt="${item.reward}" loading="lazy" onerror="this.hidden=true">
-          <span class="checkin-reward">${item.reward}</span>
+          <img class="checkin-thumb" src="${esc(item.image)}" alt="" onerror="this.hidden=true">
+          <span class="checkin-reward" contenteditable="true" spellcheck="false" data-field="reward" aria-label="第 ${item.step} 步内容">${esc(reward)}</span>
         </div>
-      </button>`).join('');
+      </div>`;
+    }).join('');
+    const saveEl=el=>{
+      const card=el.closest('[data-step]');if(!card)return;
+      const sk=card.dataset.step,field=el.dataset.field,base=byStep.get(sk);if(!base)return;
+      const val=el.textContent;
+      if(val.trim()===''||val===base[field]){
+        if(customCheckinTexts[sk]){delete customCheckinTexts[sk][field];if(!Object.keys(customCheckinTexts[sk]).length)delete customCheckinTexts[sk];}
+      }else{
+        customCheckinTexts[sk]={...(customCheckinTexts[sk]||{}),[field]:val};
+      }
+      saveCheckinTexts();
+    };
     rail.addEventListener('click',e=>{
+      if(e.target.closest('[contenteditable="true"]'))return;
       const btn=e.target.closest('[data-step]');
       if(btn)applyCheckinStep(Number(btn.dataset.step));
     });
+    rail.addEventListener('keydown',e=>{
+      const ed=e.target.closest('[contenteditable="true"]');
+      if(ed){
+        e.stopPropagation();
+        if(e.key==='Escape'){ed.blur();return;}
+        if(e.key==='Enter'&&ed.dataset.field==='milestone'){e.preventDefault();ed.blur();}
+        return;
+      }
+      const card=e.target.closest('[data-step]');
+      if(card&&e.target===card&&(e.key==='Enter'||e.key===' ')){
+        e.preventDefault();applyCheckinStep(Number(card.dataset.step));
+      }
+    });
+    rail.addEventListener('paste',e=>{
+      const ed=e.target.closest('[contenteditable="true"]');if(!ed)return;
+      e.preventDefault();
+      let text=(e.clipboardData||window.clipboardData).getData('text/plain')||'';
+      if(ed.dataset.field==='milestone')text=text.replace(/[\r\n]+/g,' ').trim();
+      const sel=window.getSelection();
+      if(sel&&sel.rangeCount){
+        const range=sel.getRangeAt(0);
+        range.deleteContents();
+        range.insertNode(document.createTextNode(text));
+        range.collapse(false);
+        sel.removeAllRanges();
+        sel.addRange(range);
+      }
+      saveEl(ed);
+    });
+    rail.addEventListener('input',e=>{
+      const ed=e.target.closest('[contenteditable="true"]');
+      if(ed)saveEl(ed);
+    });
+    rail.addEventListener('focusout',e=>{
+      const ed=e.target.closest('[contenteditable="true"]');if(!ed)return;
+      const card=ed.closest('[data-step]'),base=card&&byStep.get(card.dataset.step);
+      if(base&&ed.textContent.trim()===''){
+        ed.textContent=base[ed.dataset.field];
+        saveEl(ed);
+      }
+    });
+    const resetTextBtn=$('checkinResetTextBtn');
+    if(resetTextBtn){
+      resetTextBtn.hidden=Object.keys(customCheckinTexts).length===0;
+      resetTextBtn.addEventListener('click',()=>{
+        customCheckinTexts={};
+        try{localStorage.removeItem(CHECKIN_TEXT_KEY);}catch{}
+        rail.querySelectorAll('[data-step]').forEach(card=>{
+          const base=byStep.get(card.dataset.step);if(!base)return;
+          const m=card.querySelector('[data-field="milestone"]'),r=card.querySelector('[data-field="reward"]');
+          if(m)m.textContent=base.milestone;
+          if(r)r.textContent=base.reward;
+        });
+        resetTextBtn.hidden=true;
+      });
+    }
   }
   const ecoGrid=$('ecosystemGrid');
   const ecoIcons={
