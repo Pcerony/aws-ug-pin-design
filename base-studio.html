@@ -3,82 +3,194 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>底座工坊 · AWS UG</title>
+<title>获取与共创 · AWS UG 勋章设计</title>
 <link rel="stylesheet" href="assets/css/project.css">
 <link rel="icon" href="data:,">
 <style>
-*{box-sizing:border-box}body{margin:0}button,input{font:inherit}button{cursor:pointer;color:inherit}
-button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #177cbd;outline-offset:2px}
+*{box-sizing:border-box}body{margin:0;font-size:14px;background:var(--bg);color:var(--ink)}button,input{font:inherit}button{cursor:pointer;color:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2.5px solid #2e8e92;outline-offset:2px}
 [hidden]{display:none!important}
-body{display:flex;flex-direction:column;height:100dvh;font-size:14px}body>.project-nav{flex:none}main{display:flex;flex:1;min-height:0}.stage{flex:1;min-width:0;position:relative;isolation:isolate;background:radial-gradient(ellipse at 43% 24%,#f6fafd 0%,#edf4fb 39%,#dce9f8 100%);overflow:hidden}
+.base-page-main{max-width:1380px;margin:0 auto;padding:clamp(20px,2.8vw,36px) clamp(16px,3vw,40px) 60px}
+
+/* Section 1: 6-Step Continuous Check-in */
+.checkin-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:18px}
+.checkin-kicker{display:block;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.checkin-head h1{font-size:clamp(26px,3vw,36px);font-weight:690;letter-spacing:-.028em;margin:0;line-height:1.12}
+.checkin-sub{font-size:13.5px;color:var(--muted);margin-top:6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.checkin-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.checkin-progress{font-size:12px;font-weight:640;color:#14585b;background:#eaf4f4;border:1px solid #c6e0e1;padding:6px 13px;border-radius:999px;font-variant-numeric:tabular-nums}
+.checkin-rail{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.checkin-step{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:13px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow-sm);transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease,background-color .16s ease}
+.checkin-step:hover{transform:translateY(-2px);border-color:var(--line-strong);box-shadow:var(--shadow-md)}
+.checkin-step.is-unlocked{border-color:rgba(22,125,129,.35);background:#f9fcfc}
+.checkin-step[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 1.5px rgba(242,112,0,.35),var(--shadow-md);background:#fffcf8}
+.checkin-step-top{display:flex;justify-content:space-between;align-items:center;gap:6px;width:100%}
+.checkin-num{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--surface-soft);color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.checkin-step.is-unlocked .checkin-num{background:#e1f1f1;color:#12595c}
+.checkin-step[aria-pressed="true"] .checkin-num{background:var(--accent);color:#fff}
+.checkin-tile-tag{font-size:11px;font-weight:600;color:var(--muted)}
+.checkin-thumb-row{display:flex;align-items:center;gap:10px}
+.checkin-thumb{width:42px;height:42px;object-fit:contain;border-radius:8px;background:#fafaf8;padding:3px;flex:none}
+.checkin-reward{font-size:12.5px;font-weight:640;color:var(--ink);line-height:1.35}
+.checkin-rule{font-size:11.5px;color:var(--muted);line-height:1.48}
+
+/* Section 2: 3D Base Studio Shell */
+.studio-shell{display:flex;height:clamp(520px,66vh,680px);margin-top:20px;border-radius:20px;border:1px solid var(--line);overflow:hidden;background:#fff;box-shadow:var(--shadow-md)}
+.stage{flex:1;min-width:0;position:relative;isolation:isolate;background:radial-gradient(ellipse at 43% 24%,#f6fafd 0%,#edf4fb 39%,#dce9f8 100%);overflow:hidden}
 .stage.xmas-mode{background:radial-gradient(ellipse at 42% 22%,#f5f2e9,#cbdedc 58%,#a4bec3)}
 .stage.cloud-mode{background:radial-gradient(ellipse at 43% 24%,#dceafa 0%,#c4daf2 48%,#abc7e6 100%)}
-canvas{display:block;width:100%;height:100%;touch-action:none}.status,.actions{position:absolute;left:20px;display:flex;align-items:center;gap:8px;padding:6px;background:#ffffffef;border:1px solid #fff;box-shadow:0 3px 14px #21405d16;border-radius:8px;z-index:1}
-.status{top:18px;padding-left:10px;font-variant-numeric:tabular-nums;font-weight:700}.fit{border-radius:5px;background:#def3e5;color:#175b3b;padding:5px 7px;font-size:11px}.fit.warn{background:#fff0cf;color:#81470e}
-.actions{bottom:18px;flex-wrap:wrap;max-width:calc(100% - 40px)}button{border:1px solid transparent;background:#edf3f6;border-radius:5px;padding:6px 9px;min-height:32px}
-#batch{font:inherit;padding:6px;border:1px solid var(--line);border-radius:5px;background:white;color:inherit}
-button:hover{background:#e0ebee}button[aria-pressed=true]{background:#e1f2eb;color:#125b46;border-color:#b5d9cc}button.primary{background:#176950;color:white}button.primary:hover{background:#11523e}
-aside{width:340px;flex:none;background:#fbfdfe;border-left:1px solid var(--line);overflow:auto;padding:21px 21px 26px}
-h1{font-size:23px;margin:0 0 18px}h2{font-size:13px;margin:0 0 12px}section{border-top:1px solid var(--line);padding:15px 0}
-.control{display:grid;grid-template-columns:42px 1fr 38px;align-items:center;gap:9px;margin:9px 0}.control output{text-align:right;font-weight:650;font-variant-numeric:tabular-nums}
-input[type=range]{width:100%;margin:0;accent-color:#187458}.label{display:block;margin:12px 0 6px;font-size:12px;color:#425a67}.segments,.presets{display:flex;gap:4px}.segments button{flex:1;min-width:0;padding-inline:4px}.presets{flex-wrap:wrap;margin-top:8px}.presets button{font-size:11px}
-.switch{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;cursor:pointer;font-weight:600}.switch input{appearance:none;width:34px;height:19px;margin:0;background:#c5d1d8;border-radius:12px;position:relative;cursor:pointer}.switch input:checked{background:#17765c}.switch input:before{content:"";position:absolute;width:13px;height:13px;top:3px;left:3px;background:white;border-radius:50%;transition:transform .16s}.switch input:checked:before{transform:translateX(15px)}
-.tilegrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.tilegrid button{border:1px solid #cadcd5;min-height:48px;background:var(--tile);font-weight:650}.tilegrid small{display:block;font-weight:500;color:#425863}.info{font-size:12px;color:#48626e;cursor:help}.error{position:absolute;inset:25% 16%;display:grid;place-items:center;text-align:center;color:#63382e}
-@media(max-width:740px),(max-height:520px){body{height:auto}main{display:block;flex:none}.stage{height:56svh;min-height:330px}aside{width:auto;border-left:0;border-top:1px solid var(--line);padding:17px}.status,.actions{left:10px}.actions{bottom:10px;max-width:calc(100% - 20px)}.status{top:10px}}
+.stage.garden-mode{background:radial-gradient(ellipse at 42% 24%,#f4f8f1 0%,#e3efe0 52%,#cee0ca 100%)}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+.status,.actions{position:absolute;left:18px;display:flex;align-items:center;gap:8px;padding:6px;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.9);box-shadow:0 4px 16px rgba(20,30,45,.1);border-radius:999px;z-index:1}
+.status{top:16px;padding-left:12px;padding-right:8px;font-variant-numeric:tabular-nums;font-weight:650;font-size:12.5px}
+.fit{border-radius:999px;background:#def3e5;color:#175b3b;padding:4px 9px;font-size:11px;font-weight:600}
+.fit.warn{background:#fff0cf;color:#81470e}
+.actions{bottom:16px;flex-wrap:wrap;max-width:calc(100% - 36px);border-radius:14px;padding:7px}
+.stage button{border:1px solid transparent;background:#edf3f6;border-radius:999px;padding:6px 11px;min-height:31px;font-size:12.5px;font-weight:550}
+.stage button:hover{background:#e0ebee}
+.stage button[aria-pressed=true]{background:#e1f2eb;color:#125b46;border-color:#b5d9cc}
+.stage button.primary{background:#176950;color:#fff}
+.stage button.primary:hover{background:#11523e}
+aside{width:348px;flex:none;background:#fbfdfe;border-left:1px solid var(--line);overflow:auto;padding:20px}
+aside h2{font-size:14px;font-weight:650;margin:0 0 10px}
+aside section{border-top:1px solid var(--line);padding:14px 0}
+aside section:first-child{border-top:0;padding-top:0}
+.control{display:grid;grid-template-columns:42px 1fr 38px;align-items:center;gap:9px;margin:9px 0}
+.control output{text-align:right;font-weight:650;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;margin:0;accent-color:#187458}
+.label{display:block;margin:12px 0 6px;font-size:12px;color:#425a67}
+.segments,.presets{display:flex;gap:4px}
+.segments button,.presets button{border:1px solid var(--line);background:#f2f5f7;border-radius:8px;padding:6px 8px;font-size:12px;font-weight:550}
+.segments button{flex:1;min-width:0;padding-inline:4px}
+.segments button[aria-pressed=true]{background:#e1f2eb;color:#125b46;border-color:#b5d9cc;font-weight:650}
+.presets{flex-wrap:wrap;margin-top:8px}.presets button{font-size:11px}
+.switch{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;cursor:pointer;font-weight:600;font-size:13px}
+.switch input{appearance:none;width:34px;height:19px;margin:0;background:#c5d1d8;border-radius:12px;position:relative;cursor:pointer}
+.switch input:checked{background:#17765c}
+.switch input:before{content:"";position:absolute;width:13px;height:13px;top:3px;left:3px;background:#fff;border-radius:50%;transition:transform .16s}
+.switch input:checked:before{transform:translateX(15px)}
+.tilegrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:8px}
+.tilegrid button{border:1px solid #cadcd5;border-radius:8px;min-height:48px;background:var(--tile);font-weight:650;font-size:12px}
+.tilegrid small{display:block;font-weight:500;color:#425863;font-size:10.5px}
+.nameplate-field{display:flex;align-items:center;gap:6px;margin-top:8px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 10px}
+.nameplate-prefix{font-size:12px;font-weight:650;color:#b45d06;white-space:nowrap}
+.nameplate-field input{flex:1;min-width:0;border:0;outline:0;background:transparent;font-size:13px;font-weight:600;color:var(--ink)}
+.nameplate-chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.nameplate-chips button{border:1px solid var(--line);background:#f5f7f8;border-radius:999px;padding:4px 10px;font-size:11.5px;font-weight:550}
+.nameplate-chips button[aria-pressed="true"]{background:#fff3e3;border-color:#f09c38;color:#9d4c00;font-weight:650}
+.info{font-size:12px;color:#48626e;cursor:help}
+.error{position:absolute;inset:25% 16%;display:grid;place-items:center;text-align:center;color:#63382e}
+
+/* Section 3: Long-term Ecosystem Pillars (3 Minimal Cards) */
+.ecosystem-band{margin-top:36px;padding-top:32px;border-top:1px solid var(--line)}
+.ecosystem-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+.ecosystem-head h2{font-size:clamp(20px,2.2vw,26px);font-weight:680;letter-spacing:-.024em;margin:0}
+.ecosystem-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.eco-pillar{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:10px}
+.eco-pillar-icon{width:34px;height:34px;border-radius:10px;background:var(--surface-soft);color:var(--ink);display:inline-flex;align-items:center;justify-content:center}
+.eco-pillar-icon svg{width:17px;height:17px}
+.eco-pillar h3{font-size:16px;font-weight:660;margin:0}
+.eco-pillar p{font-size:13px;color:var(--muted);line-height:1.6;margin:0}
+
+@media(max-width:1080px){.checkin-rail{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:860px){.studio-shell{flex-direction:column;height:auto}.stage{height:54svh;min-height:340px}aside{width:auto;border-left:0;border-top:1px solid var(--line);padding:18px}.ecosystem-grid{grid-template-columns:1fr}}
+@media(max-width:650px){.checkin-rail{grid-template-columns:repeat(2,minmax(0,1fr))}.status,.actions{left:10px}.actions{bottom:10px;max-width:calc(100% - 20px)}.status{top:10px}}
 </style>
 </head>
 <body>
-<header class="project-nav"><a class="project-brand" href="index.html">AWS UG · 徽章设计</a><nav aria-label="项目导航"><a href="index.html">方案展示</a><a href="badge-dimensions.html">尺寸与组装</a><a href="factory-export.html">工厂导出</a><a href="base-studio.html" aria-current="page">底座工坊</a><a href="design-archive.html">历史档案</a><a href="项目核心规范与Agent协作指南.md">项目规划</a></nav></header>
-<main>
-<div class="stage" id="stage">
-  <div class="status"><span id="footprint">80 × 90 × 7 mm</span><span class="fit" id="fit" title="单套底座外廓；不含相邻演示单元">✓ A1 mini 可打印</span></div>
-  <div class="actions" role="group" aria-label="视图与导出">
-    <button id="pins" aria-pressed="true">徽章</button><button id="roof" aria-pressed="true">屋顶</button><button id="xray" aria-pressed="false">透视扣件</button><button id="bed" aria-pressed="false">A1 mini 热床</button>
-    <button id="reset" type="button" title="重置视角" aria-label="重置视角">↻</button><select id="batch" aria-label="圣诞打印分件" hidden><option value="snow">白色 · 雪地底座</option><option value="tree">绿色 · 圣诞树</option><option value="gift">红色 · 礼盒</option><option value="gold">橙色 · 树顶星与蝴蝶结</option><option value="snowman">雪人 · 单色打印</option><option value="stand">白色 · 身份牌雪堆支架</option></select><button class="primary" id="export">导出 STL</button><button id="lower" hidden>仅下层底座 STL</button>
-  </div>
-  <div id="error" class="error" role="alert" hidden></div>
-</div>
-<aside aria-label="底座设置">
-  <h1>底座工坊</h1>
-  <section><h2>尺寸 (mm)</h2>宽 80 × 长 90 × 高 7 <span class="info" tabindex="0" title="房屋居中于 80 × 80 mm 地面，正前方另留 10 mm 牌位。墙槽深 3.5 mm。">ⓘ</span></section>
-  <section><h2 id="scenes-label">场景风格</h2><div class="segments" id="theme" role="group" aria-labelledby="scenes-label"></div>
-    <div id="grass-density" hidden><span class="label" id="density-label">装饰密度</span><div class="segments" id="density" role="group" aria-labelledby="density-label"></div></div>
-  </section>
-  <section><h2>扩展功能</h2>
-    <label class="switch">四周拼图拼接<input id="puzzle" type="checkbox" role="switch"></label>
-    <div id="puzzle-options" hidden><span class="label" id="town-label">拼接演示</span><div id="town" class="segments" role="group" aria-labelledby="town-label"></div></div>
-    <label class="switch" id="dual-control">上下双层 · 6 格地皮<input id="dual" type="checkbox" role="switch"></label>
-    <div id="dual-options" hidden>
-      <label class="control" style="grid-template-columns:72px 1fr 42px">分层拆解<input id="explode" type="range" min="0" max="100" value="0"><output for="explode">0%</output></label>
-      <div id="tiles" class="tilegrid" role="group" aria-label="地皮配置"></div>
-      <div class="presets" id="presets" role="group" aria-label="地皮预设"></div>
+<header class="project-nav"><a class="project-brand" href="index.html"><span class="brand-dot" aria-hidden="true"></span><span>AWS UG · 勋章设计</span></a><nav aria-label="项目导航"><a href="index.html">平面设计</a><a href="badge-dimensions.html">组装</a><a href="base-studio.html" aria-current="page">获取与共创</a></nav></header>
+<main class="base-page-main">
+  <section aria-labelledby="checkinTitle">
+    <div class="checkin-head">
+      <div>
+        <span class="checkin-kicker">ACQUISITION &amp; CO-CREATION</span>
+        <h1 id="checkinTitle">获取与共创 · 六步集齐徽章与底座</h1>
+        <p class="checkin-sub">
+          <span>每打卡 1 步同步解锁 1 枚徽章与 1 片底座地皮，6 步合围成屋并定制转角铭牌</span>
+          <button type="button" class="info-tip" id="checkinRuleTip" data-tip="当前为发布会规则示例；正式条件确定后仅替换 assets/js/acquisition-rules.js 即可无缝上线。" aria-label="获取规则说明">ⓘ</button>
+        </p>
+      </div>
+      <div class="checkin-actions">
+        <span class="checkin-progress" id="checkinProgress" role="status">完整合屋 · 6 / 6 片底座 + 全套徽章</span>
+        <button type="button" class="project-btn" id="checkinNextBtn">逐步演示 (1→6)</button>
+        <button type="button" class="project-btn" id="checkinPlayBtn" aria-pressed="false">自动播放</button>
+        <button type="button" class="project-btn primary" id="checkinFullBtn">完整 6/6</button>
+      </div>
     </div>
+    <div class="checkin-rail" id="checkinRail" role="group" aria-label="六步打卡进度与徽章底座联动"></div>
   </section>
-</aside>
+
+  <div class="studio-shell">
+    <div class="stage" id="stage">
+      <div class="status"><span id="footprint">80 × 90 × 7 mm</span><span class="fit" id="fit" title="单套底座外廓；全套 6 格方案通用">✓ A1 mini 可打印</span></div>
+      <div class="actions" role="group" aria-label="视图与导出">
+        <button id="pins" aria-pressed="true">徽章</button><button id="roof" aria-pressed="true">屋顶</button><button id="xray" aria-pressed="false">透视扣件</button><button id="bed" aria-pressed="false">A1 mini 热床</button>
+        <button id="reset" type="button" title="重置视角" aria-label="重置视角">↻</button><button class="primary" id="export">导出整套 STL</button><button id="lower">仅下层底座 STL</button>
+      </div>
+      <div id="error" class="error" role="alert" hidden></div>
+    </div>
+    <aside aria-label="底座与铭牌设置">
+      <section><h2>底座尺寸 (mm)</h2>宽 80 × 长 90 × 高 7 <span class="info" tabindex="0" title="房屋居中于 80 × 80 mm 地面，正前方另留 10 mm 牌位。四套场景统一采用 6 格上下双层结构。">ⓘ</span></section>
+      <section><h2 id="scenes-label">场景风格</h2><div class="segments" id="theme" role="group" aria-labelledby="scenes-label"></div>
+        <div id="grass-density" hidden><span class="label" id="density-label">装饰密度</span><div class="segments" id="density" role="group" aria-labelledby="density-label"></div></div>
+      </section>
+      <section><h2>6 格地皮自定义</h2>
+        <label class="control" style="grid-template-columns:72px 1fr 42px">分层拆解<input id="explode" type="range" min="0" max="100" value="0"><output for="explode">0%</output></label>
+        <div id="tiles" class="tilegrid" role="group" aria-label="地皮配置"></div>
+        <div class="presets" id="presets" role="group" aria-label="地皮预设"></div>
+      </section>
+      <section><h2>铭牌定制</h2>
+        <label class="switch">显示转角 L 形铭牌<input id="nameplate" type="checkbox" role="switch" checked></label>
+        <div class="nameplate-field">
+          <span class="nameplate-prefix">congrats</span>
+          <input id="nameplateName" type="text" maxlength="16" value="琳小轩" placeholder="输入自定义姓名" aria-label="自定义铭牌姓名">
+        </div>
+        <div class="nameplate-chips" id="nameplateChips" role="group" aria-label="常用姓名预设">
+          <button type="button" data-name="琳小轩" aria-pressed="true">琳小轩</button>
+          <button type="button" data-name="HEISEI" aria-pressed="false">HEISEI</button>
+          <button type="button" data-name="虫虫" aria-pressed="false">虫虫</button>
+          <button type="button" data-name="Suganda" aria-pressed="false">Suganda</button>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <section class="ecosystem-band" id="ecosystemSection" aria-labelledby="ecosystemTitle">
+    <div class="ecosystem-head">
+      <div>
+        <span class="checkin-kicker">LONG-TERM ECOSYSTEM</span>
+        <h2 id="ecosystemTitle">后期开放共创与长期体系</h2>
+      </div>
+    </div>
+    <div class="ecosystem-grid" id="ecosystemGrid"></div>
+  </section>
 </main>
 <script src="assets/vendor/badge-three-0.128.0.min.js"></script>
 <script src="assets/vendor/badge-orbit-0.128.0.js"></script>
 <script src="assets/js/badge-artwork.js"></script>
+<script src="assets/js/acquisition-rules.js"></script>
 <script>
 'use strict';
 const $ = id => document.getElementById(id);
 // L and W describe only the square scenery. +Z faces the door.
 const apron=10;
-const state = {L:80,W:80,H:7,theme:2,density:2,puzzle:false,dual:false,town:0,
-  tiles:null,explode:0,pins:true,roof:true,xray:false,bed:false};
+const state = {L:80,W:80,H:7,theme:5,density:2,puzzle:false,dual:true,town:0,
+  tiles:null,explode:0,pins:true,roof:true,xray:false,bed:false,nameplate:true,nameplateName:'琳小轩'};
 if(typeof location!=='undefined'){
   const t=new URLSearchParams(location.search).get('theme');
-  const idx={meadow:0,cloud:1,christmas:2,'0':0,'1':1,'2':2}[t];
-  if(idx!==undefined)state.theme=idx;
+  const idx={meadow:0,cloud:1,christmas:5,'christmas-v4':5,'new-christmas':5,snow:5,garden:6,'0':0,'1':1,'2':5,'5':5,'6':6}[t];
+  if(idx!==undefined){state.theme=idx;}
 }
-const names = ['草坪','云端','圣诞','素面','空槽'];
-const slugs = ['meadow','cloud','christmas'];
-const tileColors = ['#d9efd7','#dceeff','#fae3df','#e2e8ed','#f5f7f8'];
+const names = ['草坪','云端','圣诞','素面','空槽','新圣诞','花园'];
+const slugs = ['meadow','cloud','christmas','plain','empty','christmas-v4','garden'];
+const tileColors = ['#d9efd7','#dceeff','#fae3df','#e2e8ed','#f5f7f8','#e4f1f8','#d6ecd4'];
 const palette = [
   [0x62b432,0x458524],
-  [0xd6e8f9,0x4e8bc9,[0x6da8df,0x7cb3e5],[0xedf4fc,0xdcebfa,0xe6e8fa],0xf3a328,0xffe678],
+  [0x63a2e6,0x3970b2,[0x6da8df,0x7cb3e5],[0xedf4fc,0xdcebfa,0xe6e8fa],0xf3a328,0xffe678],
   [0xf3f6fa,0xb5c9ce],
-  [0x8594a2,0x617485], [0x475569,0x475569]
+  [0x8594a2,0x617485], [0x475569,0x475569],
+  [0xf3f6fa,0xb5c9ce],
+  [0x5fa751,0x447c3a]
 ];
 const EPS = 1e-7;
 const rect = (x0,x1,z0,z1) => [[x0,z0],[x1,z0],[x1,z1],[x0,z1]];
@@ -441,6 +553,7 @@ function meshVolume(mesh){
   return volume;
 }
 function sliceMeshToTile(mesh,tx0,tx1,tz0,tz1){
+  if(mesh.sliceBank)return mesh.sliceBank(tx0,tx1,tz0,tz1);
   if(!mesh.geometry.boundingBox)mesh.geometry.computeBoundingBox();
   const box=mesh.geometry.boundingBox;
   if(box.max.x<=tx0||box.min.x>=tx1||box.max.z<=tz0||box.min.z>=tz1)return null;
@@ -634,52 +747,10 @@ function buildCrescentMoon(cx,cy,cz,scale,yaw){
   mesh.castShadow=mesh.receiveShadow=true;
   return mesh;
 }
-const geodesics=new Map();
-function buildIcosphere(detail){
-  if(geodesics.has(detail))return geodesics.get(detail);
-  const t=(1+Math.sqrt(5))/2;
-  const vertices=[[-1,t,0],[1,t,0],[-1,-t,0],[1,-t,0],[0,-1,t],[0,1,t],
-    [0,-1,-t],[0,1,-t],[t,0,-1],[t,0,1],[-t,0,-1],[-t,0,1]]
-    .map(p=>new THREE.Vector3(...p).normalize());
-  let faces=[[0,11,5],[0,5,1],[0,1,7],[0,7,10],[0,10,11],[1,5,9],[5,11,4],[11,10,2],
-    [10,7,6],[7,1,8],[3,9,4],[3,4,2],[3,2,6],[3,6,8],[3,8,9],[4,9,5],[2,4,11],
-    [6,2,10],[8,6,7],[9,8,1]];
-  const u=new THREE.Vector3(),v=new THREE.Vector3();
-  for(const face of faces){
-    const [a,b,c]=face.map(i=>vertices[i]);
-    if(u.subVectors(b,a).cross(v.subVectors(c,a)).dot(a)<0)[face[1],face[2]]=[face[2],face[1]];
-  }
-  for(let step=0;step<detail;step++){
-    const cache=new Map();
-    const midpoint=(a,b)=>{
-      const key=Math.min(a,b)+':'+Math.max(a,b);
-      if(!cache.has(key)){
-        cache.set(key,vertices.length);
-        vertices.push(vertices[a].clone().add(vertices[b]).normalize());
-      }
-      return cache.get(key);
-    };
-    faces=faces.flatMap(([a,b,c])=>{
-      const ab=midpoint(a,b),bc=midpoint(b,c),ca=midpoint(c,a);
-      return [[a,ab,ca],[b,bc,ab],[c,ca,bc],[ab,bc,ca]];
-    });
-  }
-  const sphere={vertices,faces};geodesics.set(detail,sphere);
-  return sphere;
-}
-const cloudForms={
-  heroTwin:{rx:13.8,rz:5.4,h:11.4,arch:-1.6,peakCount:2},
-  smallPillow:{rx:9.3,rz:7.2,h:4.0}
-};
 function cloudNoise(n){
   const v=Math.sin(n*127.1+311.7)*43758.5453;
   return v-Math.floor(v);
 }
-function wallAxisYaw(x,z,seed=0,jitter=3){
-  const baseYaw=Math.abs(z)>=Math.abs(x)?(z>=0?0:Math.PI):(x>=0?Math.PI/2:-Math.PI/2);
-  return baseYaw+(cloudNoise(seed)-.5)*2*jitter*Math.PI/180;
-}
-let cloudDome;
 function cleanCloudSurface(mesh,baseY=state.H){
   const p=mesh.geometry.attributes.position,limit=baseY+.05;
   const a=new THREE.Vector3(),b=new THREE.Vector3(),c=new THREE.Vector3();
@@ -690,103 +761,6 @@ function cleanCloudSurface(mesh,baseY=state.H){
     if(area<1e-5||normal.y<-.02*area)return false;
   }
   return true;
-}
-function upperCloudDome(){
-  if(cloudDome)return cloudDome;
-  const sphere=buildIcosphere(2),points=sphere.vertices.slice(),faces=[],cuts=new Map();
-  const crossing=(a,b)=>{
-    if(Math.abs(points[a].y)<EPS)return a;
-    if(Math.abs(points[b].y)<EPS)return b;
-    const key=Math.min(a,b)+':'+Math.max(a,b);
-    if(!cuts.has(key)){
-      const p=points[a],q=points[b];
-      cuts.set(key,points.length);
-      points.push(p.clone().lerp(q,p.y/(p.y-q.y)).setY(0));
-    }
-    return cuts.get(key);
-  };
-  // Split at the deck and stitch the equator to a vertical, buried skirt.
-  const rim=new Map();
-  for(const face of sphere.faces){
-    const polygon=[];
-    for(let i=0;i<3;i++){
-      const a=face[i],b=face[(i+1)%3],p=points[a],q=points[b];
-      if(p.y>=0)polygon.push(a);
-      if(p.y*q.y<0)polygon.push(crossing(a,b));
-    }
-    if(polygon.length<3||!polygon.some(i=>points[i].y>EPS))continue;
-    for(let i=1;i+1<polygon.length;i++)faces.push([polygon[0],polygon[i],polygon[i+1]]);
-    polygon.forEach((a,i)=>{
-      const b=polygon[(i+1)%polygon.length];
-      if(Math.abs(points[a].y)>EPS||Math.abs(points[b].y)>EPS)return;
-      if(rim.get(b)===a)rim.delete(b);else rim.set(a,b);
-    });
-  }
-  const foot=new Map(),base=points.length;
-  points.push(new THREE.Vector3(0,-.6,0));
-  for(const i of new Set([...rim.keys(),...rim.values()])){
-    foot.set(i,points.length);points.push(points[i].clone().setY(-.6));
-  }
-  for(const [a,b] of rim){
-    const u=foot.get(a),v=foot.get(b);
-    faces.push([b,a,u],[b,u,v],[v,u,base]);
-  }
-  return cloudDome={points,faces};
-}
-function buildTallCloud(spec){
-  const {rx,rz,h,x=0,z=0,baseY=0,seed=0,emerge=.75,arch=0,peakCount=3}=spec;
-  const {points,faces}=upperCloudDome();
-  const risePow=.82-.28*emerge;
-  const cutFrac=.78+.10*cloudNoise(seed+131),rawH=h/cutFrac;
-  const tiltDeg=5+8*cloudNoise(seed+137),tilt=tiltDeg*Math.PI/180;
-  const az=2*Math.PI*cloudNoise(seed+141);
-  const nx=-Math.sin(tilt)*Math.cos(az),ny=-Math.cos(tilt),nz=-Math.sin(tilt)*Math.sin(az);
-  const planeY=baseY+h*(.94+.06*cloudNoise(seed+149));
-  const white=new THREE.Color(seed%3?0xf3f8fe:0xe9f2fc).convertSRGBToLinear();
-  const peaks=Array.from({length:peakCount},(_,i)=>{
-    const n=seed+83*i;
-    return [-.68+1.36*i/(peakCount-1)+.18*(cloudNoise(n)-.5),
-      .30+.16*cloudNoise(n+3),.65+.45*cloudNoise(n+7)];
-  });
-  const phase=2*Math.PI*cloudNoise(seed+72);
-  const normal=new THREE.Vector3(),edge=new THREE.Vector3();
-  for(const sculpt of [1,.75,.5,.25,0]){
-    const trial=points.map(({x,y,z})=>{
-      const foot=y<0,up=Math.max(0,y),theta=Math.atan2(z,x);
-      const hash=Math.round(x*4096)*131+Math.round(up*4096)*313+Math.round(z*4096)*617+seed*71;
-      const grain=.14*(cloudNoise(hash)-.5);
-      const ridge=peaks.reduce((sum,[c,w,a])=>sum+a*Math.exp(-(((x-c)/w)**2)),0);
-      const rise=Math.pow(up,risePow);
-      const radius=1-.12*up+sculpt*(.065*Math.sin(3*theta+phase)+.035*Math.cos(5*theta-phase)+grain*up);
-      return new THREE.Vector3(rx*x*radius,foot?-.6:rise*(.38+.62*ridge)*(1+grain*(1-.55*up)),
-        rz*z*radius+sculpt*arch*up*(x*x-.3));
-    });
-    const scale=rawH/Math.max(...trial.map(p=>p.y));
-    for(const p of trial)if(p.y>0)p.y*=scale;
-    if(faces.every(([i,j,k])=>{
-      const a=trial[i],b=trial[j],c=trial[k];
-      normal.subVectors(b,a).cross(edge.subVectors(c,a));
-      return normal.lengthSq()>EPS**2&&(Math.max(a.y,b.y,c.y)<=-.6||
-        normal.normalize().y>=-1e-7);
-    })){
-      const mesh=cloudMesh(spec,'tall',trial,faces);
-      const p=mesh.geometry.attributes.position;
-      let crest=-Infinity;
-      for(let i=0;i<p.count;i++)crest=Math.max(crest,
-        p.getY(i)+(nx*(p.getX(i)-x)+nz*(p.getZ(i)-z))/ny);
-      // Keep the shave deep enough even when the tilt runs downhill across the crest.
-      let d=nx*x+ny*Math.min(planeY,crest-.10*h)+nz*z;
-      const levels=Array.from({length:p.count},(_,i)=>nx*p.getX(i)+ny*p.getY(i)+nz*p.getZ(i));
-      while(levels.some(level=>Math.abs(level-d)<.002))d+=.005;
-      const shaved=clipMeshByPlane(mesh,nx,ny,nz,d,white);
-      if(shaved&&cleanCloudSurface(shaved,baseY)){
-        shaved.userData.topTiltDeg=tiltDeg;
-        return shaved;
-      }
-      shaved?.geometry.dispose();
-    }
-  }
-  return null;
 }
 function buildLowCloudMound(spec){
   const {rx,rz,h,seed=0,spokes:n=seed%2?7:8}=spec;
@@ -893,274 +867,332 @@ function cloudStarFits(star,meshFits,roof,ornaments){
     meshFits(star)&&cloudBoxDistance(box,roof)>=2&&ornaments.every(o=>
     o.star?Math.hypot(x-o.star.x,z-o.star.z)>=10:cloudBoxDistance(box,o)>=2.5);
 }
-function cloudDecorations(outline,tile,meshFits,rich,candidates,cloudPhases){
-  const {L,W,H,dual}=state,result=[];
-  const ornaments=cloudPhases?.ornaments??[],sharedHeroes=cloudPhases?.heroes??[];
-  const roof=new THREE.Box3().setFromObject(pinTemplate.getObjectByName('Roof 12'))
-    .translate(new THREE.Vector3(0,H-3.5,0));
-  const addStar=star=>{
-    const box=star.geometry.boundingBox.clone();
-    box.star=star.userData;
-    ornaments.push(box);result.push(star);
-  };
-  const [x0,x1,z0,z1]=bounds(outline);
-  const place=(kind,x,z,yaw,seed,scale=1,height=1,accept=()=>true)=>{
-    const form=cloudForms[kind];
-    for(const size of [1,.86,.72,.60,.48,.37,.29]){
-      const s=scale*size;
-      const small=kind.startsWith('small');
-      const build=small?buildLowCloudMound:buildTallCloud;
-      const mesh=build({...form,kind,x,z,yaw,seed,baseY:H,rx:Math.max(small?8:10.5,form.rx*s),
-        rz:Math.max(small?6.8:4.8,form.rz*s),h:Math.max(small?2:7.5,form.h*height*(small?s:Math.sqrt(s))),
-        emerge:.77,arch:small?0:form.arch*s});
-      if(!mesh)continue;
-      if(meshFits(mesh)&&accept(mesh)){
-        result.push(mesh);return mesh;
-      }
-      mesh.geometry.dispose();
+const cloudMaterial=new THREE.MeshStandardMaterial({
+  color:0xffffff,vertexColors:true,flatShading:false,roughness:.92,metalness:0
+});
+
+// Generate the 256 Marching Cubes cases from oriented face contours.
+// Corner bits: X, Y, Z. Split saddles around positive corners on both cubes.
+const cloudCases=Array.from({length:256},(_,mask)=>{
+  const next=new Map(),triangles=[];
+  for(const face of [[0,4,6,2],[1,3,7,5],[0,1,5,4],[2,6,7,3],[0,2,3,1],[4,5,7,6]]){
+    const edge=i=>{
+      const a=face[i%4],b=face[(i+1)%4];
+      return Math.min(a,b)*8+Math.max(a,b);
+    };
+    for(let i=0;i<4;i++){
+      if(!(mask>>face[i]&1)||(mask>>face[(i+1)%4]&1))continue;
+      let j=i+3;
+      while(mask>>face[j%4]&1)j--;
+      next.set(edge(i),edge(j));
     }
-    return null;
-  };
-  if(!dual||tile===2){
-    const compact=W<90;
-    const mx=dual?Math.min(x1-11,Math.max(x0+11,L*.32)):Math.min(x1-9,L*.32);
-    const mz=Math.max(z0+(dual?7.4:0),-W/2+Math.min(9,(W/2-30)*.5)+(compact?1.2:0));
-    const clearance=(box,y)=>Math.hypot(
-      Math.max(0,roof.min.x-box.max.x,box.min.x-roof.max.x),
-      Math.max(0,roof.min.y-box.max.y-y,box.min.y+y-roof.max.y),
-      Math.max(0,roof.min.z-box.max.z,box.min.z-roof.max.z));
-    moon: for(const scale of [.92,.78,.64,.52,.42,.32]) for(const dx of [0,1.5,-1.5,3,-3,6,-6]){
-      const x=mx+dx,z=mz,moon=buildCrescentMoon(x,0,z,scale,.22);
-      moon.geometry.computeBoundingBox();
-      const box=moon.geometry.boundingBox;
-      if(box.min.x>=L/6+.15&&box.max.z<=-.15&&meshFits(moon)){
-        let y;
-        const cradleX=compact&&dual?(x0+x1)/2:x-1.5;
-        const cradle=place('heroTwin',cradleX,z,Math.PI,12,compact?.72:dual?.82:1,.76,mesh=>{
-          const top=cloudTopAt(mesh,x,z);
-          y=top-2.1*scale;
-          return top>H+(compact?2.8:4)&&clearance(box,y)>=2.001;
-        });
-        if(cradle){
-          moon.geometry.translate(0,y,0);
-          if(meshFits(moon)){
-            const moonBox=new THREE.Box3().setFromObject(moon);
-            if(ornaments.every(o=>cloudBoxDistance(o,moonBox)>=2.5)){
-              ornaments.push(moonBox);
-              Object.assign(moon.userData,{x,z});
-              result.push(moon);cradle.name='Cloud Cradle';break moon;
-            }
+  }
+  while(next.size){
+    const start=next.keys().next().value;
+    let a=next.get(start);
+    next.delete(start);
+    while(a!==start){
+      const b=next.get(a);
+      next.delete(a);
+      if(b!==start)triangles.push(start,b,a);
+      a=b;
+    }
+  }
+  return triangles;
+});
+
+function cumulusBank(name,lobes,split){
+  const {H,L,W,puzzle}=state,step=1.12;
+  const bound=(axis,sign)=>Math.max(...lobes.map(l=>sign*l[axis]+l[2]))+3;
+  const x0=-bound(0,-1),z0=-bound(1,-1),x1=bound(0,1),z1=bound(1,1);
+  const height=Math.max(...lobes.map(l=>l[3]))+3;
+  const sky=new THREE.Color(0x8cb4e6).convertSRGBToLinear();
+  const mist=new THREE.Color(0xe3effc).convertSRGBToLinear();
+  const light=new THREE.Color(0xfffcf6).convertSRGBToLinear();
+  const normal=new THREE.Vector3(),color=new THREE.Color();
+  // Positive inside. Continue each spherical crown below tangency as a
+  // shallow cone so even the outermost tips have a grounded footprint.
+  function field(x,y,z,shade=false,f=-100){
+    let gx=0,gy=0,gz=0,fold=0;
+    if(shade)for(let i=0;i<lobes.length;i++){
+      const l=lobes[i],u=x-l[0],v=z-l[1],r=l[2],w=y-l[3]+r;
+      if(Math.abs(u)>r+5||Math.abs(v)>r+5)continue;
+      const q=Math.max(w,-.29*r),d=Math.sqrt(u*u+v*v+q*q+1e-8);
+      const b=r-d+.28*(w-q);
+      const t=Math.min(1,.5+(b-f)/6);
+      if(t<=0)continue;
+      f+=(b-f+3*(1-t))*t;
+      gx+=(-u/d-gx)*t;gy+=((w<q?.28:-w/d)-gy)*t;gz+=(-v/d-gz)*t;
+      fold=fold*(1-t)+t*(1-t)*3;
+    }
+    if(!shade&&f< -2)return f;
+    // Inverted, softened absolute waves, with their analytic derivatives.
+    const fade=Math.min(1,Math.max(0,(y-1)/4));
+    for(let i=0;i<2;i++){
+      const s=i?.97:.51,a=s*(x+.54*y-.38*z),b=s*(z-.73*y+.26*x);
+      const wave=Math.sin(a)+.82*Math.sin(b),abs=Math.sqrt(.045+wave*wave);
+      const amp=i?.23:.52;
+      f+=amp*fade*(1-abs);
+      if(shade){
+        const k=-amp*fade*wave*s/abs,ca=Math.cos(a),cb=.82*Math.cos(b);
+        gx+=k*(ca+.26*cb);gz+=k*(cb-.38*ca);
+        gy+=k*(.54*ca-.73*cb)+(fade>0&&fade<1?amp*(1-abs)/4:0);
+        fold+=.16*abs;
+      }
+    }
+    const ax=Math.abs(x),az=Math.abs(z);
+    // Conservative wall envelope including the lean and projecting corners.
+    const wall=Math.max(ax-26.1-.19*y,az-24.4-.114*y);
+    let limit=Math.min(wall,L/2-1.25-ax,W/2-1.25-az);
+    if(puzzle)limit=Math.min(limit,Math.max(az-9, L/2-7.7-ax),Math.max(ax-9,W/2-7.7+z));
+    if(shade){
+      normal.set(-gx,-gy,-gz).normalize();
+      if(limit<f){
+        if(limit===wall){
+          if(ax-26.1-.19*y>az-24.4-.114*y)normal.set(-Math.sign(x),.19,0);
+          else normal.set(0,.114,-Math.sign(z));
+        }else if(limit===L/2-1.25-ax||limit===L/2-7.7-ax)normal.set(Math.sign(x),0,0);
+        else if(limit===ax-9)normal.set(-Math.sign(x),0,0);
+        else normal.set(0,0,limit===az-9?-Math.sign(z):Math.sign(z));
+        normal.normalize();
+      }
+      const sun=.86*normal.y+.034*y-.59*fold-.13;
+      color.copy(mist).lerp(sun>0?light:sky,Math.min(1,Math.abs(sun)*1.4));
+      if(y<-.48)normal.set(0,-1,0);
+    }
+    return Math.min(f,limit,y+.5);
+  }
+  // Resample seam columns and close them with an exterior ghost layer.
+  // No triangulated sliver caps or normal recomputation on the cut rim.
+  function polygonize(left=-Infinity,right=Infinity,back=-Infinity,front=Infinity){
+    if(left>=x1||right<=x0||back>=z1||front<=z0)return null;
+    function axis(lo,hi,min,max){
+      const a=Math.max(lo,min),b=Math.min(hi,max),n=Math.max(1,Math.ceil((b-a)/step));
+      const values=Array.from({length:n+1},(_,i)=>a+(b-a)*i/n);
+      if(a===min)values.unshift(a);
+      if(b===max)values.push(b);
+      return values;
+    }
+    const X=axis(x0,x1,left,right),Z=axis(z0,z1,back,front);
+    const nx=X.length,nz=Z.length,ny=Math.ceil(height/step)+2,row=nx*ny;
+    const values=new Float32Array(row*nz),ids=new Int32Array(values.length*3);
+    const offsets=[0,1,nx,nx+1,row,row+1,row+nx,row+nx+1];
+    const p=[],n=[],c=[],indices=[];
+    // Accumulate only the columns touched by each lobe's blend radius.
+    const density=new Float64Array(values.length).fill(-100);
+    for(const [cx,cz,r,h] of lobes){
+      for(let k=1;k<nz-1;k++){
+        const v=Z[k]-cz;
+        if(Math.abs(v)>r+5)continue;
+        for(let i=1;i<nx-1;i++){
+          const u=X[i]-cx;
+          if(Math.abs(u)>r+5)continue;
+          const rr=u*u+v*v;
+          for(let j=1,id=k*row+nx+i;j<ny;j++,id+=nx){
+            const w=(j-1)*step-h+r,q=Math.max(w,-.29*r);
+            const b=r-Math.sqrt(rr+q*q+1e-8)+.28*(w-q);
+            const delta=b-density[id];
+            if(delta>=3)density[id]=b;
+            else if(delta> -3)density[id]+=(delta+3)*(delta+3)/12;
           }
-          result.pop();cradle.geometry.dispose();
         }
       }
-      moon.geometry.dispose();
     }
+    values.fill(-1);
+    for(let k=1;k<nz-1;k++)for(let j=1;j<ny;j++)for(let i=1;i<nx-1;i++){
+      const id=k*row+j*nx+i;
+      if(density[id]< -2){values[id]=density[id];continue;}
+      const v=field(X[i],(j-1)*step,Z[k],false,density[id]);
+      values[id]=Math.abs(v)<.003?.003:v;
+    }
+    for(let k=0;k<nz-1;k++)for(let j=0;j<ny-1;j++)for(let i=0;i<nx-1;i++){
+      const base=k*row+j*nx+i;
+      let mask=0;
+      for(let h=0;h<8;h++)if(values[base+offsets[h]]>0)mask|=1<<h;
+      const tris=cloudCases[mask];
+      for(let h=0;h<tris.length;h++){
+        const a=tris[h]>>3,b=tris[h]&7,ia=base+offsets[a],ib=base+offsets[b];
+        const id=3*ia+((a^b)>>1);
+        if(!ids[id]){
+          const t=values[ia]/(values[ia]-values[ib]);
+          const x=X[i+(a&1)]+((a^b)===1?t*(X[i+1]-X[i]):0);
+          const z=Z[k+(a>>2)]+((a^b)===4?t*(Z[k+1]-Z[k]):0);
+          const y=j===0&&(a^b)===2?-.5:(j-1+((a>>1)&1)+((a^b)===2?t:0))*step;
+          field(x,y,z,true);
+          p.push(x,H+y,z);n.push(normal.x,normal.y,normal.z);c.push(color.r,color.g,color.b);
+          ids[id]=p.length/3;
+        }
+        indices.push(ids[id]-1);
+      }
+    }
+    if(!indices.length)return null;
+    const g=new THREE.BufferGeometry();
+    for(const [key,data] of [['position',p],['normal',n],['color',c]])g.setAttribute(key,new THREE.Float32BufferAttribute(data,3));
+    g.setIndex(indices);
+    const mesh=new THREE.Mesh(g.toNonIndexed(),cloudMaterial);
+    mesh.geometry.computeBoundingBox();
+    mesh.name='Cloud '+name;mesh.castShadow=mesh.receiveShadow=true;
+    mesh.sliceBank=polygonize;
+    return mesh;
   }
-  const stars=[
-    [-.355,-.395,9.5,0],[.415,.35,8,5],[-.416,.34,7,3],[.415,-.34,6.5,2]
-  ];
-  for(const [px,pz,h,owner] of stars.slice(0,rich&&!(dual&&W<90)?4:2)){
-    if(dual&&tile!==owner)continue;
-    let x=px*L,z=Math.sign(pz)*Math.min(W/2-5.4,Math.max(32.4,Math.abs(pz)*W));
-    if(dual){
-      x=THREE.MathUtils.clamp(x,x0+9.5,x1-9.5);
-      z=THREE.MathUtils.clamp(z,z0+8.1,z1-8.1);
-    }else if(W<90){
-      x=THREE.MathUtils.clamp(x,-L/2+9.2,L/2-9.2);
-      z=THREE.MathUtils.clamp(z,-W/2+8.2,W/2-8.2);
+  if(!split)return polygonize();
+  // A split layout needs only the sliced solids. Sample the crest directly
+  // for ornament seating instead of triangulating a throwaway master.
+  const master=new THREE.Mesh(new THREE.BufferGeometry(),cloudMaterial);
+  master.name='Cloud '+name;
+  master.sliceBank=polygonize;
+  master.crest=(x,z)=>{
+    let lo=0,hi=height;
+    for(let i=0;i<12;i++){
+      const y=(lo+hi)/2;
+      if(field(x,y,z,true)>0)lo=y;
+      else hi=y;
     }
-    const pad=place('smallPillow',x,z,dual?0:wallAxisYaw(x,z,owner+21,8),owner+21,W<90?.53:.77,.96);
-    if(!pad)continue;
-    pad.name='Cloud Star Pad';
-    const top=cloudTopAt(pad,x,z);
-    if(top<H+1.8)continue;
-    for(const height of W<90?[h,6.2,5]:[h]){
-      const star=cloudStar(x,z,height,top-1.5,owner+21);
-      if(cloudStarFits(star,meshFits,roof,ornaments)){addStar(star);break;}
-      star.geometry.dispose();
-    }
-  }
-
-  const populate=()=>{
-    const accent=populateCloudField(outline,tile,meshFits,rich,candidates,result,ornaments,sharedHeroes,roof,addStar);
-    if(cloudPhases)cloudPhases.accents.push(accent);else accent();
+    return H+lo;
   };
-  if(cloudPhases)cloudPhases.populate.push(populate);else populate();
-  return result;
+  return master;
 }
-function populateCloudField(outline,tile,meshFits,rich,candidates,result,ornaments,sharedHeroes,roof,addStar){
-  const {L,W,H,dual}=state;
-  const [x0,x1,z0,z1]=bounds(outline);
-  const heroes=[],pads=[];
-  const axes=Array.from({length:16},(_,i)=>[Math.cos(i*Math.PI/16),Math.sin(i*Math.PI/16)]);
-  const footprints=new WeakMap();
-  const footprint=mesh=>{
-    if(!footprints.has(mesh)){
-      const p=mesh.geometry.attributes.position;
-      footprints.set(mesh,axes.map(([u,v])=>{
-        let lo=Infinity,hi=-Infinity;
-        for(let i=0;i<p.count;i++){
-          const d=u*p.getX(i)+v*p.getZ(i);
-          lo=Math.min(lo,d);hi=Math.max(hi,d);
-        }
-        return [lo,hi];
-      }));
-    }
-    return footprints.get(mesh);
-  };
-  const spread=(mesh,other,gap)=>{
-    const span=footprint(other);
-    return footprint(mesh).some(([lo,hi],i)=>{
-      const [a,b]=span[i];
-      return hi+gap<=a||b+gap<=lo;
-    });
-  };
-  const clamp=THREE.MathUtils.clamp;
-  const lowLimit=Math.round((rich?48:26)*(x1-x0)*(z1-z0)/10000);
-  const ordered=candidates.slice().sort((a,b)=>cloudNoise(a[2]+8)-cloudNoise(b[2]+8));
-  const field=[];
-  const gridWidth=Math.ceil((x1-x0)/2);
-  const covered=new Set();
-  const cellsFor=mesh=>{
-    const b=mesh.geometry.boundingBox,cells=[];
-    const ray=new THREE.Raycaster(new THREE.Vector3(),new THREE.Vector3(0,-1,0));
-    mesh.geometry.computeBoundingSphere();
-    for(let i=Math.max(0,Math.ceil((b.min.x-x0-1)/2));x0+1+2*i<=b.max.x;i++){
-      for(let j=Math.max(0,Math.ceil((b.min.z-z0-1)/2));z0+1+2*j<=b.max.z;j++){
-        ray.ray.origin.set(x0+1+2*i,H+6,z0+1+2*j);
-        if(ray.intersectObject(mesh).some(hit=>hit.point.y>=H))cells.push(j*gridWidth+i);
-      }
-    }
-    return cells;
-  };
-  for(const [cx,cz,seed] of ordered){
-    const inset=Math.min(cx-x0,x1-cx,cz-z0,z1-cz),rim=inset<13;
-    const yaw=wallAxisYaw(cx,cz,seed,6);
-    const rx=(rim?9.5:13)+(rim?2:3.5)*cloudNoise(seed+1);
-    const rz=10.5+(rim?2.5:3.5)*cloudNoise(seed+2);
-    const h=2+3.8*cloudNoise(seed+3);
-    const clearLow=m=>m.geometry.attributes.position.count<=120&&meshFits(m)&&meshVolume(m)>=20&&
-      m.geometry.boundingBox.max.y-m.geometry.boundingBox.min.y>=2.2;
-    searchLow: for(const size of [1,.91,.82,.73])for(const spokes of [seed%2?7:8,6,5]){
-      const a=Math.max(8,rx*size),b=Math.max(6.8,rz*size);
-      const mound=buildLowCloudMound({kind:'Mound',yaw,seed,baseY:H,rx:a,rz:b,h,spokes});
-      const box=mound.geometry.boundingBox;
-      if(box.max.x-box.min.x+1.62>x1-x0||box.max.z-box.min.z+1.62>z1-z0){
-        mound.geometry.dispose();continue;
-      }
-      const x=clamp(cx,x0+.81-box.min.x,x1-.81-box.max.x);
-      const z=clamp(cz,z0+.81-box.min.z,z1-.81-box.max.z);
-      mound.geometry.translate(x,0,z);
-      Object.assign(mound.userData,{x,z});
-      const kept=clipAgainstHouse(mound,true,clearLow,.25);
-      if(kept){
-        const p=kept.geometry.attributes.position;
-        let peak=0;
-        for(let i=1;i<p.count;i++)if(p.getY(i)>p.getY(peak))peak=i;
-        field.push({mesh:kept,cells:cellsFor(kept),x,z,px:p.getX(peak),pz:p.getZ(peak)});
-        break searchLow;
-      }
-    }
-  }
-  // Prefer uncovered deck cells instead of dropping mounds to fit a tier ratio.
-  while(pads.length<lowLimit&&field.length){
-    let best=-1,score=-1;
-    for(let i=0;i<field.length;i++){
-      const {x,z,px,pz,cells}=field[i];
-      if(pads.some(p=>Math.hypot(x-p.x,z-p.z)<(rich?6.5:8)||Math.hypot(px-p.px,pz-p.pz)<(rich?6:7)))continue;
-      const gain=cells.reduce((sum,id)=>sum+!covered.has(id),0);
-      if(gain>score){score=gain;best=i;}
-    }
-    if(best<0)break;
-    const [pad]=field.splice(best,1);
-    pad.cells.forEach(id=>covered.add(id));
-    pads.push(pad);result.push(pad.mesh);
-  }
-  for(const {mesh} of field)mesh.geometry.dispose();
 
-  const tallLimit=dual?(rich?3:2):rich?Math.round(11*L*W/10000):5;
-  const tryHero=(x,z,seed,side,size=1)=>{
-    if(x<x0+5||x>x1-5||z<z0+5||z>z1-5||!contains(outline,x,z))return false;
-    const f=n=>cloudNoise(seed+n);
-    const stratum=(n,k)=>(k%11+f(n))/11;
-    const i=sharedHeroes.length;
-    const yaw=side*Math.PI/2+(f(13)-.5)*Math.PI/15;
-    const mesh=buildTallCloud({kind:'Ridge',x,z,yaw,seed,baseY:H,
-      rx:10.5+size*8.5*stratum(2,i*7),rz:4.8+size*3.4*stratum(3,i*5),
-      h:7.5+size*8.7*stratum(5,i*8),emerge:.55+.45*stratum(7,i*3),
-      peakCount:2+i%3,arch:-2.6+5.4*f(9)});
-    if(!mesh)return false;
-    const kept=clipAgainstHouse(mesh,true,m=>meshFits(m)&&cleanCloudSurface(m)&&
-      ornaments.every(o=>cloudBoxDistance(o,m.geometry.boundingBox)>=2)&&
-      sharedHeroes.every(o=>spread(m,o,2)),.45);
-    if(!kept)return false;
-    heroes.push(kept);sharedHeroes.push(kept);result.push(kept);return true;
-  };
-  const slots=Array.from({length:Math.max(3,Math.round(Math.max(L,W)/33))},(_,i)=>i);
-  for(const slot of slots)for(const band of [0,1])for(let side=0;side<4;side++){
-    if(heroes.length>=tallLimit)break;
-    const horizontal=side%2===0,sign=side<2?1:-1;
-    const length=horizontal?L:W,depth=horizontal?W:L;
-    const seed=103+71*(side+4*slot)+419*band+(tile??0)*37;
-    const lane=((slot+side+band)%slots.length-(slots.length-1)/2)*length/(slots.length+1);
-    const depths=(band?[39,42,36,34,43]:[28,31,32.8,26])
-      .map(d=>sign*Math.min(depth/2-6,d*Math.max(1,depth/125)));
-    search: for(const offset of [0,-4,4,-8,8,-12,12,-16,16,-21,21])for(const d of depths){
-      const u=lane+offset;
-      if(Math.abs(u)>=Math.abs(d))continue;
-      if(tryHero(horizontal?u:d,horizontal?d:u,seed,side))break search;
-    }
+// Sample one continuous billow field in stage coordinates. Feature-aligned
+// rows give every tile its own closed skirt without clipping small triangles.
+function cloudSea(split){
+  // The plain deck has a 1 mm recessed lip; seat the skirt on full stock.
+  const {L,W,H,puzzle}=state,inset=puzzle?.8:1.05;
+  const west=-L/2+inset,east=L/2-inset,north=-W/2+inset,south=W/2+apron-.8;
+  const valley=new THREE.Color(0x9ec4ed).convertSRGBToLinear();
+  const crest=new THREE.Color(0xdcebfa).convertSRGBToLinear();
+  function swell(x,z){
+    const u=x+1.8*Math.sin(.28*z),v=z+1.4*Math.cos(.32*x);
+    const a=Math.sin(.29*u+.13*v)+.83*Math.cos(.38*v-.12*u);
+    const b=Math.sin(.58*u-.25*v)+.75*Math.cos(.63*v+.22*u);
+    return .8+1.8*Math.tanh(.44*a*a+.19*b*b);
   }
-  if(dual&&!heroes.length){
-    tileSearch: for(const v of [.72,.58,.42,.28,.82,.18]){
-      for(const u of [.5,.36,.64,.24,.76]){
-        const x=x0+u*(x1-x0),z=z0+v*(z1-z0);
-        if(Math.max(Math.abs(x),Math.abs(z))<25)continue;
-        const side=Math.abs(z)>=Math.abs(x)?(z>=0?0:2):(x>=0?1:3);
-        if(tryHero(x,z,701+137*tile,side,.55))break tileSearch;
+  function axis(lo,hi,breaks){
+    const grid=[lo];
+    for(const end of [...breaks,hi]){
+      const start=grid[grid.length-1];
+      if(end<=start||end>hi)continue;
+      const count=Math.ceil((end-start)/1.05);
+      for(let i=1;i<count;i++)grid.push(start+(end-start)*i/count);
+      grid.push(end);
+    }
+    return grid;
+  }
+  function build(x0=west,x1=east,z0=north,z1=south){
+    const X=axis(Math.max(west,x0),Math.min(east,x1),puzzle?[west+6.25,-26,-8.65,8.65,26]:[-26,26]);
+    const Z=axis(Math.max(north,z0),Math.min(south,z1),puzzle?[-24.1,-8.65,8.65,24.1,south-6.25]:[-24.1,24.1]);
+    const width=X.length,cells=new Uint8Array(width*Z.length),points=[];
+    for(let j=0;j<Z.length-1;j++)for(let i=0;i<width-1;i++){
+      const x=(X[i]+X[i+1])/2,z=(Z[j]+Z[j+1])/2;
+      // Enclose the flared wall ends and tilted slots even at crest height.
+      if(Math.abs(x)<26&&Math.abs(z)<24.1)continue;
+      if(puzzle&&((x<west+6.25&&Math.abs(z)<8.65)||(z>south-6.25&&Math.abs(x)<8.65)))continue;
+      cells[j*width+i]=1;
+    }
+    const positions=[],normals=[],colors=[],tint=new THREE.Color();
+    function sample(id){
+      if(points[id])return points[id];
+      const x=X[id%width],z=Z[Math.floor(id/width)],h=swell(x,z),e=.08;
+      const normal=new THREE.Vector3(swell(x-e,z)-swell(x+e,z),2*e,swell(x,z-e)-swell(x,z+e)).normalize();
+      const {r,g,b}=tint.copy(valley).lerp(crest,(h-.8)/1.8);
+      return points[id]={x,z,y:H+h,normal,r,g,b};
+    }
+    function vertex(p,down=false,nx=0,nz=0){
+      positions.push(p.x,down?H-.5:p.y,p.z);
+      if(nx||nz)normals.push(nx,0,nz);
+      else if(down)normals.push(0,-1,0);
+      else normals.push(p.normal.x,p.normal.y,p.normal.z);
+      if(down)colors.push(valley.r,valley.g,valley.b);
+      else colors.push(p.r,p.g,p.b);
+    }
+    function skirt(a,b,x,z){
+      vertex(b,false,x,z);vertex(a,false,x,z);vertex(a,true,x,z);
+      vertex(b,false,x,z);vertex(a,true,x,z);vertex(b,true,x,z);
+    }
+    for(let k=0;k<cells.length;k++)if(cells[k]){
+      const a=sample(k),b=sample(k+width),c=sample(k+width+1),d=sample(k+1);
+      vertex(a);vertex(b);vertex(c);vertex(a);vertex(c);vertex(d);
+      vertex(a,true);vertex(c,true);vertex(b,true);vertex(a,true);vertex(d,true);vertex(c,true);
+      if(!cells[k-1])skirt(a,b,-1,0);
+      if(!cells[k+width])skirt(b,c,0,1);
+      if(!cells[k+1])skirt(c,d,1,0);
+      if(!cells[k-width])skirt(d,a,0,-1);
+    }
+    const g=new THREE.BufferGeometry();
+    for(const [key,data] of [['position',positions],['normal',normals],['color',colors]])g.setAttribute(key,new THREE.Float32BufferAttribute(data,3));
+    g.computeBoundingBox();
+    const mesh=new THREE.Mesh(g,cloudMaterial);
+    mesh.name='Cloud Sea';mesh.castShadow=mesh.receiveShadow=true;
+    mesh.sliceBank=build;
+    return mesh;
+  }
+  if(!split)return build();
+  const master=new THREE.Mesh(new THREE.BufferGeometry(),cloudMaterial);
+  master.name='Cloud Sea';master.sliceBank=build;
+  return master;
+}
+function cloudDecorations(meshFits,split){
+  const result=[],ornaments=[];
+  const roof=new THREE.Box3().setFromObject(pinTemplate.getObjectByName('Roof 12'))
+    .translate(new THREE.Vector3(0,state.H-3.5,0));
+  // [x,z,radius,crest]. Offset secondary curls along the wind direction.
+  function bank(name,cores){
+    const lobes=cores.slice();
+    cores.forEach(([x,z,r,h],i)=>{
+      const a=i*2.39+.6;
+      lobes.push([x+.96*r*Math.cos(a),z+.96*r*Math.sin(a),.54*r,h*.81]);
+    });
+    const mesh=cumulusBank(name,lobes,split);
+    result.push(mesh);
+    return (x,z,h,seed)=>{
+      const top=mesh.crest?mesh.crest(x,z):cloudTopAt(mesh,x,z);
+      if(!Number.isFinite(top))return;
+      if(!h){
+        for(const scale of [.68,.58,.5,.44,.38,.32]){
+          const moon=buildCrescentMoon(x,top-2.4,z,scale,.24);
+          moon.geometry.computeBoundingBox();
+          const box=moon.geometry.boundingBox;
+          if(box.min.x>state.L/6+.15&&box.max.z<-.15&&meshFits(moon)&&cloudBoxDistance(box,roof)>=2){
+            Object.assign(moon.userData,{x,z});result.push(moon);ornaments.push(box);break;
+          }
+          moon.geometry.dispose();
+        }
+      }else{
+        const star=cloudStar(x,z,h,top-1.55,seed);
+        if(cloudStarFits(star,meshFits,roof,ornaments)){
+          const box=star.geometry.boundingBox;box.star=star.userData;
+          ornaments.push(box);result.push(star);
+        }else star.geometry.dispose();
       }
-    }
+    };
   }
-  if(!dual&&rich&&Math.min(L,W)>=100&&heroes.length<Math.min(7,tallLimit)){
-    const step=4.8,cols=Math.floor(L/2/step),rows=Math.floor(W/2/step);
-    fallback: for(let j=-rows;j<=rows;j++)for(let i=-cols;i<=cols;i++){
-      if(heroes.length>=Math.min(7,tallLimit))break fallback;
-      const x=i*step,z=j*step;
-      if(Math.max(Math.abs(x),Math.abs(z))<25)continue;
-      const side=Math.abs(z)>=Math.abs(x)?(z>=0?0:2):(x>=0?1:3);
-      tryHero(x,z,953+(j+rows)*(2*cols+1)+i+cols,side,.15);
-    }
-  }
-  return ()=>{
-    const cradle=result.find(m=>m.name==='Cloud Cradle');
-    const rate=rich?(dual&&W<90?12:9):5;
-    const target=Math.max(1,Math.ceil(rate*(dual?(x1-x0)*(z1-z0):L*W)/10000-.25));
-    let count=result.filter(m=>m.name==='Cloud Star').length;
-    const sites=[];
-    for(const {mesh,x,z,px,pz} of pads){
-      for(const [u,v] of [[px,pz],[x,z],[x-3,z],[x+3,z],[x,z-3],[x,z+3],
-        [x-5,z-5],[x+5,z-5],[x-5,z+5],[x+5,z+5]]){
-        const top=cloudTopAt(mesh,u,v);
-        if(top>=H+1.8)sites.push({x:u,z:v,top});
-      }
-    }
-    // Sample the least populated positions first, then re-rank after each accepted star.
-    const separation=({x,z})=>ornaments.reduce((gap,o)=>o.star?
-      Math.min(gap,Math.hypot(x-o.star.x,z-o.star.z)):gap,Math.max(L,W));
-    while(count<target&&sites.length){
-      sites.sort((a,b)=>separation(b)-separation(a)||b.top-a.top);
-      const {x,z,top}=sites.shift();
-      if(separation({x,z})<10)break;
-      const seed=719+Math.round(x*41)+Math.round(z*137);
-      const star=cloudStar(x,z,5+3.2*cloudNoise(seed),top-1.5,seed);
-      if(cloudStarFits(star,meshFits,roof,ornaments)&&
-        sharedHeroes.every(m=>cloudBoxDistance(star.geometry.boundingBox,m.geometry.boundingBox)>=1.6)&&
-        (!cradle||cloudBoxDistance(star.geometry.boundingBox,cradle.geometry.boundingBox)>=1.6)){
-        addStar(star);count++;
-      }else star.geometry.dispose();
-    }
-  };
+  const tower=bank('Cradle',[
+    [26,-30,7.5,13.8],[31,-26,6.1,11],[20,-32,5.6,9],[15,-29,4,5],
+    [32,-33,4.4,8],[33,-19,5.7,9.5],[30,-14,4.5,6],[34,-10,3.6,4],
+    [24,-25,4,7],[28,-34,3,10],[35,-23,3,6]
+  ]);
+  tower(26,-35);
+  tower(32,-18,7.5,33);
+  const west=bank('Westerly',[
+    [-26,-30,6.9,11.7],[-32,-26,6,9],[-21,-32,4.6,7],[-31,-19,6.3,10.4],
+    [-34,-13,4.4,6],[-30,-8,4.8,7],[-31,0,4.9,5.4],[-31,7,4.4,6],
+    [-32,14,6,8.7],[-30,20,5.2,6],[-32,26,4.6,4.3],[-28,30,3.8,3.7],
+    [-23,32,5.4,4.8],[-33,-32,4,6],[-17,30,5.5,6.4],[-10,32,4.4,4.1]
+  ]);
+  west(-26,-30,8.75,21);west(-32,14,7.5,25);
+  const east=bank('Trade Wind',[
+    [31,7,4,4],[32,13,5.6,7],[31,20,6.2,8.6],[33,26,4.7,5],
+    [26,28,6.4,8],[21,32,5.8,6],[15,30,5.1,5],[9,32,4.5,3.8],[29,33,4.6,5],
+    [34,31,4,4],[34,18,4.4,5.4],[18,35,3.6,4]
+  ]);
+  east(26,28,8.75,49);
+  const rear=bank('High Mist',[
+    [-9,-30,3.5,4],[-5,-29,4,5],[0,-30,5.2,7.4],
+    [5,-31,4,5.5],[8,-29,2.6,3],[-2,-34,3,4]
+  ]);
+  rear(0,-29,6.25,17);
+  result.push(cloudSea(split));
+  return result;
 }
 // The ornament's local Y=0 plane is its print bed. Rigid poses are preview-only.
 const snowSeat=3.9;
@@ -1339,9 +1371,291 @@ function christmasField(meshFits){
   }
   return result;
 }
+function realisticSnowField(meshFits,split){
+  const {L,W,H,puzzle}=state,inset=puzzle?.8:1.05;
+  const west=-L/2+inset,east=L/2-inset,north=-W/2+inset,south=W/2+apron-.8;
+  const smooth=(e0,e1,v)=>{const t=THREE.MathUtils.clamp((v-e0)/(e1-e0),0,1);return t*t*(3-2*t);};
+  const smax=(a,b,k=2)=>{const h=Math.max(k-Math.abs(a-b),0)/k;return Math.max(a,b)+h*h*k*.25;};
+  function dune(X,Y,cx,cy,deg,len,curve,sCurve,hPeak,wWind,wLee){
+    const a=deg*Math.PI/180,ca=Math.cos(a),sa=Math.sin(a),dx=X-cx,dy=Y-cy;
+    const u=dx*ca+dy*sa,v=-dx*sa+dy*ca,un=THREE.MathUtils.clamp(u/len,-1.1,1.1);
+    const spine=curve*u*u+sCurve*len*Math.sin(1.35*un);
+    const vRel=v-spine,su=Math.pow(THREE.MathUtils.clamp(1-Math.pow(Math.abs(u/len),2.2),0,1),1.6);
+    const q=vRel/(vRel<0?wWind:wLee);
+    return hPeak*su/Math.pow(1+.78*q*q,1.95);
+  }
+  const driftSpecs=[
+    [-24.5,29,16,18,-.014,.04,8,10.5,4.4],[-3.5,31,-4,19.2,.008,-.03,10.2,11.2,4.5],
+    [-27.2,1.5,88,19.5,-.008,.05,7.6,9.5,4.3],[29.4,-1,89,24.5,-.004,.085,10.4,10.5,4.4],
+    [28.5,19.5,102,12,.006,0,6.6,8.5,4.1],[30.8,-21,118,12,-.008,0,5.4,7.8,3.9],
+    [-25.2,-23.5,48,12.5,.008,0,5.4,8.8,4.4],[2.2,-28.6,-7,17.5,-.01,.03,6.4,10.5,4.5],
+    [20.5,-42.5,-14,19,.005,0,2.2,9,5]
+  ];
+  const angW=-Math.PI/6,cw=Math.cos(angW),sw=Math.sin(angW);
+  function ambient(x,z){
+    const X=x,Y=-z,U=X*cw+Y*sw,V=-X*sw+Y*cw;
+    const swell=1.55+.36*Math.sin(.08*U+.05*V+.6)+.28*Math.cos(.11*V-.04*U-.5)+.18*Math.sin(.16*X-.12*Y+1.1);
+    const warp=2.5*Math.sin(.068*U+.052*V)+1.1*Math.cos(.105*U-.082*V),phase=.54*V+.09*U+warp;
+    const ripple=.21*(Math.sin(phase)+.26*Math.sin(2*phase-.45));
+    let hAbove=0;
+    for(const d of driftSpecs)hAbove=smax(hAbove,dune(X,Y,...d),2);
+    const dRim=2-Math.hypot(X-THREE.MathUtils.clamp(X,-38,38),Y-THREE.MathUtils.clamp(Y,-48,38));
+    hAbove*=.35+.65*smooth(-.3,4.2,dRim);
+    const hDrift=swell+hAbove,rw=smooth(.8,2,hDrift)*(1-.5*smooth(6,10,hDrift));
+    let h=hDrift+ripple*rw;
+    const dWallX=Math.max(0,Math.abs(x)-25.6),dWallZ=Math.max(0,Math.abs(z)-23.7);
+    const dWall=Math.min(Math.hypot(Math.abs(z)<25?dWallX:99,Math.abs(x)<26.5?dWallZ:99),Math.hypot(dWallX,dWallZ));
+    h*=1-.16*Math.exp(-Math.pow(dWall/2.2,2));
+    return Math.max(h*(.85+.15*smooth(0,1.8,dRim)),.95);
+  }
+  const props=[
+    ['Tree',7.15,22,901,20.1,-31.4,5.4],['Gift',5.35,6.2,411,-31.7,29,3.5],
+    ['Gift',4.1,4.5,412,18,33,2.7],['Gift',3.65,4.1,413,-32.6,18.4,2.4],
+    ['Snowman',6.2,21,501,28.1,31.7,3.4],['Tree',3.9,9.4,902,-20,31,2.9],
+    ['Tree',3.1,7.4,903,-32,-17,2.3],['Gift',4.3,4.8,414,33,-31.3,2.8]
+  ].map(([kind,r,h,seed,x,z,rBase])=>{
+    const hLoc=ambient(x,z);
+    const seatH=seed===901?Math.min(2.25,Math.max(1.9,hLoc)):Math.min(3.9,Math.max(2.2,hLoc));
+    return {kind,r,h,seed,x,z,rBase,seatH};
+  });
+  function snowHeight(x,z){
+    let h=ambient(x,z);
+    for(const p of props){
+      const d=Math.hypot(x-p.x,z-p.z);
+      if(d<p.rBase+2.8){
+        const k=1-smooth(p.rBase*.85,p.rBase+2.8,d);
+        h=h*(1-k)+p.seatH*k;
+      }
+    }
+    return h;
+  }
+  const valley=new THREE.Color(0xd2e3f0).convertSRGBToLinear();
+  const mid=new THREE.Color(0xf1f7fb).convertSRGBToLinear();
+  const crest=new THREE.Color(0xfffefa).convertSRGBToLinear();
+  function axis(lo,hi,breaks){
+    const grid=[lo];
+    for(const end of [...breaks,hi]){
+      const start=grid[grid.length-1];
+      if(end<=start||end>hi)continue;
+      const count=Math.ceil((end-start)/.75);
+      for(let i=1;i<count;i++)grid.push(start+(end-start)*i/count);
+      grid.push(end);
+    }
+    return grid;
+  }
+  function build(x0=west,x1=east,z0=north,z1=south){
+    const X=axis(Math.max(west,x0),Math.min(east,x1),puzzle?[west+6.25,-26,-8.65,8.65,26]:[-26,26]);
+    const Z=axis(Math.max(north,z0),Math.min(south,z1),puzzle?[-24.1,-8.65,8.65,24.1,south-6.25]:[-24.1,24.1]);
+    const width=X.length,cells=new Uint8Array(width*Z.length),points=[];
+    for(let j=0;j<Z.length-1;j++)for(let i=0;i<width-1;i++){
+      const x=(X[i]+X[i+1])/2,z=(Z[j]+Z[j+1])/2;
+      if(Math.abs(x)<26&&Math.abs(z)<24.1)continue;
+      if(puzzle&&((x<west+6.25&&Math.abs(z)<8.65)||(z>south-6.25&&Math.abs(x)<8.65)))continue;
+      cells[j*width+i]=1;
+    }
+    const positions=[],normals=[],colors=[],tint=new THREE.Color();
+    function sample(id){
+      if(points[id])return points[id];
+      const x=X[id%width],z=Z[Math.floor(id/width)],h=snowHeight(x,z),e=.12;
+      const normal=new THREE.Vector3(snowHeight(x-e,z)-snowHeight(x+e,z),2*e,snowHeight(x,z-e)-snowHeight(x,z+e)).normalize();
+      const shade=THREE.MathUtils.clamp((h-.95)/6.8*.72+normal.y*.28-.08,0,1);
+      if(shade<.45)tint.copy(valley).lerp(mid,shade/.45);
+      else tint.copy(mid).lerp(crest,(shade-.45)/.55);
+      return points[id]={x,z,y:H+h,normal,r:tint.r,g:tint.g,b:tint.b};
+    }
+    function vertex(p,down=false,nx=0,nz=0){
+      positions.push(p.x,down?H-.5:p.y,p.z);
+      if(nx||nz)normals.push(nx,0,nz);
+      else if(down)normals.push(0,-1,0);
+      else normals.push(p.normal.x,p.normal.y,p.normal.z);
+      if(down)colors.push(valley.r,valley.g,valley.b);
+      else colors.push(p.r,p.g,p.b);
+    }
+    function skirt(a,b,x,z){
+      vertex(b,false,x,z);vertex(a,false,x,z);vertex(a,true,x,z);
+      vertex(b,false,x,z);vertex(a,true,x,z);vertex(b,true,x,z);
+    }
+    for(let k=0;k<cells.length;k++)if(cells[k]){
+      const a=sample(k),b=sample(k+width),c=sample(k+width+1),d=sample(k+1);
+      const ac=(a.x-c.x)**2+(a.y-c.y)**2+(a.z-c.z)**2;
+      const bd=(b.x-d.x)**2+(b.y-d.y)**2+(b.z-d.z)**2;
+      if(ac<=bd){vertex(a);vertex(b);vertex(c);vertex(a);vertex(c);vertex(d);}
+      else{vertex(a);vertex(b);vertex(d);vertex(b);vertex(c);vertex(d);}
+      vertex(a,true);vertex(c,true);vertex(b,true);vertex(a,true);vertex(d,true);vertex(c,true);
+      if(!cells[k-1])skirt(a,b,-1,0);
+      if(!cells[k+width])skirt(b,c,0,1);
+      if(!cells[k+1])skirt(c,d,1,0);
+      if(!cells[k-width])skirt(d,a,0,-1);
+    }
+    const g=new THREE.BufferGeometry();
+    for(const [key,data] of [['position',positions],['normal',normals],['color',colors]])g.setAttribute(key,new THREE.Float32BufferAttribute(data,3));
+    g.computeBoundingBox();
+    const mesh=new THREE.Mesh(g,cloudMaterial);
+    mesh.name='Snow Sea';mesh.castShadow=mesh.receiveShadow=true;
+    mesh.sliceBank=build;
+    return mesh;
+  }
+  const result=[];
+  if(split){
+    const master=new THREE.Mesh(new THREE.BufferGeometry(),cloudMaterial);
+    master.name='Snow Sea';master.sliceBank=build;
+    result.push(master);
+  }else result.push(build());
+  for(const p of props){
+    const pieces=christmasProp(p.kind,p.x,p.z,p.r,p.h,p.seed);
+    const dy=p.seatH-snowSeat-.18;
+    for(const m of pieces){
+      if(dy){m.geometry.translate(0,dy,0);m.geometry.computeBoundingBox();}
+      result.push(m);
+    }
+  }
+  return result;
+}
+function gardenDecorations(){
+  const H=state.H,result=[];
+  const addPart=(mesh,name,tile)=>{
+    mesh.name=name;mesh.userData.gardenTile=tile;result.push(mesh);return mesh;
+  };
+  const rectRing=(x0,z0,x1,z1,y)=>[
+    [x0,y,z0],[x1,y,z0],[x1,y,z1],[x0,y,z1]
+  ];
+  const ovalRing=(cx,cz,rx,rz,y,n=12)=>Array.from({length:n},(_,i)=>{
+    const a=i*Math.PI*2/n;return [cx+rx*Math.cos(a),y,cz+rz*Math.sin(a)];
+  });
+  const wallBox=(x0,z0,x1,z1,topY,cBase=0xf1f3ef,cTop=0xe5e8e3,cCap=0xf8faf6)=>{
+    const body=[
+      rectRing(x0,z0,x1,z1,H-.05),
+      rectRing(x0,z0,x1,z1,H+topY-.65),
+      rectRing(x0-.22,z0-.22,x1+.22,z1+.22,H+topY-.32),
+      rectRing(x0-.22,z0-.22,x1+.22,z1+.22,H+topY-.05),
+      rectRing(x0-.02,z0-.02,x1+.02,z1+.02,H+topY+.22)
+    ];
+    return sculptedLoft(body,cBase,cCap);
+  };
+  // 1. Five perimeter white stone walls + four taller corner piers (strictly per-tile)
+  const hw=1.10,wc=37.75,wf=47.75;
+  addPart(wallBox(-wc-hw,-wc,-wc+hw,-0.45,4.75),'Garden Wall T0 W',0);
+  addPart(wallBox(-wc,-wc-hw,-13.8,-wc+hw,4.75),'Garden Wall T0 N',0);
+  addPart(wallBox(-wc-1.5,-wc-1.5,-wc+1.5,-wc+1.5,6.0),'Garden Pier T0',0);
+  addPart(wallBox(-12.88,-wc-hw,12.88,-wc+hw,4.75),'Garden Wall T1 N',1);
+  addPart(wallBox(13.8,-wc-hw,wc,-wc+hw,4.75),'Garden Wall T2 N',2);
+  addPart(wallBox(wc-hw,-wc,wc+hw,-0.45,4.75),'Garden Wall T2 E',2);
+  addPart(wallBox(wc-1.5,-wc-1.5,wc+1.5,-wc+1.5,6.0),'Garden Pier T2',2);
+  addPart(wallBox(-wc-hw,0.45,-wc+hw,wf,4.75),'Garden Wall T3 W',3);
+  addPart(wallBox(-wc,wf-hw,-13.8,wf+hw,4.75),'Garden Wall T3 S',3);
+  addPart(wallBox(-wc-1.5,wf-1.5,-wc+1.5,wf+1.5,6.0),'Garden Pier T3',3);
+  addPart(wallBox(wc-hw,0.45,wc+hw,wf,4.75),'Garden Wall T5 E',5);
+  addPart(wallBox(13.8,wf-hw,wc,wf+hw,4.75),'Garden Wall T5 S',5);
+  addPart(wallBox(wc-1.5,wf-1.5,wc+1.5,wf+1.5,6.0),'Garden Pier T5',5);
+
+  // 2. Segmented manicured pillow boxwood bushes inside the perimeter walls
+  const addBush=(x0,z0,x1,z1,tile)=>{
+    const cx=(x0+x1)/2,cz=(z0+z1)/2,rx=Math.abs(x1-x0)/2,rz=Math.abs(z1-z0)/2;
+    const rings=[[.0,0.82],[0.9,0.98],[2.2,1.0],[3.2,0.86],[3.75,0.52]].map(([dy,s])=>
+      ovalRing(cx,cz,rx*s,rz*s,H+dy-.05,12)
+    );
+    addPart(sculptedLoft(rings,0x35692e,0x58a24e),'Garden Bush',tile);
+  };
+  for(const [a,b,t] of [[-35.8,-22.0,0],[-20.4,-14.4,0],[14.4,20.4,2],[22.0,35.8,2]]){
+    addBush(a,-35.9,b,-33.6,t);
+  }
+  addBush(-12.2,-35.9,-1.0,-33.6,1);addBush(1.0,-35.9,12.2,-33.6,1);
+  for(const [a,b,t] of [[-35.8,-22.0,3],[-20.4,-14.4,3],[14.4,20.4,5],[22.0,35.8,5]]){
+    addBush(a,43.6,b,45.9,t);
+  }
+  for(const [z0,z1,t] of [[-33.0,-16.0,0],[-14.2,-1.2,0],[1.2,14.2,3],[16.0,42.8,3]]){
+    addBush(-35.9,z0,-33.6,z1,t);
+  }
+  for(const [z0,z1,t] of [[-33.0,-16.0,2],[-14.2,-1.2,2],[1.2,14.2,5],[16.0,42.8,5]]){
+    addBush(33.6,z0,35.9,z1,t);
+  }
+
+  // 3. White stone path & stepped flagstone pavers (Tile 4 front-center)
+  addPart(sculptedLoft([
+    rectRing(-5.3,24.8,5.3,49.8,H-.05),
+    rectRing(-5.2,24.9,5.2,49.7,H+0.72)
+  ],0xd9dde0,0xeef0ec),'Garden Stone Path Base',4);
+  for(let r=0;r<6;r++){
+    const pz0=25.4+r*4.0,pz1=pz0+3.45,splitX=r%2===0?-0.45:0.45;
+    for(const [px0,px1] of [[-4.95,splitX-0.28],[splitX+0.28,4.95]]){
+      addPart(sculptedLoft([
+        rectRing(px0,pz0,px1,pz1,H+0.68),
+        rectRing(px0+0.12,pz0+0.12,px1-0.12,pz1-0.12,H+0.98)
+      ],0xe8ebe8,0xfafbf8),'Garden Stone Paver',4);
+    }
+  }
+
+  // 4. Stepped twin gate pillars, short wing walls, and 1.35x sculpted white ponies (Tile 4)
+  for(const sx of [-1,1]){
+    const gx=sx*8.85,gz=45.65;
+    const [wx0,wx1]=sx<0?[-12.92,-11.15]:[11.15,12.92];
+    addPart(wallBox(wx0,wf-hw,wx1,wf+hw,4.75),'Garden Gate Wing',4);
+    addPart(sculptedLoft([
+      rectRing(gx-2.9,gz-3.2,gx+2.9,gz+3.2,H-.05),
+      rectRing(gx-2.9,gz-3.2,gx+2.9,gz+3.2,H+1.2),
+      rectRing(gx-2.25,gz-2.45,gx+2.25,gz+2.45,H+1.65),
+      rectRing(gx-2.25,gz-2.45,gx+2.25,gz+2.45,H+6.35),
+      rectRing(gx-2.85,gz-3.15,gx+2.85,gz+3.15,H+6.85),
+      rectRing(gx-2.85,gz-3.15,gx+2.85,gz+3.15,H+7.55),
+      rectRing(gx-2.65,gz-2.95,gx+2.65,gz+2.95,H+7.72)
+    ],0xe1e5e6,0xfbfcfa),'Garden Gate Pillar',4);
+
+    // Sculpted white pony sitting on Y = H + 7.70 facing +Z
+    const py=H+7.70,s=1.35;
+    addPart(sculptedLoft([
+      ovalRing(gx,gz,1.95*s,2.35*s,py-.05,12),
+      ovalRing(gx,gz,1.75*s,2.1*s,py+0.65*s,12)
+    ],0xdfe4e7,0xf5f7f5),'Garden Pony Plinth',4);
+    for(const [lx,lz] of [[-0.65,-1.05],[0.65,-1.05],[-0.65,1.05],[0.65,1.05]]){
+      addPart(sculptedLoft([
+        ovalRing(gx+lx*s,gz+lz*s,0.36*s,0.38*s,py+0.55*s,8),
+        ovalRing(gx+lx*s,gz+lz*s,0.30*s,0.32*s,py+2.95*s,8)
+      ],0xe4e8ea,0xf8faf8),'Garden Pony Leg',4);
+    }
+    addPart(sculptedLoft([
+      ovalRing(gx,gz-0.1*s,0.72*s,1.4*s,py+2.5*s,12),
+      ovalRing(gx,gz-0.05*s,1.18*s,1.95*s,py+3.75*s,12),
+      ovalRing(gx,gz+0.05*s,1.05*s,1.75*s,py+4.85*s,12),
+      ovalRing(gx,gz+0.15*s,0.52*s,0.9*s,py+5.3*s,12)
+    ],0xe5e9ec,0xfcfdfb),'Garden Pony Body',4);
+    addPart(sculptedLoft([
+      ovalRing(gx,gz+1.1*s,0.72*s,0.85*s,py+4.5*s,10),
+      ovalRing(gx,gz+1.45*s,0.64*s,0.72*s,py+6.3*s,10),
+      ovalRing(gx,gz+1.7*s,0.68*s,0.88*s,py+7.55*s,10),
+      ovalRing(gx,gz+2.15*s,0.48*s,0.92*s,py+8.05*s,10),
+      ovalRing(gx,gz+2.45*s,0.32*s,0.55*s,py+8.45*s,10)
+    ],0xe8ecef,0xfffefe),'Garden Pony Head',4);
+    for(const ex of [-0.34,0.34]){
+      addPart(sculptedLoft([
+        ovalRing(gx+ex*s,gz+1.48*s,0.22*s,0.25*s,py+8.0*s,8),
+        ovalRing(gx+ex*s,gz+1.46*s,0.06*s,0.08*s,py+9.15*s,8)
+      ],0xdfe4e7,0xfcfdfb),'Garden Pony Ear',4);
+    }
+    addPart(sculptedLoft([
+      ovalRing(gx,gz-1.85*s,0.38*s,0.58*s,py+4.3*s,8),
+      ovalRing(gx,gz-2.35*s,0.24*s,0.36*s,py+2.6*s,8)
+    ],0xdbe1e5,0xf1f4f6),'Garden Pony Tail',4);
+  }
+
+  // 5. Six deep-green manicured cypress trees seated flush on Y = H
+  const treeSpecs=[
+    [3,-26.80,+36.60,3.60,17.50],
+    [5,+26.80,+36.60,3.45,16.20],
+    [0,-29.30,-29.00,3.25,15.00],
+    [2,+29.30,-29.00,3.05,13.80],
+    [0,-27.20,-5.80,3.25,14.40],
+    [5,+27.20,+5.80,3.15,12.80]
+  ];
+  const prof=[[0,0.42],[0.08,0.82],[0.24,1.0],[0.48,0.92],[0.72,0.70],[0.90,0.38],[1.0,0.06]];
+  for(const [tid,tx,tz,tr,th] of treeSpecs){
+    const rings=prof.map(([fy,fr])=>ovalRing(tx,tz,tr*fr,tr*fr,H+th*fy-.08,14));
+    addPart(sculptedLoft(rings,0x1f5331,0x33864d),'Garden Tree',tid);
+  }
+  return result;
+}
 function decorations(outline,style,notches,tile=null,cloudPhases=null){
   const {L,W,H,puzzle,dual}=state,density=style===0?state.density:2;
-  if(!density || style>2) return [];
+  if(!density || (style>2&&style!==5&&style!==6)) return [];
   const result=[],rich=density===2;
   const [x0,x1,z0,z1]=bounds(outline);
   const edges=outline.map(([a,b],i)=>{
@@ -1371,7 +1685,9 @@ function decorations(outline,style,notches,tile=null,cloudPhases=null){
     return !walls.some(planes=>intersectsHalfspaces(pos,planes));
   };
   if(style===2)return christmasField(meshFits);
-  if(style===1)return cloudDecorations(outline,tile,meshFits,rich,candidates,cloudPhases);
+  if(style===5)return realisticSnowField(meshFits,cloudPhases===true);
+  if(style===6)return gardenDecorations();
+  if(style===1)return cloudDecorations(meshFits,cloudPhases===true);
   for(const [x,z,k] of candidates){
     const f=cloudNoise(k+3),yaw=cloudNoise(k+4)*2*Math.PI;
     const {rings,root,tip}=buildPratoneBlade(x,z,H,9+10*f,yaw,
@@ -1516,6 +1832,7 @@ function makePins(){
   const group=new THREE.Group();
   for(const p of walls){
     const pin=new THREE.Group();group.add(pin);pin.position.set(p.x,0,p.z);pin.rotation.y=p.angle;
+    pin.userData.pinWall=true;pin.userData.pinStep=({'1':1,'3':2,'6':3,'9':4})[p.text]||1;
     const tiltGroup=new THREE.Group();pin.add(tiltGroup);
     tiltGroup.rotation.x=p.tilted?wallTilt:0;
     const profile=pinProfile(p),shape=new THREE.Shape(profile.map(v=>new THREE.Vector2(...v)));
@@ -1552,13 +1869,101 @@ function snowStand(){
   }
   return parts;
 }
+function makeCornerNameplate(h){
+  const group=new THREE.Group();
+  group.name='Corner Nameplate v6';group.userData.nameplate=true;
+  const matBody=new THREE.MeshStandardMaterial({color:0xff9f1a,roughness:.38,metalness:.08,flatShading:false});
+  const xStart=9.5,xEnd=40.0,zFront=50.0,zStart=12.0,thick=1.8,rIn=2.0,rOut=rIn+thick;
+  const arcSteps=10,cx=xEnd-rIn,cz=zFront-rIn;
+  const outer=[],inner=[];
+  outer.push([xStart,zFront+thick],[cx,zFront+thick]);
+  for(let i=0;i<=arcSteps;i++){
+    const a=Math.PI/2*(1-i/arcSteps);
+    outer.push([cx+rOut*Math.cos(a),cz+rOut*Math.sin(a)]);
+  }
+  outer.push([xEnd+thick,zStart]);
+  inner.push([xEnd,zStart]);
+  for(let i=0;i<=arcSteps;i++){
+    const a=i/arcSteps*(Math.PI/2);
+    inner.push([cx+rIn*Math.cos(a),cz+rIn*Math.sin(a)]);
+  }
+  inner.push([xStart,zFront]);
+  const shape=new THREE.Shape();
+  shape.moveTo(outer[0][0],outer[0][1]);
+  for(const [px,pz] of outer.slice(1)) shape.lineTo(px,pz);
+  for(const [px,pz] of inner) shape.lineTo(px,pz);
+  shape.closePath();
+  const bracketGeo=new THREE.ExtrudeGeometry(shape,{depth:h,bevelEnabled:false});
+  bracketGeo.rotateX(Math.PI/2).translate(0,h,0);
+  const bracket=new THREE.Mesh(bracketGeo,matBody);
+  bracket.castShadow=bracket.receiveShadow=true;
+  group.add(bracket);
+
+  if(typeof document.createElement==='function'){
+    const makePlaque=(w,ph,text,isFront)=>{
+      const geo=new THREE.BoxGeometry(w,ph,0.42);
+      const canvas=document.createElement('canvas');
+      canvas.width=1024;canvas.height=192;
+      const draw=label=>{
+        const ctx=canvas.getContext('2d');
+        ctx.fillStyle='#ffa01c';ctx.fillRect(0,0,1024,192);
+        ctx.strokeStyle='#b86400';ctx.lineWidth=10;ctx.strokeRect(8,8,1008,176);
+        ctx.fillStyle='#3b2000';ctx.textAlign='center';ctx.textBaseline='middle';
+        let size=96;
+        while(size>36){
+          ctx.font=`700 ${size}px -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",sans-serif`;
+          if(ctx.measureText(label).width<=930)break;
+          size-=4;
+        }
+        ctx.fillText(label,512,99);
+      };
+      draw(text);
+      const tex=new THREE.CanvasTexture(canvas);
+      tex.encoding=THREE.sRGBEncoding;
+      if(renderer)tex.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+      const mat=new THREE.MeshStandardMaterial({map:tex,roughness:.36,metalness:.06});
+      const mesh=new THREE.Mesh(geo,mat);
+      mesh.castShadow=true;mesh.userData.nameplatePlaque=true;
+      if(isFront){
+        mesh.position.set(24.75,h/2,zFront+thick+0.12);
+        mesh.userData.updateLabel=val=>{
+          const cleaned=(val||'').trim()||'琳小轩';
+          draw(`congrats ${cleaned}`);tex.needsUpdate=true;
+        };
+      }else{
+        mesh.rotation.y=Math.PI/2;
+        mesh.position.set(xEnd+thick+0.12,h/2,31.0);
+      }
+      group.add(mesh);
+      return mesh;
+    };
+    const nm=(state.nameplateName||'').trim()||'琳小轩';
+    makePlaque(26.6,5.02,`congrats ${nm}`,true);
+    makePlaque(34.1,5.02,'GCR leader summit',false);
+  }
+  return group;
+}
+function updateNameplateTexture(){
+  if(!world)return;
+  world.traverse(o=>{
+    if(o.userData&&typeof o.userData.updateLabel==='function')o.userData.updateLabel(state.nameplateName);
+  });
+}
 function activeTiles(){return state.tiles || Array(6).fill(state.theme);}
-function towns(){return !state.puzzle || state.town===0?[[0,0]]:state.town===1?[[0,0],[1,0]]:[[0,0],[1,0],[0,-1],[1,-1]];}
+function towns(){return [[0,0]];}
 function assemble(){
-  $('stage').classList.toggle('xmas-mode',state.theme===2);
+  $('stage').classList.toggle('xmas-mode',state.theme===2||state.theme===5);
   $('stage').classList.toggle('cloud-mode',state.theme===1);
+  $('stage').classList.toggle('garden-mode',state.theme===6);
   if(!scene) return;
   if(world){
+    world.traverse(o=>{
+      if(o.userData&&o.userData.nameplatePlaque){
+        if(o.material&&o.material.map)o.material.map.dispose();
+        if(o.material)o.material.dispose();
+        if(o.geometry)o.geometry.dispose();
+      }
+    });
     scene.remove(world);
     for(const mesh of printParts) mesh.geometry.dispose();
   }
@@ -1587,8 +1992,8 @@ function assemble(){
     const tiles=activeTiles(),masterScenes=new Map();
     state.dual=false;
     try{
-      for(const style of new Set(tiles))if(style<2){
-        masterScenes.set(style,decorations(fullOutline,style,notches,null));
+      for(const style of new Set(tiles))if(style<2||style===5||style===6){
+        masterScenes.set(style,decorations(fullOutline,style,notches,null,style===1||style===5));
       }
     }finally{state.dual=dual;}
     tiles.forEach((style,i)=>{
@@ -1600,7 +2005,11 @@ function assemble(){
       const holder=new THREE.Group();holder.userData.tile=i;unit.add(holder);
       add(holder,deck(poly,lower+.025,style,mount,under,notches));
       for(const mesh of masterScenes.get(style)??[]){
-        if(mesh.name==='Cloud Crescent'||mesh.name==='Cloud Star'){
+        if(mesh.userData.gardenTile!==undefined){
+          if(mesh.userData.gardenTile===i){
+            const part=mesh.clone();part.geometry=mesh.geometry.clone();add(holder,part);
+          }
+        }else if(mesh.name==='Cloud Crescent'||mesh.name==='Cloud Star'||mesh.name.startsWith('Christmas ')){
           const {x,z}=mesh.userData;
           if(x>=tx0-seam&&x<=tx1+seam&&z>=tz0-seam&&z<=tz1+seam){
             const ornament=mesh.clone();ornament.geometry=mesh.geometry.clone();add(holder,ornament);
@@ -1617,9 +2026,7 @@ function assemble(){
     for(const mesh of decorations(fullOutline,state.theme,notches)) add(unit,mesh);
   }
   const pins=pinTemplate.clone(true);pins.position.y=H-3.5;pins.userData.pins=true;unit.add(pins);
-  towns().slice(1).forEach(([x,z])=>{
-    const duplicate=unit.clone(true);duplicate.position.set(x*L,0,z*(W+apron));world.add(duplicate);
-  });
+  if(typeof document.createElement==='function')unit.add(makeCornerNameplate(H));
   world.traverse(o=>{if(o.userData.tile!==undefined) tileParts.push(o);});
   updateExplosion();updateVisibility();syncStatus();
 }
@@ -1632,20 +2039,30 @@ function updateExplosion(){
   world.traverse(o=>{
     if(o.userData.pins)o.position.y=state.H-3.5+56*e;
     if(o.userData.roof)o.position.y=18*e;
+    if(o.userData.nameplate)o.position.set(5*e,0,5*e);
   });
 }
 function updateVisibility(){
   if(!world)return;
-  const {xray,pins}=state;
+  const {xray,pins}=state,stepLimit=activeCheckinStep??6;
   if(terrainMaterial.transparent!==xray){
     terrainMaterial.transparent=xray;
     terrainMaterial.opacity=xray?.28:1;
     terrainMaterial.depthWrite=!xray;
     terrainMaterial.needsUpdate=true;
   }
+  if(cloudMaterial.transparent!==xray){
+    cloudMaterial.transparent=xray;
+    cloudMaterial.opacity=xray?.28:1;
+    cloudMaterial.depthWrite=!xray;
+    cloudMaterial.needsUpdate=true;
+  }
   world.traverse(o=>{
+    if(o.material===cloudMaterial)o.castShadow=!xray;
     if(o.userData.pins)o.visible=pins||xray;
-    if(o.userData.roof)o.visible=state.roof&&(pins||xray);
+    if(o.userData.pinWall)o.visible=(pins||xray)&&(o.userData.pinStep<=stepLimit);
+    if(o.userData.roof)o.visible=state.roof&&(pins||xray)&&(stepLimit>=5);
+    if(o.userData.nameplate)o.visible=state.nameplate&&(stepLimit>=6);
     if(o.userData.pinFace)o.visible=pins&&!xray;
     if(o.userData.pinBody){o.material=xray?pinGhostMaterial:metal;o.castShadow=!xray;}
     if(o.material===terrainMaterial)o.castShadow=!xray;
@@ -1780,27 +2197,28 @@ function printBatch(batch){
 function download(lowerOnly){
   if(!unit)return;
   if(pending){cancelAnimationFrame(pending);pending=0;assemble();}
-  const saved=state.explode,batch=state.theme===2?$('batch').value:null;let data;
+  const saved=state.explode;let data;
   try{
     state.explode=0;updateExplosion();
-    data=batch?printBatch(batch):binarySTL(unit,printParts.filter(m=>!lowerOnly||m.userData.lower));
+    data=binarySTL(unit,printParts.filter(m=>!lowerOnly||m.userData.lower));
   }finally{state.explode=saved;updateExplosion();}
   const link=document.createElement('a');
   link.href=URL.createObjectURL(new Blob([data],{type:'model/stl'}));
-  link.download='aws-ug-base-'+slugs[state.theme]+(batch?'-'+batch:lowerOnly?'-lower':'')+'.stl';
+  link.download='aws-ug-base-'+slugs[state.theme]+(lowerOnly?'-lower':'')+'.stl';
   document.body.append(link);link.click();link.remove();
   setTimeout(()=>URL.revokeObjectURL(link.href),1000);
 }
 function rebuild(){
-  if(!scene || pending)return;
-  pending=requestAnimationFrame(()=>{pending=0;assemble();});
+  if(!scene)return;
+  if(pending){cancelAnimationFrame(pending);pending=0;}
+  assemble();
 }
-function segments(id,values,apply){
-  const elements=values.map((label,i)=>{
-    const button=document.createElement('button');button.type='button';button.textContent=label;
+function segments(id,values,apply,ids=values.map((_,i)=>i)){
+  const elements=values.map((label,n)=>{
+    const i=ids[n],button=document.createElement('button');button.type='button';button.textContent=label;
     button.setAttribute('aria-pressed',String(state[id]===i));
     button.onclick=()=>{
-      state[id]=i;elements.forEach((b,n)=>b.setAttribute('aria-pressed',String(i===n)));apply();
+      state[id]=i;elements.forEach((b,k)=>b.setAttribute('aria-pressed',String(i===ids[k])));apply();
     };
     $(id).append(button);return button;
   });
@@ -1813,49 +2231,162 @@ function updateTiles(){
     button.firstChild.data=names[s];button.style.setProperty('--tile',tileColors[s]);
     button.setAttribute('aria-label',labels[i]+'：'+names[s]);
   });
+  syncCheckinUI();
 }
+const TILE_CYCLE={0:1,1:5,5:6,6:4,4:0,2:5,3:0};
 for(const [i,label] of ['后左','后中','后右','前左','前中','前右'].entries()){
   const button=document.createElement('button'), caption=document.createElement('small');
   caption.textContent=label;button.append(document.createTextNode(''),caption);
-  button.onclick=()=>{state.tiles=activeTiles().slice();state.tiles[i]=[1,3,3,4,0][state.tiles[i]];updateTiles();rebuild();};
+  button.onclick=()=>{stopAutoPlay();activeCheckinStep=null;state.tiles=activeTiles().slice();state.tiles[i]=TILE_CYCLE[state.tiles[i]]??0;updateTiles();rebuild();};
   $('tiles').append(button);
 }
 for(const [label,preset] of [
-  ['全草坪',[0,0,0,0,0,0]],['草坪+云端',[1,0,1,0,1,0]],['分批 3/6',[0,4,0,4,0,4]],['重置满格',null]
+  ['四季混搭',[1,5,6,0,6,5]],['云端+花园',[1,1,1,6,6,6]],['分批 3/6','split3'],['重置满格',null]
 ]){
   const button=document.createElement('button');button.textContent=label;
-  button.onclick=()=>{state.tiles=preset?.slice()||null;updateTiles();rebuild();};
+  button.onclick=()=>{
+    stopAutoPlay();activeCheckinStep=null;
+    state.tiles=preset==='split3'?[state.theme,4,state.theme,4,state.theme,4]:(preset?preset.slice():null);
+    updateTiles();rebuild();
+  };
   $('presets').append(button);
 }
+const FALLBACK_ACQUISITION_RULES={
+  previewHint:'当前为发布会规则示例；正式条件确定后仅更新 assets/js/acquisition-rules.js 即可上线。',
+  checkinSteps:[
+    {step:1,code:'01',tileIndex:0,tileLabel:'后左',milestone:'第 1 步 · 1 个月',reward:'1 前山墙 + 后左地皮',rule:'示例：首次参与社区活动打卡，解锁前山墙与首片「后左」底座。',image:'designs/house-series/2026-10-09-block-puzzle-branch/badge-1-style-reference.png'},
+    {step:2,code:'02',tileIndex:1,tileLabel:'后中',milestone:'第 2 步 · 3 个月',reward:'3 右侧墙 + 后中地皮',rule:'示例：连续阶段打卡共建社区，解锁右侧墙与「后中」底座。',image:'designs/house-series/2026-10-09-block-puzzle-branch/badge-3-v02-block-joints-small-type.png'},
+    {step:3,code:'03',tileIndex:2,tileLabel:'后右',milestone:'第 3 步 · 6 个月',reward:'6 后山墙 + 后右地皮',rule:'示例：累计半程分享或协作，解锁后山墙与「后右」底座。',image:'designs/house-series/2026-10-09-block-puzzle-branch/badge-6-v03-relocated-joint.png'},
+    {step:4,code:'04',tileIndex:3,tileLabel:'前左',milestone:'第 4 步 · 9 个月',reward:'9 左侧墙 + 前左地皮',rule:'示例：持续深度参与话题与组织，解锁左侧墙与「前左」底座。',image:'designs/house-series/2026-10-09-block-puzzle-branch/badge-9-v02-block-joints-small-type.png'},
+    {step:5,code:'05',tileIndex:4,tileLabel:'前中',milestone:'第 5 步 · 12 个月',reward:'12 屋顶 + 前中地皮',rule:'示例：达成年度核心里程碑，解锁合页屋顶与「前中」底座。',image:'designs/house-series/2026-10-09-block-puzzle-branch/badge-12-v02-block-joints-small-type.png'},
+    {step:6,code:'06',tileIndex:5,tileLabel:'前右',milestone:'第 6 步 · 全勤成屋',reward:'完整 6/6 底座 + 定制铭牌',rule:'示例：完成全部 6 步打卡，6 片独立底座合围为完整 3D 打印底座，并可定制转角铭牌。',image:'designs/accessories/2027-house-roles/leader.png'}
+  ],
+  ecosystemPillars:[
+    {id:'open-source',title:'开源共创',desc:'后期全面开放底座接口与 3D 设计工程，社区成员可自行设计主题地皮。'},
+    {id:'points',title:'积分兑换',desc:'支持使用社区积分兑换个性化底座与限定配件。'},
+    {id:'seasonal',title:'期间限定',desc:'定期推出节日或大会期间限定底座（如云端、新圣诞、花园及未来限定版）。'}
+  ]
+};
+const rulesConfig=window.AWSUGAcquisitionRules||FALLBACK_ACQUISITION_RULES;
+let activeCheckinStep=null,playTimer=null;
+function stopAutoPlay(){
+  if(playTimer){clearInterval(playTimer);playTimer=null;}
+  const playBtn=$('checkinPlayBtn');
+  if(playBtn){playBtn.setAttribute('aria-pressed','false');playBtn.textContent='自动播放';}
+}
+function syncThemeButtons(){
+  const ids=[0,1,5,6];
+  [...$('theme').children].forEach((b,k)=>b.setAttribute('aria-pressed',String(state.theme===ids[k])));
+}
+function syncCheckinUI(){
+  const prog=$('checkinProgress');
+  const tiles=activeTiles();
+  const filledCount=tiles.filter(s=>s!==4).length;
+  const unlocked=activeCheckinStep??filledCount;
+  if(prog){
+    if(activeCheckinStep!==null&&activeCheckinStep<6){
+      const pinCount=Math.min(5,activeCheckinStep);
+      prog.textContent=`第 ${activeCheckinStep} / 6 步 · ${activeCheckinStep} 片底座 + ${pinCount} 枚徽章`;
+    }else if(filledCount===6){
+      prog.textContent='完整合屋 · 6 / 6 片底座 + 全套徽章';
+    }else{
+      prog.textContent=`自定义配置 · ${filledCount} / 6 片底座`;
+    }
+  }
+  document.querySelectorAll('#checkinRail [data-step]').forEach(btn=>{
+    const s=Number(btn.dataset.step);
+    btn.classList.toggle('is-unlocked',s<=unlocked);
+    btn.setAttribute('aria-pressed',String(activeCheckinStep===s));
+  });
+}
+function applyCheckinStep(stepCount){
+  const k=Math.max(1,Math.min(6,Number(stepCount)||6));
+  activeCheckinStep=k;
+  state.dual=true;
+  state.tiles=Array.from({length:6},(_,i)=>i<k?state.theme:4);
+  syncOptions();updateTiles();rebuild();
+}
+function renderAcquisitionSection(){
+  const tip=$('checkinRuleTip');
+  if(tip&&rulesConfig.previewHint)tip.dataset.tip=rulesConfig.previewHint;
+  const rail=$('checkinRail');
+  if(rail&&Array.isArray(rulesConfig.checkinSteps)){
+    rail.innerHTML=rulesConfig.checkinSteps.map(item=>`
+      <button type="button" class="checkin-step is-unlocked" data-step="${item.step}" aria-pressed="false">
+        <div class="checkin-step-top">
+          <span class="checkin-num">${item.code} · ${item.milestone}</span>
+          <span class="checkin-tile-tag">${item.tileLabel}</span>
+        </div>
+        <div class="checkin-thumb-row">
+          <img class="checkin-thumb" src="${item.image}" alt="${item.reward}" loading="lazy" onerror="this.hidden=true">
+          <span class="checkin-reward">${item.reward}</span>
+        </div>
+        <span class="checkin-rule">${item.rule}</span>
+      </button>`).join('');
+    rail.addEventListener('click',e=>{
+      const btn=e.target.closest('[data-step]');
+      if(btn){stopAutoPlay();applyCheckinStep(Number(btn.dataset.step));}
+    });
+  }
+  const ecoGrid=$('ecosystemGrid');
+  const ecoIcons={
+    'open-source':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>',
+    'points':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>',
+    'seasonal':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>'
+  };
+  if(ecoGrid&&Array.isArray(rulesConfig.ecosystemPillars)){
+    ecoGrid.innerHTML=rulesConfig.ecosystemPillars.map(p=>`
+      <article class="eco-pillar">
+        <span class="eco-pillar-icon" aria-hidden="true">${ecoIcons[p.id]||ecoIcons['open-source']}</span>
+        <h3>${p.title}</h3>
+        <p>${p.desc}</p>
+      </article>`).join('');
+  }
+  const nextBtn=$('checkinNextBtn'), playBtn=$('checkinPlayBtn'), fullBtn=$('checkinFullBtn');
+  if(nextBtn)nextBtn.addEventListener('click',()=>{stopAutoPlay();applyCheckinStep((activeCheckinStep&&activeCheckinStep<6)?activeCheckinStep+1:1);});
+  if(playBtn)playBtn.addEventListener('click',()=>{
+    if(playTimer){stopAutoPlay();return;}
+    applyCheckinStep(1);
+    playBtn.setAttribute('aria-pressed','true');
+    playBtn.textContent='暂停播放';
+    playTimer=setInterval(()=>{
+      if(!activeCheckinStep||activeCheckinStep>=6){stopAutoPlay();return;}
+      applyCheckinStep(activeCheckinStep+1);
+    },1100);
+  });
+  if(fullBtn)fullBtn.addEventListener('click',()=>{stopAutoPlay();applyCheckinStep(6);});
+}
+renderAcquisitionSection();
 updateTiles();
 function syncOptions(){
-  const winter=state.theme===2;
-  if(winter)state.dual=$('dual').checked=false;
   $('grass-density').hidden=state.theme!==0;
-  $('dual-control').hidden=winter;
-  $('batch').hidden=!winter;
-  $('dual-options').hidden=$('lower').hidden=!state.dual;
-  $('export').textContent=state.dual?'导出整套 STL':'导出 STL';
+  $('export').textContent='导出整套 STL';
+  syncCheckinUI();
 }
-segments('theme',names.slice(0,3),()=>{state.tiles=null;syncOptions();updateTiles();rebuild();});
+segments('theme',['草坪','云端','新圣诞','花园'],()=>{stopAutoPlay();activeCheckinStep=null;state.tiles=null;syncOptions();updateTiles();rebuild();},[0,1,5,6]);
 segments('density',['无','简约','丰富'],rebuild);
-segments('town',['1 栋','2 栋并排','2×2 小镇'],()=>{rebuild();frame();});
 syncOptions();
-for(const id of ['explode']){
-  $(id).addEventListener('input',e=>{
-    state[id]=+e.target.value;
-    document.querySelector('output[for="'+id+'"]').value=e.target.value+(id==='explode'?'%':'');
-    updateExplosion();
-  });
-
-}
-for(const id of ['puzzle','dual']){
-  $(id).onchange=()=>{
-    state[id]=$(id).checked;$(id+'-options').hidden=!state[id];
-    syncOptions();
-    syncStatus();rebuild();if(id==='puzzle'&&state.town)frame();
-  };
-}
+$('explode').addEventListener('input',e=>{
+  state.explode=+e.target.value;
+  document.querySelector('output[for="explode"]').value=e.target.value+'%';
+  updateExplosion();
+});
+$('nameplate').onchange=()=>{state.nameplate=$('nameplate').checked;updateVisibility();};
+const syncChips=()=>{
+  const v=(state.nameplateName||'').trim();
+  document.querySelectorAll('#nameplateChips button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.name===v)));
+};
+$('nameplateName').addEventListener('input',e=>{
+  state.nameplateName=e.target.value;
+  syncChips();updateNameplateTexture();
+});
+$('nameplateChips').addEventListener('click',e=>{
+  const btn=e.target.closest('[data-name]');
+  if(!btn)return;
+  state.nameplateName=btn.dataset.name;
+  $('nameplateName').value=state.nameplateName;
+  syncChips();updateNameplateTexture();
+});
 for(const id of ['pins','roof','xray','bed']){
   $(id).onclick=()=>{state[id]=!state[id];$(id).setAttribute('aria-pressed',String(state[id]));updateVisibility();};
 }
