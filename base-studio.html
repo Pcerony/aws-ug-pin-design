@@ -13,26 +13,20 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2.5px solid #2e
 .base-page-main{max-width:1380px;margin:0 auto;padding:clamp(20px,2.8vw,36px) clamp(16px,3vw,40px) 60px}
 
 /* Section 1: 6-Step Continuous Check-in */
-.checkin-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:18px}
-.checkin-kicker{display:block;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
-.checkin-head h1{font-size:clamp(26px,3vw,36px);font-weight:690;letter-spacing:-.028em;margin:0;line-height:1.12}
-.checkin-sub{font-size:13.5px;color:var(--muted);margin-top:6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.checkin-head{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:16px}
+.checkin-head h1{font-size:clamp(24px,2.8vw,32px);font-weight:690;letter-spacing:-.028em;margin:0;line-height:1.12}
 .checkin-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.checkin-progress{font-size:12px;font-weight:640;color:#14585b;background:#eaf4f4;border:1px solid #c6e0e1;padding:6px 13px;border-radius:999px;font-variant-numeric:tabular-nums}
-.checkin-rail{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
-.checkin-step{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:13px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow-sm);transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease,background-color .16s ease}
+.checkin-rail{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.checkin-step{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:9px;box-shadow:var(--shadow-sm);transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease,background-color .16s ease}
 .checkin-step:hover{transform:translateY(-2px);border-color:var(--line-strong);box-shadow:var(--shadow-md)}
 .checkin-step.is-unlocked{border-color:rgba(22,125,129,.35);background:#f9fcfc}
 .checkin-step[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 1.5px rgba(242,112,0,.35),var(--shadow-md);background:#fffcf8}
-.checkin-step-top{display:flex;justify-content:space-between;align-items:center;gap:6px;width:100%}
-.checkin-num{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--surface-soft);color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.checkin-num{align-self:flex-start;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--surface-soft);color:var(--ink-soft);font-variant-numeric:tabular-nums;white-space:nowrap}
 .checkin-step.is-unlocked .checkin-num{background:#e1f1f1;color:#12595c}
 .checkin-step[aria-pressed="true"] .checkin-num{background:var(--accent);color:#fff}
-.checkin-tile-tag{font-size:11px;font-weight:600;color:var(--muted)}
-.checkin-thumb-row{display:flex;align-items:center;gap:10px}
-.checkin-thumb{width:42px;height:42px;object-fit:contain;border-radius:8px;background:#fafaf8;padding:3px;flex:none}
+.checkin-thumb-row{display:flex;align-items:center;gap:9px}
+.checkin-thumb{width:40px;height:40px;object-fit:contain;border-radius:8px;background:#fafaf8;padding:3px;flex:none}
 .checkin-reward{font-size:12.5px;font-weight:640;color:var(--ink);line-height:1.35}
-.checkin-rule{font-size:11.5px;color:var(--muted);line-height:1.48}
 
 /* Section 2: 3D Base Studio Shell */
 .studio-shell{display:flex;height:clamp(520px,66vh,680px);margin-top:20px;border-radius:20px;border:1px solid var(--line);overflow:hidden;background:#fff;box-shadow:var(--shadow-md)}
@@ -82,11 +76,9 @@ input[type=range]{width:100%;margin:0;accent-color:#187458}
 .error{position:absolute;inset:25% 16%;display:grid;place-items:center;text-align:center;color:#63382e}
 
 /* Section 3: Long-term Ecosystem Pillars (3 Minimal Cards) */
-.ecosystem-band{margin-top:36px;padding-top:32px;border-top:1px solid var(--line)}
-.ecosystem-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:18px;flex-wrap:wrap}
-.ecosystem-head h2{font-size:clamp(20px,2.2vw,26px);font-weight:680;letter-spacing:-.024em;margin:0}
-.ecosystem-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.eco-pillar{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:10px}
+.ecosystem-band{margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
+.ecosystem-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.eco-pillar{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:8px}
 .eco-pillar-icon{width:34px;height:34px;border-radius:10px;background:var(--surface-soft);color:var(--ink);display:inline-flex;align-items:center;justify-content:center}
 .eco-pillar-icon svg{width:17px;height:17px}
 .eco-pillar h3{font-size:16px;font-weight:660;margin:0}
@@ -102,18 +94,9 @@ input[type=range]{width:100%;margin:0;accent-color:#187458}
 <main class="base-page-main">
   <section aria-labelledby="checkinTitle">
     <div class="checkin-head">
-      <div>
-        <span class="checkin-kicker">ACQUISITION &amp; CO-CREATION</span>
-        <h1 id="checkinTitle">获取与共创 · 六步集齐徽章与底座</h1>
-        <p class="checkin-sub">
-          <span>每打卡 1 步同步解锁 1 枚徽章与 1 片底座地皮，6 步合围成屋并定制转角铭牌</span>
-          <button type="button" class="info-tip" id="checkinRuleTip" data-tip="当前为发布会规则示例；正式条件确定后仅替换 assets/js/acquisition-rules.js 即可无缝上线。" aria-label="获取规则说明">ⓘ</button>
-        </p>
-      </div>
+      <h1 id="checkinTitle">六步集齐徽章与底座</h1>
       <div class="checkin-actions">
-        <span class="checkin-progress" id="checkinProgress" role="status">完整合屋 · 6 / 6 片底座 + 全套徽章</span>
         <button type="button" class="project-btn" id="checkinNextBtn">逐步演示 (1→6)</button>
-        <button type="button" class="project-btn" id="checkinPlayBtn" aria-pressed="false">自动播放</button>
         <button type="button" class="project-btn primary" id="checkinFullBtn">完整 6/6</button>
       </div>
     </div>
@@ -130,11 +113,10 @@ input[type=range]{width:100%;margin:0;accent-color:#187458}
       <div id="error" class="error" role="alert" hidden></div>
     </div>
     <aside aria-label="底座与铭牌设置">
-      <section><h2>底座尺寸 (mm)</h2>宽 80 × 长 90 × 高 7 <span class="info" tabindex="0" title="房屋居中于 80 × 80 mm 地面，正前方另留 10 mm 牌位。四套场景统一采用 6 格上下双层结构。">ⓘ</span></section>
       <section><h2 id="scenes-label">场景风格</h2><div class="segments" id="theme" role="group" aria-labelledby="scenes-label"></div>
         <div id="grass-density" hidden><span class="label" id="density-label">装饰密度</span><div class="segments" id="density" role="group" aria-labelledby="density-label"></div></div>
       </section>
-      <section><h2>6 格地皮自定义</h2>
+      <section><h2>6 格自定义</h2>
         <label class="control" style="grid-template-columns:72px 1fr 42px">分层拆解<input id="explode" type="range" min="0" max="100" value="0"><output for="explode">0%</output></label>
         <div id="tiles" class="tilegrid" role="group" aria-label="地皮配置"></div>
         <div class="presets" id="presets" role="group" aria-label="地皮预设"></div>
@@ -155,13 +137,7 @@ input[type=range]{width:100%;margin:0;accent-color:#187458}
     </aside>
   </div>
 
-  <section class="ecosystem-band" id="ecosystemSection" aria-labelledby="ecosystemTitle">
-    <div class="ecosystem-head">
-      <div>
-        <span class="checkin-kicker">LONG-TERM ECOSYSTEM</span>
-        <h2 id="ecosystemTitle">后期开放共创与长期体系</h2>
-      </div>
-    </div>
+  <section class="ecosystem-band" id="ecosystemSection" aria-label="长期生态">
     <div class="ecosystem-grid" id="ecosystemGrid"></div>
   </section>
 </main>
@@ -2237,7 +2213,7 @@ const TILE_CYCLE={0:1,1:5,5:6,6:4,4:0,2:5,3:0};
 for(const [i,label] of ['后左','后中','后右','前左','前中','前右'].entries()){
   const button=document.createElement('button'), caption=document.createElement('small');
   caption.textContent=label;button.append(document.createTextNode(''),caption);
-  button.onclick=()=>{stopAutoPlay();activeCheckinStep=null;state.tiles=activeTiles().slice();state.tiles[i]=TILE_CYCLE[state.tiles[i]]??0;updateTiles();rebuild();};
+  button.onclick=()=>{activeCheckinStep=null;state.tiles=activeTiles().slice();state.tiles[i]=TILE_CYCLE[state.tiles[i]]??0;updateTiles();rebuild();};
   $('tiles').append(button);
 }
 for(const [label,preset] of [
@@ -2245,54 +2221,37 @@ for(const [label,preset] of [
 ]){
   const button=document.createElement('button');button.textContent=label;
   button.onclick=()=>{
-    stopAutoPlay();activeCheckinStep=null;
+    activeCheckinStep=null;
     state.tiles=preset==='split3'?[state.theme,4,state.theme,4,state.theme,4]:(preset?preset.slice():null);
     updateTiles();rebuild();
   };
   $('presets').append(button);
 }
 const FALLBACK_ACQUISITION_RULES={
-  previewHint:'当前为发布会规则示例；正式条件确定后仅更新 assets/js/acquisition-rules.js 即可上线。',
   checkinSteps:[
-    {step:1,code:'01',tileIndex:0,tileLabel:'后左',milestone:'第 1 步 · 1 个月',reward:'1 前山墙 + 后左地皮',rule:'示例：首次参与社区活动打卡，解锁前山墙与首片「后左」底座。',image:'designs/house-series/2026-10-09-block-puzzle-branch/badge-1-style-reference.png'},
-    {step:2,code:'02',tileIndex:1,tileLabel:'后中',milestone:'第 2 步 · 3 个月',reward:'3 右侧墙 + 后中地皮',rule:'示例：连续阶段打卡共建社区，解锁右侧墙与「后中」底座。',image:'designs/house-series/2026-10-09-block-puzzle-branch/badge-3-v02-block-joints-small-type.png'},
-    {step:3,code:'03',tileIndex:2,tileLabel:'后右',milestone:'第 3 步 · 6 个月',reward:'6 后山墙 + 后右地皮',rule:'示例：累计半程分享或协作，解锁后山墙与「后右」底座。',image:'designs/house-series/2026-10-09-block-puzzle-branch/badge-6-v03-relocated-joint.png'},
-    {step:4,code:'04',tileIndex:3,tileLabel:'前左',milestone:'第 4 步 · 9 个月',reward:'9 左侧墙 + 前左地皮',rule:'示例：持续深度参与话题与组织，解锁左侧墙与「前左」底座。',image:'designs/house-series/2026-10-09-block-puzzle-branch/badge-9-v02-block-joints-small-type.png'},
-    {step:5,code:'05',tileIndex:4,tileLabel:'前中',milestone:'第 5 步 · 12 个月',reward:'12 屋顶 + 前中地皮',rule:'示例：达成年度核心里程碑，解锁合页屋顶与「前中」底座。',image:'designs/house-series/2026-10-09-block-puzzle-branch/badge-12-v02-block-joints-small-type.png'},
-    {step:6,code:'06',tileIndex:5,tileLabel:'前右',milestone:'第 6 步 · 全勤成屋',reward:'完整 6/6 底座 + 定制铭牌',rule:'示例：完成全部 6 步打卡，6 片独立底座合围为完整 3D 打印底座，并可定制转角铭牌。',image:'designs/accessories/2027-house-roles/leader.png'}
+    {step:1,milestone:'第 1 步 · 1 个月',reward:'1 前山墙 + 后左地皮',image:'designs/house-series/2026-10-09-block-puzzle-branch/badge-1-style-reference.png'},
+    {step:2,milestone:'第 2 步 · 3 个月',reward:'3 右侧墙 + 后中地皮',image:'designs/house-series/2026-10-09-block-puzzle-branch/badge-3-v02-block-joints-small-type.png'},
+    {step:3,milestone:'第 3 步 · 6 个月',reward:'6 后山墙 + 后右地皮',image:'designs/house-series/2026-10-09-block-puzzle-branch/badge-6-v03-relocated-joint.png'},
+    {step:4,milestone:'第 4 步 · 9 个月',reward:'9 左侧墙 + 前左地皮',image:'designs/house-series/2026-10-09-block-puzzle-branch/badge-9-v02-block-joints-small-type.png'},
+    {step:5,milestone:'第 5 步 · 12 个月',reward:'12 屋顶 + 前中地皮',image:'designs/house-series/2026-10-09-block-puzzle-branch/badge-12-v02-block-joints-small-type.png'},
+    {step:6,milestone:'第 6 步 · 全勤成屋',reward:'完整 6/6 + 定制铭牌',image:'designs/accessories/2027-house-roles/leader.png'}
   ],
   ecosystemPillars:[
-    {id:'open-source',title:'开源共创',desc:'后期全面开放底座接口与 3D 设计工程，社区成员可自行设计主题地皮。'},
-    {id:'points',title:'积分兑换',desc:'支持使用社区积分兑换个性化底座与限定配件。'},
-    {id:'seasonal',title:'期间限定',desc:'定期推出节日或大会期间限定底座（如云端、新圣诞、花园及未来限定版）。'}
+    {id:'open-source',title:'开源共创',desc:'开放底座接口，支持社区自创主题'},
+    {id:'points',title:'积分兑换',desc:'社区积分兑换个性底座与限定件'},
+    {id:'seasonal',title:'期间限定',desc:'云端、新圣诞、花园及未来限定版'}
   ]
 };
 const rulesConfig=window.AWSUGAcquisitionRules||FALLBACK_ACQUISITION_RULES;
-let activeCheckinStep=null,playTimer=null;
-function stopAutoPlay(){
-  if(playTimer){clearInterval(playTimer);playTimer=null;}
-  const playBtn=$('checkinPlayBtn');
-  if(playBtn){playBtn.setAttribute('aria-pressed','false');playBtn.textContent='自动播放';}
-}
+let activeCheckinStep=null;
 function syncThemeButtons(){
   const ids=[0,1,5,6];
   [...$('theme').children].forEach((b,k)=>b.setAttribute('aria-pressed',String(state.theme===ids[k])));
 }
 function syncCheckinUI(){
-  const prog=$('checkinProgress');
   const tiles=activeTiles();
   const filledCount=tiles.filter(s=>s!==4).length;
   const unlocked=activeCheckinStep??filledCount;
-  if(prog){
-    if(activeCheckinStep!==null&&activeCheckinStep<6){
-      const pinCount=Math.min(5,activeCheckinStep);
-      prog.textContent=`第 ${activeCheckinStep} / 6 步 · ${activeCheckinStep} 片底座 + ${pinCount} 枚徽章`;
-    }else if(filledCount===6){
-      prog.textContent='完整合屋 · 6 / 6 片底座 + 全套徽章';
-    }else{
-      prog.textContent=`自定义配置 · ${filledCount} / 6 片底座`;
-    }
-  }
   document.querySelectorAll('#checkinRail [data-step]').forEach(btn=>{
     const s=Number(btn.dataset.step);
     btn.classList.toggle('is-unlocked',s<=unlocked);
@@ -2307,25 +2266,19 @@ function applyCheckinStep(stepCount){
   syncOptions();updateTiles();rebuild();
 }
 function renderAcquisitionSection(){
-  const tip=$('checkinRuleTip');
-  if(tip&&rulesConfig.previewHint)tip.dataset.tip=rulesConfig.previewHint;
   const rail=$('checkinRail');
   if(rail&&Array.isArray(rulesConfig.checkinSteps)){
     rail.innerHTML=rulesConfig.checkinSteps.map(item=>`
       <button type="button" class="checkin-step is-unlocked" data-step="${item.step}" aria-pressed="false">
-        <div class="checkin-step-top">
-          <span class="checkin-num">${item.code} · ${item.milestone}</span>
-          <span class="checkin-tile-tag">${item.tileLabel}</span>
-        </div>
+        <span class="checkin-num">${item.milestone}</span>
         <div class="checkin-thumb-row">
           <img class="checkin-thumb" src="${item.image}" alt="${item.reward}" loading="lazy" onerror="this.hidden=true">
           <span class="checkin-reward">${item.reward}</span>
         </div>
-        <span class="checkin-rule">${item.rule}</span>
       </button>`).join('');
     rail.addEventListener('click',e=>{
       const btn=e.target.closest('[data-step]');
-      if(btn){stopAutoPlay();applyCheckinStep(Number(btn.dataset.step));}
+      if(btn)applyCheckinStep(Number(btn.dataset.step));
     });
   }
   const ecoGrid=$('ecosystemGrid');
@@ -2342,19 +2295,9 @@ function renderAcquisitionSection(){
         <p>${p.desc}</p>
       </article>`).join('');
   }
-  const nextBtn=$('checkinNextBtn'), playBtn=$('checkinPlayBtn'), fullBtn=$('checkinFullBtn');
-  if(nextBtn)nextBtn.addEventListener('click',()=>{stopAutoPlay();applyCheckinStep((activeCheckinStep&&activeCheckinStep<6)?activeCheckinStep+1:1);});
-  if(playBtn)playBtn.addEventListener('click',()=>{
-    if(playTimer){stopAutoPlay();return;}
-    applyCheckinStep(1);
-    playBtn.setAttribute('aria-pressed','true');
-    playBtn.textContent='暂停播放';
-    playTimer=setInterval(()=>{
-      if(!activeCheckinStep||activeCheckinStep>=6){stopAutoPlay();return;}
-      applyCheckinStep(activeCheckinStep+1);
-    },1100);
-  });
-  if(fullBtn)fullBtn.addEventListener('click',()=>{stopAutoPlay();applyCheckinStep(6);});
+  const nextBtn=$('checkinNextBtn'), fullBtn=$('checkinFullBtn');
+  if(nextBtn)nextBtn.addEventListener('click',()=>applyCheckinStep((activeCheckinStep&&activeCheckinStep<6)?activeCheckinStep+1:1));
+  if(fullBtn)fullBtn.addEventListener('click',()=>applyCheckinStep(6));
 }
 renderAcquisitionSection();
 updateTiles();
@@ -2363,7 +2306,7 @@ function syncOptions(){
   $('export').textContent='导出整套 STL';
   syncCheckinUI();
 }
-segments('theme',['草坪','云端','新圣诞','花园'],()=>{stopAutoPlay();activeCheckinStep=null;state.tiles=null;syncOptions();updateTiles();rebuild();},[0,1,5,6]);
+segments('theme',['草坪','云端','新圣诞','花园'],()=>{activeCheckinStep=null;state.tiles=null;syncOptions();updateTiles();rebuild();},[0,1,5,6]);
 segments('density',['无','简约','丰富'],rebuild);
 syncOptions();
 $('explode').addEventListener('input',e=>{
